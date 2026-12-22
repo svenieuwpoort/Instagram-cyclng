@@ -30,6 +30,7 @@ arch("ALPE D'HUEZ",XA,KA*U,3.9);
 for(let i=0;i<18;i++){const a=i/18*Math.PI-.0,R=300+rnd()*80,h=70+rnd()*60,q=new THREE.Mesh(new THREE.ConeGeometry(60+rnd()*40,h,6),M.mat(i%2?'#B9A45C':'#A79A62'));q.position.set(Math.cos(a)*R,h/2-10,Math.sin(a)*R+80);sc.add(q);}
 const a=M.rider('#FF6B35',{helmet:'#222',frame:'#FF6B35'}),v=M.rider('#3FA7F5',{helmet:'#fff',frame:'#eee',belly:1});sc.add(a.root,v.root);
 const sit=M.sitter('#FF6B35',{helmet:'#222'});sit.g.position.set(XA+.3,yz(KA*U+3.4)+.05,KA*U+3.4);sit.g.rotation.y=.25;{const g=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,14),M.mat('#F4F3EE')),b=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.7,6),M.mat('#444')),c=new THREE.Mesh(new THREE.CylinderGeometry(.1,.07,.16,10),M.mat('#E8552D'));a.position.y=.72;b.position.y=.36;c.position.set(0,.84,.1);a.castShadow=c.castShadow=true;g.add(a,b,c);g.position.set(XA+1.35,yz(KA*U+3.7),KA*U+3.7);sc.add(g);const pb=M.bike('#FF6B35');pb.g.position.set(XA-.95,yz(KA*U+2.6)+.05,KA*U+2.6);pb.g.rotation.set(0,.4,.14);pb.g.visible=false;sc.add(pb.g);sit.bk=pb.g;}sc.add(sit.g);
+M.hidden(sc,V(XV-7.2,flat(XV-7.2,(KV-1.9)*U)-.1,(KV-1.9)*U),2.5,1.15); // verstopte koe tussen de stenen
 // ---------- tijdlijn: km als functie van t
 const T1=2.1,T2=6.3,T3=8.3,T4=12.2,T5=13.8;
 const km=t=>t<T1?.1+t*.16:t<T2?mix(.6,KA,cl((t-T1)/(T2-T1))**1.12):t<T3?KA-.03+(t-T2)*.2:mix(KA+.64,KV,ss(T3-.6,T4+.3,t));
