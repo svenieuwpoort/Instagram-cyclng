@@ -1,4 +1,6 @@
 # Video's met eigen geluid
+
+Nieuwe video's maken we in 3D: zie tools/race3d/README.md. Deze platte stijl is alleen nog een noodoplossing.
 scenes.html: elke scene is `S.<naam>` (draw(t) in seconden, len) plus geluidsmomenten in `EV.<naam>`.
 1. `node rec.js <naam> 0 6 12` maakt proefbeelden in /tmp/v/<naam>/chk*.jpg. Altijd bekijken.
 2. `node rec.js <naam>` maakt alle frames, daarna `python3 sound.py <naam>` voor a.wav.
