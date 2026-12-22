@@ -1,0 +1,4 @@
+// node rec.js <scene> [t1 t2 ..]   zonder tijden: alle frames
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const[n,...q]=process.argv.slice(2);const o='/tmp/v/'+n;fs.mkdirSync(o,{recursive:true});const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+__dirname+'/scenes.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);
+const len=await p.evaluate(n=>S[n].len,n);fs.writeFileSync(o+'/ev.json',JSON.stringify({len,...await p.evaluate(n=>EV[n],n)}));
+const ts=q.length?q.map(Number):[...Array(len*30).keys()].map(i=>i/30);for(let i=0;i<ts.length;i++){const d=await p.evaluate(([n,t])=>frame(n,t),[n,ts[i]]);fs.writeFileSync(`${o}/${q.length?'chk':'f'}${String(i).padStart(4,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'));}await b.close();})();

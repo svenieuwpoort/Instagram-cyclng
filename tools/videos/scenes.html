@@ -1,0 +1,64 @@
+<html><head><style>@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@700&display=swap');body{margin:0}</style></head><body><span style="font-family:'Space Grotesk';font-weight:700">aé</span><span style="font-family:'Space Grotesk';font-weight:500">aé</span><span style="font-family:Caveat;font-weight:700">aé</span><canvas id="c" width="1080" height="1920"></canvas><script>
+const x=c.getContext('2d'),Y='#FFD21F',W='#F4F3EE',K='#111111',G='#8A8579',D='#141414',O='#FF7A45';
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,cl=v=>Math.max(0,Math.min(1,v)),ez=v=>1-Math.pow(1-cl(v),3);
+const SG=(z,w)=>`${w||700} ${z}px "Space Grotesk"`,CV=z=>`700 ${z}px Caveat`;
+function txt(s,px,py,f,col,al,sp){x.letterSpacing=(sp||0)+'px';x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,px,py);x.letterSpacing='0px';}
+function tilt(s,px,py,z,col,al){x.save();x.translate(px,py);x.rotate(-.025);txt(s,0,0,CV(z),col,al);x.restore();}
+function rider(px,py,dir,col,ph,s,rot,edge){x.save();x.translate(px,py);x.rotate(rot||0);x.scale(dir*s,s);x.lineCap=x.lineJoin='round';for(const p of[0,1]){if(!p&&!edge)continue;x.strokeStyle=p?col:edge;x.lineWidth=p?5:13;
+ for(const cx of[-19,19]){x.beginPath();x.arc(cx,-13,12,0,7);x.stroke();}
+ x.beginPath();x.moveTo(-19,-13);x.lineTo(-2,-13);x.lineTo(13,-32);x.lineTo(-9,-32);x.lineTo(-2,-13);x.moveTo(13,-32);x.lineTo(19,-13);x.stroke();
+ x.beginPath();x.moveTo(-10,-40);x.lineTo(2,-27+3*Math.sin(ph));x.lineTo(-2+6*Math.cos(ph),-13+6*Math.sin(ph));x.stroke();
+ x.beginPath();x.moveTo(-10,-41);x.lineTo(8,-57);x.lineTo(16,-37);x.stroke();x.beginPath();x.arc(14,-66,p?7:9,0,7);x.fillStyle=p?col:edge;x.fill();}x.restore();}
+function logo(col,bg){const a=(x.font=SG(38),x.letterSpacing='-1px',x.measureText('Cycl').width);txt('Cycl',80,112,SG(38),col,'left',-1);x.fillStyle=col==K?K:Y;x.fillRect(80+a,78,24,44);txt('!',87+a,112,SG(38),col==K?bg:K);txt('ng',106+a,112,SG(38),col,'left',-1);}
+function banner(t,a,b,at,bg,fg){const e=ez((t-at)/.35);if(e<=0)return;x.save();x.translate(540,265);x.rotate(-.03);x.scale(.85+.15*e,.85+.15*e);x.globalAlpha=e;x.fillStyle=bg;x.fillRect(-480,-135,960,280);txt(a,0,-10,SG(a.length>21?70:82),fg,'center');txt(b,0,82,CV(60),fg,'center');x.restore();}
+const grain=document.createElement('canvas');grain.width=1080;grain.height=1920;{const g=grain.getContext('2d'),d=g.createImageData(1080,1920);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=rnd()*255;d.data[i+3]=14;}g.putImageData(d,0,0);}
+const pad=n=>String(n).padStart(2,'0');
+const S={};
+S.h2h={len:13,draw(t){x.fillStyle=D;x.fillRect(0,0,1080,1920);logo(W);
+ txt("Alpe d'Huez vs Ventoux.",80,215,SG(66),W,'left',-3);txt('Same speed.',80,290,SG(66),Y,'left',-3);tilt('who gets to the coffee first?',80,375,62,W);
+ const mins=cl((t-.7)/8.6)*107.5,h=Math.floor(mins/60),m=Math.floor(mins%60);
+ const kx=900/21.5,ky=.32,mt=(base,km,up,col,name,st,fin,lx)=>{const X=k=>90+k*kx,H=k=>base-(up*k/km+22*Math.sin(k*2.1)*Math.sin(Math.PI*k/km))*ky*(k>0&&k<km?1:1);
+  x.beginPath();x.moveTo(X(0),base);for(let k=0;k<=km;k+=.1)x.lineTo(X(k),H(k));x.lineTo(X(km),H(km));x.lineTo(X(km),base);x.closePath();x.fillStyle='#26261f';x.fill();
+  x.beginPath();for(let k=0;k<=km;k+=.1)x.lineTo(X(k),H(k));x.lineTo(X(km),H(km));x.strokeStyle='#5a5850';x.lineWidth=9;x.lineCap=x.lineJoin='round';x.stroke();
+  const d=Math.min(km,mins/5);x.beginPath();for(let k=0;k<=d;k+=.05)x.lineTo(X(k),H(k));x.strokeStyle=col;x.lineWidth=9;x.stroke();
+  rider(X(d),H(d)-6,1,col,d<km?t*11:0,1.5,-.22,D);
+  txt(name,90,base+58,SG(46),col,'left',-1);txt(st,90,base+106,SG(33,500),W);
+  if(d>=km)txt(fin,lx,base+62,SG(56),col,'right',-2);else txt(d.toFixed(1)+' km',lx,base+62,SG(46,500),W,'right');};
+ mt(930,13.8,1120,Y,"Alpe d'Huez",'13.8 km at 8.1%','1h09',660);mt(1430,21.5,1600,O,'Mont Ventoux','~21.5 km at ~7.5%','1h47',1000);
+ txt(h+'h'+pad(m),1000,505,SG(76),W,'right',-3);
+ txt('both at a steady 12 km/h, Ventoux from Bédoin',90,1595,SG(26,500),G);
+ banner(t,'which one hurts more?','comment A for Alpe, V for Ventoux',10,Y,K);}};
+const N=60,ord=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}const outT=Array(N).fill(99);for(let i=0;i<39;i++)outT[ord[i]]=1.1+6.2*Math.pow(i/38,.8);
+S.dyk={len:13,draw(t){x.fillStyle=D;x.fillRect(0,0,1080,1920);logo(W);
+ txt('60 men started the',80,215,SG(74),W,'left',-3);txt('first Tour de France.',80,297,SG(74),W,'left',-3);tilt('watch what happens',80,378,62,Y);
+ let left=0;for(let i=0;i<N;i++){const X=125+(i%8)*118.5+(i>=56?237:0),Yy=560+Math.floor(i/8)*103,o=cl((t-outT[i])/.35);if(t<outT[i])left++;rider(X,Yy+o*4,1,o>0?'#45443f':Y,t<outT[i]?t*10+i:0,1.02,o*1.45);}
+ txt(String(left),80,1400,SG(170),left>21?W:Y,'left',-8);const w=(x.font=SG(170),x.letterSpacing='-8px',x.measureText(String(left)).width);x.letterSpacing='0px';txt('still riding',105+w,1400,SG(58),W,'left',-2);
+ const e=cl((t-7.7)/.4);x.globalAlpha=e;txt('1903. 6 stages, 2,428 km.',80,1475,SG(40,500),W);x.globalAlpha=cl((t-8.5)/.4);txt('winner: almost 3 hours ahead of second.',80,1530,SG(40,500),W);x.globalAlpha=1;
+ banner(t,'would you finish?','yes or no. liars get dropped',10,Y,K);}};
+function plate(px,py,e,k){if(e<=0)return;x.save();x.translate(px,py-60*(1-e));x.globalAlpha=e;x.lineWidth=7;x.strokeStyle=K;x.lineCap=x.lineJoin='round';x.fillStyle=W;x.beginPath();x.ellipse(0,0,92,20,0,0,7);x.fill();x.stroke();
+ if(k==0){x.fillStyle='#7A4A2B';x.beginPath();x.arc(0,-8,55,Math.PI,0);x.closePath();x.fill();x.stroke();x.fillStyle=W;x.beginPath();x.arc(0,-34,36,Math.PI,0);x.closePath();x.fill();x.stroke();x.fillStyle='#D8432F';x.beginPath();x.arc(0,-78,9,0,7);x.fill();x.stroke();}
+ if(k==1){x.fillStyle='#E9B36A';x.beginPath();x.moveTo(-58,-8);x.lineTo(58,-8);x.lineTo(58,-50);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(-10,-28);x.lineTo(58,-28);x.stroke();}
+ if(k==2){for(const[a,b,q]of[[-28,-32,'#F2C7C0'],[28,-32,'#7A4A2B'],[0,-66,W]]){x.fillStyle=q;x.beginPath();x.arc(a,b,27,0,7);x.fill();x.stroke();}}
+ if(k==3){x.fillStyle='#8C5530';x.fillRect(-60,-50,120,42);x.strokeRect(-60,-50,120,42);x.beginPath();x.arc(36,-29,11,0,5);x.stroke();}x.restore();}
+S.xmas={len:12,draw(t){x.fillStyle=Y;x.fillRect(0,0,1080,1920);logo(K,Y);
+ txt('Christmas day.',80,235,SG(104),K,'left',-5);tilt('a pro vs me',80,330,72,K);
+ const f=cl((t-.8)/8),hrs=f*4;txt(pad(10+Math.floor(hrs))+':'+pad(Math.floor(hrs%1*60)),1000,515,SG(92),K,'right',-3);
+ txt('a pro',80,560,SG(50),K,'left',-1);const X=120+f*820;x.strokeStyle=K;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(80,820);x.lineTo(1000,820);x.stroke();for(let i=0;i<9;i++){const q=((i*130-t*260)%1170+1170)%1170-60;if(q>994||q<30)continue;x.lineWidth=6;x.beginPath();x.moveTo(Math.max(80,q),846);x.lineTo(Math.min(1000,Math.max(80,q+56)),846);x.stroke();}
+ for(let i=0;i<14;i++){const q=((i*97+t*-90)%960+960)%960+80,z=600+((i*61+t*110)%200);x.fillStyle=W;x.beginPath();x.arc(q,z,6,0,7);x.fill();}
+ rider(X,814,1,K,f<1?t*12:0,2.1);txt(Math.floor(hrs)+'h zone 2 in the cold',80,925,SG(56),K,'left',-2);
+ txt('me',80,1080,SG(50),K,'left',-1);x.fillStyle=K;x.fillRect(80,1320,920,14);x.fillRect(130,1334,14,70);x.fillRect(936,1334,14,70);let n=0;for(let k=0;k<4;k++){const at=1.6+k*2;const e=ez((t-at)/.3);if(t>at)n++;plate(205+k*223,1298,e,k);}
+ txt(n+(n==1?' round':' rounds')+' of dessert',80,1480,SG(56),K,'left',-2);const e=cl((t-8.9)/.4);x.globalAlpha=e;tilt('also zone 2 if you think about it',80,1570,60,K);x.globalAlpha=1;
+ banner(t,'which one are you?','merry christmas from the couch',10,K,Y);}};
+function jersey(px,py,e){if(e<=0)return;const s=.6+.4*e;x.save();x.translate(px,py);x.scale(s,s);x.globalAlpha=e;const p=()=>{x.beginPath();x.moveTo(-17,-48);x.quadraticCurveTo(0,-36,17,-48);x.lineTo(50,-30);x.lineTo(40,-2);x.lineTo(28,-8);x.lineTo(28,50);x.lineTo(-28,50);x.lineTo(-28,-8);x.lineTo(-40,-2);x.lineTo(-50,-30);x.closePath();};p();x.fillStyle='#fff';x.fill();x.save();p();x.clip();['#2F7DD1','#D9352B','#111','#F2C230','#2E9E5B'].forEach((q,i)=>{x.fillStyle=q;x.fillRect(-60,-8+i*7,120,7);});x.restore();p();x.strokeStyle=K;x.lineWidth=5;x.lineJoin='round';x.stroke();x.restore();}
+function medal(px,py,e){if(e<=0)return;x.save();x.translate(px,py);x.scale(.6+.4*e,.6+.4*e);x.globalAlpha=e;x.strokeStyle=K;x.lineWidth=5;x.fillStyle='#D9352B';x.beginPath();x.moveTo(-26,-50);x.lineTo(-6,-50);x.lineTo(8,-8);x.lineTo(-8,-8);x.closePath();x.fill();x.stroke();x.fillStyle='#2F7DD1';x.beginPath();x.moveTo(26,-50);x.lineTo(6,-50);x.lineTo(-8,-8);x.lineTo(8,-8);x.closePath();x.fill();x.stroke();x.fillStyle='#E0AC2B';x.beginPath();x.arc(0,18,30,0,7);x.fill();x.stroke();x.restore();}
+const yt=y=>.8+(y-2006)*.52,CX=[2006,2009,2010,2011,2012,2013,2014,2022],RD=[2006,2012,2013],OL=[2008,2012];
+S.vos={len:14,draw(t){x.fillStyle='#E9E7E0';x.fillRect(0,0,1080,1920);logo(K,'#E9E7E0');
+ txt('How many rainbow',80,215,SG(76),K,'left',-4);txt('jerseys is too many?',80,297,SG(76),K,'left',-4);tilt('marianne vos, year by year',80,380,64,K);
+ const yr=Math.min(2022,Math.max(2006,2006+Math.floor((t-.8)/.52+.001)));txt(String(yr),1000,600,SG(190),K,'right',-8);
+ const row=(y,l,a,f,o)=>{const n=a.filter(q=>t>=yt(q)+o).length;txt(l,80,y,SG(38),K,'left',-1);txt(String(n),1000,y+6,SG(76),K,'right',-3);a.forEach((q,i)=>f(130+(i%8)*104,y+90,ez((t-yt(q)-o)/.25)));};
+ row(760,'cyclo-cross world titles',CX,jersey,0);row(1010,'road race world titles',RD,jersey,.15);row(1260,'olympic golds',OL,medal,.3);
+ txt('track world titles not even counted',80,1500,SG(28,500),'#6d695f');const e=cl((t-9.8)/.4);x.globalAlpha=e;tilt("i own one jersey and it doesn't fit",80,1590,60,K);x.globalAlpha=1;
+ banner(t,'greatest of all time?','if not her, who? name one',11,Y,K);}};
+function frame(n,t){S[n].draw(t);x.drawImage(grain,0,0);return c.toDataURL('image/jpeg',.9);}
+const EV={h2h:{tick:[.7,9.3],ding:[.7+8.6*69/107.5,9.3],thump:[10]},dyk:{pop:outT.filter(v=>v<99),ding:[7.5],thump:[10]},xmas:{tick:[.8,8.8],plate:[1.6,3.6,5.6,7.6],ding:[8.8],thump:[10]},vos:{note:[...CX.map(yt),...RD.map(q=>yt(q)+.15),...OL.map(q=>yt(q)+.3)].sort((a,b)=>a-b),thump:[11],ding:[11]}};
+</script></body></html>
