@@ -1,0 +1,40 @@
+<html><head><style>@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@700&display=swap');body{margin:0}</style></head><body><span style="font-family:'Space Grotesk';font-weight:700">ačč</span><span style="font-family:'Space Grotesk';font-weight:500">a</span><span style="font-family:Caveat;font-weight:700">a</span><canvas id="c" width="1080" height="1920"></canvas><script>
+const x=c.getContext('2d'),Y='#FFD21F',W='#F4F3EE',K='#111',G='#8A8579';
+const END=35.45,KM=13.8;
+const R=[{n:'Pogačar',s:'35:27',t:35.45,c:Y},{n:'4 W/kg',s:'49 min',t:49,c:'#FF7A45'},{n:'3 W/kg',s:'62 min',t:62,c:'#6FC3FF'},{n:'2 W/kg',s:'90 min',t:90,c:W}];
+// road: 22 legs, 21 bends, narrowing to the top
+let P=[];const y0=1330,y1=560;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<=22;i++){const f=i/22,w=400*(1-f*0.62);P.push([i==22?560:540+(i%2?1:-1)*w+(rnd()-.5)*50,y0+(y1-y0)*f+(rnd()-.5)*10]);}
+let L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const T=L[22];
+function at(f){const d=Math.min(1,f)*T;let i=1;while(i<22&&L[i]<d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]);return[P[i-1][0]+(P[i][0]-P[i-1][0])*u,P[i-1][1]+(P[i][1]-P[i-1][1])*u,P[i][0]>P[i-1][0]?1:-1];}
+function trail(f){x.beginPath();x.moveTo(...P[0]);const d=f*T;let i=1;while(i<=22&&L[i]<d){x.lineTo(...P[i]);i++;}const a=at(f);x.lineTo(a[0],a[1]);x.stroke();}
+function rider(px,py,dir,col,ph,s){x.save();x.translate(px,py);x.scale(dir*s,s);x.strokeStyle=K;for(const pass of[0,1]){x.strokeStyle=pass?col:K;x.lineWidth=pass?5:13;x.lineCap=x.lineJoin='round';
+ for(const cx of[-19,19]){x.beginPath();x.arc(cx,-13,12,0,7);x.stroke();}
+ x.beginPath();x.moveTo(-19,-13);x.lineTo(-2,-13);x.lineTo(13,-32);x.lineTo(-9,-32);x.lineTo(-2,-13);x.moveTo(13,-32);x.lineTo(19,-13);x.stroke();
+ const fx=-2+6*Math.cos(ph),fy=-13+6*Math.sin(ph);x.beginPath();x.moveTo(-10,-40);x.lineTo(2,-27+3*Math.sin(ph));x.lineTo(fx,fy);x.stroke();
+ x.beginPath();x.moveTo(-10,-41);x.lineTo(8,-57);x.lineTo(16,-37);x.stroke();
+ x.beginPath();x.arc(14,-66,pass?7:9,0,7);x.fillStyle=pass?col:K;x.fill();}x.restore();}
+function txt(s,px,py,f,col,al){x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,px,py);}
+const SG=(z,w)=>`${w||700} ${z}px "Space Grotesk"`,CV=z=>`700 ${z}px Caveat`;
+let grain=document.createElement('canvas');grain.width=1080;grain.height=1920;{const g=grain.getContext('2d'),d=g.createImageData(1080,1920);for(let i=0;i<d.data.length;i+=4){const v=rnd()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=13;}g.putImageData(d,0,0);}
+const cl=v=>Math.max(0,Math.min(1,v));
+// t secs: race runs 1.2 -> 11.2, results to 16
+function draw(t){x.fillStyle='#141414';x.fillRect(0,0,1080,1920);
+ x.fillStyle='#22221f';x.beginPath();x.moveTo(-20,1400);x.lineTo(60,1290);x.lineTo(200,960);x.lineTo(390,610);x.lineTo(560,470);x.lineTo(710,620);x.lineTo(880,960);x.lineTo(1010,1270);x.lineTo(1100,1380);x.lineTo(1100,1400);x.fill();
+ const rt=cl((t-.7)/10)*END,done=t>=10.7;
+ x.letterSpacing='-3px';txt('Pogačar rode Alpe d\'Huez',80,215,SG(66),W);txt('in 35:27.',80,290,SG(66),Y);x.letterSpacing='0px';
+ x.save();x.translate(80,375);x.rotate(-.025);txt('where would you be when he finishes?',0,0,CV(62),W);x.restore();
+ x.lineCap=x.lineJoin='round';x.strokeStyle='#4a4945';x.lineWidth=15;trail(1);
+ x.strokeStyle=Y;x.lineWidth=6;if(rt>0)trail(rt/END);
+ x.strokeStyle=W;x.lineWidth=5;x.beginPath();x.moveTo(P[22][0],P[22][1]);x.lineTo(P[22][0],P[22][1]-80);x.stroke();x.fillStyle=Y;x.beginPath();x.moveTo(P[22][0],P[22][1]-80);x.lineTo(P[22][0]+58,P[22][1]-60);x.lineTo(P[22][0],P[22][1]-40);x.fill();
+ for(let i=3;i>=0;i--){const r=R[i],a=at(rt/r.t);rider(a[0],a[1]-3,a[2],r.c,done?0:t*(11-i*1.6),1.25);}
+ const m=Math.floor(rt),s=Math.floor((rt-m)*60+.01);txt(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'),1000,560,SG(84),done?Y:W,'right');
+ // legend
+ R.forEach((r,i)=>{const y=1480+Math.floor(i/2)*66,px=i%2?520:80;x.fillStyle=r.c;x.beginPath();x.arc(px+14,y-13,13,0,7);x.fill();const al=cl((t-10.8-i*.35)/.3);
+  txt(r.n,px+42,y,SG(38),W);const w=x.measureText(r.n).width;
+  if(al>0){x.globalAlpha=al;txt(i?(rt/r.t*KM).toFixed(1)+' km':'done',px+60+w,y,SG(38),r.c);x.globalAlpha=1;}else txt(r.s,px+60+w,y,SG(34,500),G);});
+ const e=cl((t-12)/.35);if(e>0){x.globalAlpha=e;x.save();x.translate(540,265);x.rotate(-.03);x.fillStyle=Y;x.fillRect(-480,-135,960,280);txt('which colour are you?',0,-10,SG(82),K,'center');txt("comment your W/kg, we'll race you next",0,82,CV(60),K,'center');x.restore();x.globalAlpha=1;}
+ txt('constant pace, 13.8 km. amateur times: Zwift Insider estimates',80,1610,SG(25,500),G);
+ {x.letterSpacing='-1px';x.font=SG(38);const a=x.measureText('Cycl').width,q=80;txt('Cycl',q,112,SG(38),W);x.fillStyle=Y;x.fillRect(q+a,78,24,44);txt('!',q+a+7,112,SG(38),K);txt('ng',q+a+26,112,SG(38),W);x.letterSpacing='0px';}
+ x.drawImage(grain,0,0);}
+</script></body></html>
