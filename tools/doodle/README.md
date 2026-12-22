@@ -30,3 +30,6 @@ Een partner zit in het verhaal, niet als logo eroverheen:
 - Samen posten met een renner, ploeg of pagina: Instagram `collaborators`. Alleen handles die Sven gaf.
 - Een betaalde post gaat nooit online zonder akkoord van Sven op die ene deal. Hooguit 1 op 5 posts.
 - Voorbeeld voor partners: /mnt/project-files/cyclng/stift/samenwerking-voorbeeld.jpg
+
+## Profiel en banners
+`scenes/avatar.js` (versie 3 = de koe met helm, uitsnede 1080x1080 vanaf y 420) en `scenes/banner.js` (`SIZE=2560x1440 node rec.js banner 0` voor YouTube, `SIZE=1640x624` voor Facebook). Kant-en-klaar: /mnt/project-files/cyclng/stift/profiel/
