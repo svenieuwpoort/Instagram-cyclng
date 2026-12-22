@@ -29,6 +29,7 @@ const stars=M.instanced(new THREE.IcosahedronGeometry(1,0),[...Array(170).keys()
 const u=A.sky.material.uniforms;function sky(n,f){u.a.value.copy(SKY.d[0]).lerp(SKY.n[0],n);u.b.value.copy(SKY.d[1]).lerp(SKY.n[1],n);sc.fog.color.copy(u.b.value);A.hemi.intensity=mix(1.7,.75,n);A.hemi.color.set(n>.5?'#9FB0FF':'#FFF6D8');A.sun.color.set(n>.5?'#B9C6FF':'#FFF0CF');A.sun.intensity=mix(2.6,1.15,n);stars.visible=moon.visible=n>.45;stars.position.copy(A.cam.position);moon.position.copy(A.cam.position).add(f);}
 // kattenfiguur aan de streep
 const cat=new THREE.Group();{const c=M.mat('#2f2a26');cat.add(M.box(c,.22,.24,.55,0,.32,0),M.box(c,.2,.2,.2,0,.5,.33),M.box(c,.05,.1,.05,-.07,.64,.33),M.box(c,.05,.1,.05,.07,.64,.33));for(const x of[-.07,.07])for(const z of[-.2,.2])cat.add(M.box(c,.06,.22,.06,x,.11,z));M.stick(cat,c,.03,V(0,.4,-.27),V(0,.78,-.42));cat.position.set(-1.5,.06,FZ+2.5);cat.rotation.y=.5;sc.add(cat);}
+M.hidden(sc,V(5.6,0,FZ-24),-.9,1.0);
 k.go(len,t=>{const{O}=k;let night=0,left=0,head=0;const sp=6.4;
  if(t<T3){head=t<T1?t*sp:t<T2?40+(t-T1)*sp:95+(t-T2)*sp*1.15;
   R.forEach(r=>{const f=cl((t-r.out)/.45);if(t<r.out)left++;const zr=r.out<99?(r.out<T2?40+(r.out-T1)*sp:95+(r.out-T2)*sp*1.15):head;const z=(t<r.out?head:zr+(t-r.out)*1.2*Math.exp(-(t-r.out)*2))+r.dz;const w=Math.sin(t*2+r.ph)*.08;

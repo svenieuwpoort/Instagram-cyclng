@@ -66,12 +66,12 @@ export function rider(col,{helmet='#F4F3EE',shorts='#1b1b1b',skin='#D9A177',fram
  body.add(ex);if(cap){hel.visible=false;const c=mat(cap);const a=ball(ex,c,.165,V(0,.075,-.02),1,.5,1.12);const b=new THREE.Mesh(new THREE.BoxGeometry(.2,.03,.12),c);b.position.set(0,.05,.17);ex.add(b);}if(tache){const b=new THREE.Mesh(new THREE.BoxGeometry(.15,.035,.03),mat('#2a1d14'));b.position.set(0,-.035,.125);ex.add(b);}
  const ty=tyre?new THREE.Mesh(new THREE.TorusGeometry(.27,.028,5,18),mat('#3a332b')):null;if(ty)body.add(ty);
  // ph trapfase, st 0 zittend .. 1 staand, tired 0..1 hoofd omlaag
- return{root,lean,g:root,pose(ph,st=0,tired=0){const sw=Math.sin(ph)*st;lean.rotation.z=sw*.13;const hy=1.02+st*.2,hz=-.25+st*.2,HP=V(0,hy,hz),SP=V(0,1.39+st*.14,.17+st*.1);
+ return{root,lean,g:root,pose(ph,st=0,tired=0,up=0){const sw=Math.sin(ph)*st;lean.rotation.z=sw*.13;const hy=1.02+st*.2,hz=-.25+st*.2,HP=V(0,hy,hz),SP=V(0,1.39+st*.14,.17+st*.1);
   bk.W.forEach(w=>w.rotation.x=ph*2.2);put(tor,HP,SP);sho.position.copy(SP);hip.position.copy(HP);if(bel)bel.position.set(0,1.13,-.02);
   const hd=V(0,SP.y+.2-tired*.1,SP.z+.2+tired*.03);put(neck,SP,hd);head.position.copy(hd);head.rotation.x=tired*.5;gz.position.copy(hd);gz.rotation.x=tired*.5;hel.position.set(0,hd.y+.055,hd.z-.02);hel.rotation.x=.12+tired*.5;ex.position.copy(hd);ex.rotation.x=tired*.5;if(ty){ty.position.set(0,HP.y*.45+SP.y*.55,HP.z*.45+SP.z*.55);ty.rotation.set(.5,.5,0);}
   for(const l of L){const a=ph+(l.s>0?Math.PI:0),f=V(l.s*.12,bk.B.y+.17*Math.cos(a)+.04,bk.B.z+.17*Math.sin(a)),h=V(l.s*.1,hy-.02,hz+.02),d=f.clone().sub(h),D=Math.min(d.length(),.93+st*.02),q=.47+st*.06,u=d.normalize(),m=h.clone().addScaledVector(u,D/2),n=V(0,-u.z,u.y).multiplyScalar(-Math.sqrt(Math.max(0.0004,q*q-D*D/4)));if(n.z<0)n.multiplyScalar(-1);const kn=m.add(n);
    put(l.th,h,kn);l.kn.position.copy(kn);const an=kn.clone().lerp(f,.72);put(l.sh,kn,an);put(l.so,an,f);l.ft.position.copy(f).add(V(0,-.02,.05));put(l.cr,V(l.s*.07,bk.B.y,bk.B.z),V(l.s*.07,f.y-.04,f.z));
-   const s0=V(l.s*.19,SP.y-.01,SP.z),ha=V(l.s*.2,.99,.55),el=s0.clone().lerp(ha,.5).add(V(l.s*.07,-.05,-.06));put(l.ua,s0,el);put(l.fa,el,ha);}},};}
+   const s0=V(l.s*.19,SP.y-.01,SP.z),ha=V(l.s*.2,.99,.55).lerp(s0.clone().add(V(l.s*.42,.62,-.02)),up),el=s0.clone().lerp(ha,.5).add(V(l.s*.07*(1+up),-.05,-.06));put(l.ua,s0,el);put(l.fa,el,ha);}},};}
 export function sitter(col,{helmet='#F4F3EE',skin='#D9A177'}={}){const g=new THREE.Group(),J=mat(col),Sk=mat(skin),Sh=mat('#1b1b1b'),C=mat('#F4F3EE'),W=mat('#8C5B34');
  const box=(m,w,h,d,p,rx=0)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.copy(p);q.rotation.x=rx;q.castShadow=true;g.add(q);return q;};
  box(mat('#E8552D'),.62,.05,.95,V(0,.42,.05),-.12);box(mat('#E8552D'),.62,.05,1.0,V(0,.8,-.62),1.05);for(const s of[-1,1]){put(limb(g,W,.025),V(s*.33,0,.5),V(s*.33,.95,-.75));put(limb(g,W,.025),V(s*.33,0,-.65),V(s*.33,.6,.45));}
@@ -90,6 +90,10 @@ export {box};
 export function chalet(w,h,d,wall='#E9DFC8',roof='#7A4B33'){const g=new THREE.Group();g.add(box(mat(wall),w,h*.55,d,0,h*.275,0),box(mat('#9B6A43'),w*1.01,h*.45,d*1.01,0,h*.775,0));const s=new THREE.Shape();s.moveTo(-w*.68,0);s.lineTo(0,w*.42);s.lineTo(w*.68,0);const r=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d*1.25,bevelEnabled:false}),mat(roof));r.position.set(0,h,-d*.625);r.castShadow=true;g.add(r);for(const x of[-.27,.27])for(const y of[.3,.78])g.add(box(mat('#3A4A55'),w*.17,h*.17,.05,x*w,y*h,d/2+.04));return g;}
 export function sign(text,w,h,bg,fg,font='700 150px "Space Grotesk"'){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,1024,c.height);x.font=font;x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(text,512,c.height*.54);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));}
 export function flag(cols,s=1){const g=new THREE.Group();put(limb(g,mat('#eee'),.03),V(0,0,0),V(0,2.7*s,0));const f=new THREE.Group();cols.forEach((c,i)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(1.3*s,.85*s/cols.length),new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));q.position.set(.65*s,(2.65-.425/cols.length-i*.85/cols.length)*s,0);q.castShadow=true;f.add(q);});g.add(f);g.f=f;return g;}
+
+export function drawnFlag(draw,s=1){const c=document.createElement('canvas');c.width=512;c.height=256;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const g=new THREE.Group();put(limb(g,mat('#8C5B34'),.03),V(0,0,0),V(0,2.7*s,0));const geo=new THREE.PlaneGeometry(1.6*s,.8*s,6,1);const q=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:t,side:THREE.DoubleSide}));q.position.set(.8*s,2.25*s,0);q.castShadow=true;g.add(q);g.wave=(t,ph=0)=>{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)/(1.6*s)+.5;p.setZ(i,Math.sin(t*9+ph-x*4)*.16*s*x);}p.needsUpdate=true;};return g;}
+// koe om te verstoppen: in elke video staat er een
+export function hidden(sc,p,ry=0,s=1){const c=cow();c.g.position.copy(p);c.g.rotation.y=ry;c.g.scale.setScalar(s);sc.add(c.g);return c;}
 
 // ---------- scene
 export function build({plain=false,top='#FFC90A',low='#FFF3BE',fog='#FFE98A',fn=170,ff=900}={}){const W=1080,H=1920;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
@@ -122,9 +126,9 @@ export const stick=(g,m,r,a,b)=>{const q=limb(g,m,r);put(q,a,b);return q;};
 export const FPS=12; // zoals tekenfilm 'op tweeën'
 function inker(r,sc){const W=1080,H=1920,mk=(h)=>{const c=new THREE.WebGLRenderTarget(W,h,{samples:4,type:THREE.HalfFloatType}),n=new THREE.WebGLRenderTarget(W,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});n.depthTexture=new THREE.DepthTexture(W,h,THREE.UnsignedIntType);return{c,n};},RT={};
  const nm=new THREE.MeshNormalMaterial({flatShading:true,side:THREE.DoubleSide}),q=new THREE.Scene(),oc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
- const U={tC:{value:null},tN:{value:null},tD:{value:null},res:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},far:{value:160},s:{value:0},off:{value:0}};
+ const U={tC:{value:null},tN:{value:null},tD:{value:null},res:{value:new THREE.Vector2()},nf:{value:new THREE.Vector2()},far:{value:160},s:{value:0},off:{value:0},fill:{value:1}};
  const m=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:U,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
-uniform sampler2D tC,tN,tD;uniform vec2 res,nf;uniform float far,s,off;
+uniform sampler2D tC,tN,tD;uniform vec2 res,nf;uniform float far,s,off,fill;
 float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float dz(vec2 p){float z=texture2D(tD,p/res).x*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-z*(nf.y-nf.x));}
@@ -147,9 +151,10 @@ void main(){vec2 g=gl_FragCoord.xy,p=g-vec2(0.,off);vec2 w=(vec2(n(g*.011+s*7.3)
  float pa=n(g*.55)*.5+n(g*1.3+9.)*.3+n(vec2(g.x*.09,g.y*.8))*.2;c*=.95+.09*pa;
  float miss=smoothstep(.70,.80,n(g*.30+s*2.)*.62+st*.42);c=mix(c,vec3(.965,.95,.90),miss*.34); // plekken waar de stift het papier mist
  float ink=max(edge(p+w,pr),.6*edge(p+w2*.8,pr*.7));ink*=.80+.28*n(g*.4+s);
+ float dg=(g.x*.94+(1920.-g.y)*.34)/1670.,fr=smoothstep(dg-.02,dg+.05,fill*1.25-.06+(st-.5)*.34+(st2-.5)*.10);vec3 pap=vec3(.957,.941,.898)*(.95+.09*pa);c=mix(pap,c,fr);
  c=mix(c,vec3(.09,.08,.07),clamp(ink,0.,1.));gl_FragColor=vec4(c,1.);}`});
  const qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);qm.frustumCulled=false;q.add(qm);r.shadowMap.autoUpdate=false;
- return(cam,{t=0,y=0,h=H,far=160}={})=>{const R=RT[h]||(RT[h]=mk(h));const clear=[];sc.traverse(o=>{if(o.isMesh&&o.visible&&(o.material.transparent||o.userData.noInk))clear.push(o);});r.shadowMap.needsUpdate=true;
+ return(cam,{t=0,y=0,h=H,far=160,len=window.SC&&window.SC.len||99}={})=>{U.fill.value=Math.min(ss(-.06,.62,t),1-ss(len-.34,len-.02,t));const R=RT[h]||(RT[h]=mk(h));const clear=[];sc.traverse(o=>{if(o.isMesh&&o.visible&&(o.material.transparent||o.userData.noInk))clear.push(o);});r.shadowMap.needsUpdate=true;
   r.setRenderTarget(R.c);r.clear();r.render(sc,cam);clear.forEach(o=>o.visible=false);sc.overrideMaterial=nm;const f=sc.fog;sc.fog=null;r.setRenderTarget(R.n);r.clear();r.render(sc,cam);sc.overrideMaterial=null;sc.fog=f;clear.forEach(o=>o.visible=true);
   U.tC.value=R.c.texture;U.tN.value=R.n.texture;U.tD.value=R.n.depthTexture;U.res.value.set(W,h);U.nf.value.set(cam.near,cam.far);U.far.value=far;U.s.value=Math.floor(t*8+.001)%64+.5;U.off.value=H-y-h;
   r.setRenderTarget(null);r.setViewport(0,H-y-h,W,h);r.setScissor(0,H-y-h,W,h);r.setScissorTest(true);const ac=r.autoClear;r.autoClear=false;U.res.value.set(W,h);r.render(q,oc);r.autoClear=ac;r.setScissorTest(false);r.setViewport(0,0,W,H);};}

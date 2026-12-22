@@ -33,6 +33,8 @@ const D=[0,1,2,3].map(i=>{const g=dessert(i);table.add(g);return g;});
 const pl=new THREE.PointLight('#FFD9A0',26,14,1.6);pl.position.set(RX+.6,3.6,2.4);sc.add(pl);
 // de prof komt thuis
 const p2=new THREE.Group();{const b=M.mat('#E8552D'),s=M.mat('#1b1b1b');for(const q of[-1,1]){M.stick(p2,s,.09,V(q*.12,0,0),V(q*.12,.85,0));M.stick(p2,b,.07,V(q*.28,1.42,0),V(q*.34,.95,.12));}M.stick(p2,b,.2,V(0,.85,0),V(0,1.42,0));M.ball(p2,b,.21,V(0,1.42,0),1.15,.7,.85);M.ball(p2,M.mat('#8FB9D6'),.16,V(0,1.75,0),.95,1.1,1);for(const q of[-1,1])M.ball(p2,s,.02,V(q*.06,1.77,.15));M.ball(p2,Wh,.18,V(0,1.83,-.02),.95,.72,1.2);const sn=[[.16,1.6,.1],[-.2,1.52,.05],[0,1.95,0]];for(const q of sn)M.ball(p2,Wh,.12,V(...q),1.3,.5,1);for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.018,.13,5),M.mat('#CFE6F2'));c.rotation.x=Math.PI;c.position.set(-.06+i*.04,1.6,.14);p2.add(c);}p2.position.set(1.62,0,-.75);p2.rotation.y=-.35;room.add(p2);}
+// de verstopte koe kijkt door het raam
+const cowH=M.cow().h;cowH.position.set(2.25,2.55,-2.95);cowH.rotation.y=-.25;cowH.scale.setScalar(1.05);room.add(cowH);
 // ---------- tijd
 const T1=1.8,TE=9.4,T3=12.4;const hr=t=>t<T1?10:10+4*cl((t-T1)/(TE-T1));const clock=h=>String(Math.floor(h+1e-6)).padStart(2,'0')+':'+String(Math.floor((h%1)*60+1e-3)).padStart(2,'0');
 let NOW=0;const half=(y,h,p,tg,f)=>{cam.aspect=1080/h;cam.fov=f;cam.position.copy(p);cam.updateProjectionMatrix();cam.lookAt(tg);cam.updateMatrixWorld();A.paint(cam,{t:NOW,y,h,far:70});};
@@ -46,6 +48,7 @@ k.go(len,t=>{NOW=t;const{O,x}=k,h=hr(t),e=h-10,home=t>=TE+.35,cut=home?ss(TE+.35
  arm.forEach(a=>{const sh=V(a.s*.33,1.3,-.34);let ha=V(a.s*.42,.98,.28);if(a.s>0)ha=ha.lerp(V(.13,1.55,-.02),c);if(home)ha=V(a.s*.3,1.02,.08+gr*.1);const el=sh.clone().lerp(ha,.5).add(V(a.s*.16,-.14,-.02));M.put(a.u,sh,el);M.put(a.f,el,ha);a.h.position.copy(ha);if(a.s>0)M.put(fork,ha,ha.clone().add(V(-.1,.02+.05*c,.1-.02*c)));});fork.visible=!home;
  hd.rotation.set(home?.12:c*.12,home&&t>TE+1.5?.5*ss(TE+1.5,TE+1.8,t):0,home?.0:0);mouth.scale.set(1,1+c*2.2,1);hd.position.y=1.68;tree.b.forEach((b,i)=>b.material.emissiveIntensity=(Math.sin(t*5+i*1.7)>0?.9:.12));p2.visible=home;p2.position.x=mix(3.0,1.42,ss(TE+.5,TE+1.0,t));p2.rotation.z=Math.sin(t*50)*.012;
  R.shadowMap.needsUpdate=true;
+ cowH.visible=t>TE+1.0;cowH.position.y=mix(1.7,2.55,ss(TE+1.0,TE+1.5,t));cowH.rotation.z=Math.sin(t*5)*.06;
  // beeld
  if(Hs>4){A.light(V(0,0,z+3),11,.6,1,.5);A.sun.intensity=1.9;A.hemi.color.set('#F2F8FF');A.hemi.intensity=1.8;pl.intensity=0;half(0,Hs,V(1.5,1.55,z+4.3),V(-.05,1.52,z),50);}
  A.light(V(RX,0,0),7,.45,1,1.1);A.sun.intensity=1.1;A.hemi.color.set('#FFE9CF');A.hemi.intensity=1.25;pl.intensity=26;{const H=1920-Hs,p=home?V(RX+mix(0,.75,cut),mix(1.75,1.7,cut),mix(4.15,6.0,cut)):V(RX,1.75,4.15);half(Hs,H,p,V(RX+mix(0,.62,cut),mix(1.36,1.8,cut),-.2),mix(46,52,cut));}
