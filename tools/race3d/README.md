@@ -33,3 +33,9 @@ Alles wat Cycl!ng plaatst komt uit deze map. Snelste weg: `sh make.sh <scene> <u
 - `rider.pose(ph, st, tired, up)`: up=1 is juichen. `drawnFlag(teken, schaal)` voor vlaggen met een embleem.
 - Scenes: race, h2h, tour1903, xmas, girmay (sprint, finishboog, Nice), vos (waslijn), coffee (terras), types (zes voertuigen).
 - Staat een scene ver van de oorsprong (x > 600), zet dan `A.sky.position.copy(A.cam.position)` voor het renderen, anders wordt de lucht zwart.
+
+## Swipeposts (tekst + tekening, ongeveer 1 per week)
+Voor posts om te lezen, op te slaan en door te sturen. Zelfde tekenwereld, stilstaand: beeld n staat in de scene op t = n. `sh slides.sh lies 7 <map>` geeft per beeld een 4:5 (Instagram, Facebook) en een 9:16 (TikTok).
+- Alle tekst tussen y 285 en 1635, anders valt hij buiten de 4:5-uitsnede. Logo op y 372.
+- Letters op borden en kalenders niet in een texture zetten (krijgen dubbele inktranden), maar met `O.hand` op een geprojecteerd punt.
+- Geef elke swipepost een doorlopend element dat je laat swipen. Voorbeeld lies.js: de neus groeit per beeld en loopt van beeld 6 door in beeld 7 (hoogte aan beide randen gelijk houden).
