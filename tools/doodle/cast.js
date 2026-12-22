@@ -6,6 +6,7 @@ window.Cast=(D)=>{const{x,K,WH,cl}=D,SK='#f2b48c';
  const face=(P,s,o,q)=>{// hoofd, neus, oog, mond, helm. P(u,v) zet hoofdruimte om, kijkt naar rechts
   D.circ(...P(0,0),s*.62,{fill:o.skin||SK,solid:true,w:o.lw,s:q+1,am:2});const L=o.nose||0;if(L)D.limb([P(.5,.06),P(.5+L/2,.04),P(.5+L,.0)],s*.13,o.skin||SK,{lw:o.lw*.8,s:q+2});else D.line([P(.56,-.1),P(.8,.08),P(.56,.16)],{w:o.lw*.85,s:q+2,am:1});
   if(o.shades)D.shape([P(.05,-.2),P(.62,-.22),P(.55,.05),P(.12,.04)],{fill:K,solid:true,w:o.lw*.7,s:q+3,am:1});else if(o.shut)D.line([P(.18,-.06),P(.3,.0),P(.42,-.06)],{w:o.lw*.8,s:q+3,am:1});else D.dot(...P(.3,-.08),o.lw*.62);
+  if(o.beard)D.shape([P(-.24,.36),P(0,.36),P(.24,.38),P(.46,.34),P(.54,.42),P(.46,.5+o.beard*.5),P(.2,.62+o.beard),P(-.08,.5+o.beard*.5)],{fill:o.beardc||'#7a4a25',w:o.lw*.8,s:q+9,am:1.5});
   const m=o.mouth||'flat';if(m=='smile')D.line([P(.12,.26),P(.32,.38),P(.5,.24)],{w:o.lw*.75,s:q+4,am:1});else if(m=='open')D.circ(...P(.34,.32),s*.13,{fill:K,solid:true,w:o.lw*.5,s:q+4,am:.8});else if(m=='sad')D.line([P(.14,.38),P(.32,.27),P(.5,.36)],{w:o.lw*.75,s:q+4,am:1});else D.line([P(.18,.3),P(.48,.28)],{w:o.lw*.75,s:q+4,am:1});
   if(o.top!='none'){const c=o.helmet||WH;if(o.top=='beanie'){D.shape([P(-.66,-.12),P(-.5,-.66),P(0,-.86),P(.45,-.62),P(.62,-.16)],{fill:c,w:o.lw,s:q+5,am:2});D.circ(...P(-.02,-.98),s*.16,{fill:WH,solid:true,w:o.lw*.8,s:q+6,am:1});}else if(o.top=='pony'||o.top=='hair'){D.shape([P(-.7,.1),P(-.62,-.5),P(-.05,-.78),P(.5,-.5),P(.42,-.28),P(-.2,-.3),P(-.35,.1)],{fill:c,w:o.lw,s:q+5,am:2});if(o.top=='pony')D.line([P(-.62,-.2),P(-1.0,.0),P(-.95,.5)],{w:s*.2,col:c,s:q+6});}
    else{D.shape([P(-.82,-.1),P(-.66,-.6),P(-.05,-.86),P(.5,-.62),P(.72,-.2)],{fill:c,solid:c==WH,w:o.lw,s:q+5,am:2});for(const u of[-.35,.02,.36])D.line([P(u-.06,-.68+Math.abs(u)*.2),P(u-.1,-.28)],{w:o.lw*.7,s:q+7+u,am:1});}}};
@@ -22,7 +23,7 @@ window.Cast=(D)=>{const{x,K,WH,cl}=D,SK='#f2b48c';
   if(o.num)D.text(o.num,(HP[0]+SH[0])/2*s-s*.05,(HP[1]+SH[1])/2*s+s*.12,s*.5,{col:o.numc||K,rot:-.9});
   leg(ph,1,0);const HA=o.up?null:[1.28,-2.9];
   if(o.up){for(const e of[0,1])D.limb([R(SH[0]-.05,SH[1]+.1),R(SH[0]+(e?-.5:.35),SH[1]-.7),R(SH[0]+(e?-.75:.75),SH[1]-1.75+.12*Math.sin(ph*3+e))],s*.2,e?sk:sk,{lw,s:q+6+e});}
-  else{const e=ik(SH,HA,1.0,1.0,-1);D.limb([R(...SH),R((SH[0]+e[0])/2,(SH[1]+e[1])/2)],s*.3,o.col||'#ff5fa2',{lw,s:q+6});D.limb([R((SH[0]+e[0])/2,(SH[1]+e[1])/2),R(...e),R(...HA)],s*.17,sk,{lw,s:q+7});}
+  else{const hd=o.hand||HA,e=ik(SH,hd,1.0,1.0,o.hand?(o.elb||-1):-1);if(o.hand)D.limb([R(...SH),R(...ik(SH,HA,1.0,1.0,-1)),R(...HA)],s*.17,sk,{lw,s:q+9});D.limb([R(...SH),R((SH[0]+e[0])/2,(SH[1]+e[1])/2)],s*.3,o.col||'#ff5fa2',{lw,s:q+6});D.limb([R((SH[0]+e[0])/2,(SH[1]+e[1])/2),R(...e),R(...hd)],s*.17,sk,{lw,s:q+7});}
   const tl=(o.tired||0)*.5;face((u,v)=>[(HD[0]+u*Math.cos(tl)-v*Math.sin(tl))*s,(HD[1]+u*Math.sin(tl)+v*Math.cos(tl))*s],s,o,q+8);x.restore();},
  // staand of zittend mannetje; handen lh, rh in eenheden van s
  guy(px,py,s,o={}){const lw=o.lw=o.lw||Math.max(5,s*.11),q=o.s||60,sk=o.skin||SK;x.save();x.translate(px,py);if(o.flip)x.scale(-1,1);x.rotate(o.rot||0);const R=(u,v)=>[u*s,v*s],sit=o.sit,hy=sit?-1.55:-2.1,sy=hy-1.75,b=o.belly||0,w=(o.step?Math.sin(o.step)*.55:0);

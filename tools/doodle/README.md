@@ -9,11 +9,24 @@ Alles wat Cycl!ng plaatst ziet eruit alsof het met een dikke stift op geel papie
 - `cast.js` renner, mannetje (zittend/staand), losse kop, koe, fiets, stoel, kopje, boom, publiek, wolk, zon, bord, ballon, zzz, logo, partner.
 - `kit.js` go/on/mix/ease. `scenes/` de video's. `sound/` eigen geluid per scene (knipmomenten gelijk aan de scene). Een geluidsbestand nooit alleen `types.py` of een andere Python-naam geven.
 
+- `props.js` losse spullen: grond, snelheidsstrepen, palen, tafel, paal met bord, shirt, banaan, bidon, taart, vogel, auto, regen, sneeuw, sterren, tekstballon, klok, vuurwerk, palmboom.
+- `sheet.sh <scene> 1 4 9` zet proefbeelden naast elkaar in /tmp/w/<scene>.jpg. Altijd eerst dit bekijken, dan pas de video maken.
+- Renner: `hand:[u,v]` + `elb` voor een handgebaar, `up:true` voor een arm omhoog. Gezicht: `beard` 0..1, `nose` (liegen), `tired`.
+
+## Uitslag van een koers (zelfde dag klaar)
+`scenes/uitslag.js` is een invulfilmpje van 13 s: vraag, winnaar, podium, grap, eindvraag.
+
+    DATA='{"race":"tour down under","sub":"stage 1","top":[["naam","land"],["naam","+0:04"],["naam","+0:04"]],"col":"#2f7fe0","helm":"#ffffff","decor":"palm","joke":["34 degrees.","the cow found shade"],"ask":["did you call it?","yes or no"]}' sh make.sh uitslag uit.mp4
+
+Verder `skin`, `pony:1` (vlecht), `col2`/`col3` (nummers 2 en 3), `decor` palm, boom, berg of zand. Uitslag altijd in 2 bronnen nakijken. De grap is elke keer nieuw en klopt met wat er die dag gebeurde.
+
 ## Regels voor elke post
 - Geel papier (#FFD21F), nacht mag donkerblauw (#2b3566). Zwart, rood voor de clou, en de kleuren van de poppetjes.
 - 'me' = roze shirt, witte helm, buikje. Ergens loopt de koe.
 - Eerste seconde: titel staat er al, er beweegt iets. Een grap of clou aan het eind, eindvraag in een woord te beantwoorden.
 - Tekst tussen x 55 en 1025, onderste 350 px leeg (knoppen van TikTok en Instagram). Titelbasis y 350 tot 500. Labels nooit over een hoofd of klok.
+- Omschrijvingen in spreektaal (Sven, altijd): 1 tot 3 korte zinnen zoals een fietser typt, gewone woorden, een gewone vraag. Geen beeldspraak, geen drieslag, geen feitenlijst, niet steeds "send this to". Lees hem hardop.
+- Vooruit werken: alles wat niet van nieuws afhangt staat minstens 4 weken vooruit klaar.
 - Fouten mogen: scheef, naast de lijn, doorgestreept. Niets netjes uitlijnen.
 - Nooit in een caption beweren dat Sven het met de hand tekende. Volg de regels van elk platform voor AI-labels.
 

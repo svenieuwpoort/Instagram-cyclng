@@ -1,0 +1,28 @@
+// losse spullen en decor. (x,y) = punt op de grond, tenzij anders vermeld
+window.Props=(D,C)=>{const{K,WH}=D,R='#d5202a';return{
+ ground(y,o={}){D.line([[-20,y+4],[270,y-3],[540,y+3],[810,y-4],[1100,y+5]],{w:12,s:1,...o});},
+ // strepen die voorbij schieten: v = snelheid in px per seconde
+ speed(y,v,t,o={}){for(let j=0;j<(o.n||4);j++){const a=1250-((t*v+j*430)%1750);D.line([[a,y+j%2*30],[a+(o.l||170),y-3+j%2*30]],{w:8,s:5+j,col:o.col||K});}},
+ // paaltjes langs de weg die voorbij komen
+ poles(y,v,t,gap=260,o={}){for(let j=-1;j<6;j++){const a=j*gap+gap-((t*v)%gap);D.line([[a,y],[a-3,y-(o.h||46)]],{w:10,s:20+j+Math.floor(t*v/gap)*0,col:o.col||WH});}},
+ tb(x,y,w=150,h=172){D.line([[x-w,y-h],[x+w,y-h-5]],{w:17,s:2});D.line([[x,y-h],[x+4,y]],{w:14,s:3});D.line([[x-55,y+2],[x+60,y-2]],{w:12,s:4});},
+ post(t,x,y,h,z,o={}){D.line([[x,y],[x+4,y-h+z*.8]],{w:o.pw||12,s:o.s||x+3});C.sign(t,x,y-h,z,{s:o.s||x,...o});},
+ // shirt hangt aan de schouders op (x,y)
+ jersey(x,y,s,col=WH,o={}){const v=o.v||0,z=(a,b)=>[x+a*s+v*b*s,y+b*s];D.shape([z(-.3,0),z(-.55,.08),z(-.95,.55),z(-.68,.75),z(-.5,.55),z(-.5,1.5),z(.5,1.5),z(.5,.55),z(.68,.75),z(.95,.55),z(.55,.08),z(.3,0),z(0,.14)],{fill:col,solid:col==WH||o.solid,c:false,w:o.w||Math.max(6,s*.075),s:o.s||300});},
+ banana(x,y,s,rot=0,o={}){const c=Math.cos(rot),q=Math.sin(rot),z=(a,b)=>[x+(a*c-b*q)*s,y+(a*q+b*c)*s];D.shape([z(-1,-.35),z(-.5,.2),z(.2,.32),z(.95,-.2),z(1.02,-.42),z(.3,-.1),z(-.35,-.12),z(-.85,-.5)],{fill:o.col||WH,solid:true,w:o.w||Math.max(5,s*.14),s:o.s||400,am:1.2});D.line([z(.95,-.3),z(1.12,-.55)],{w:Math.max(5,s*.2),s:401,am:.6});},
+ bottle(x,y,s,col=WH,o={}){D.shape([[x-s*.36,y],[x-s*.38,y-s*.95],[x-s*.24,y-s*1.2],[x+s*.24,y-s*1.2],[x+s*.38,y-s*.95],[x+s*.36,y]],{fill:col,solid:true,w:o.w||6,s:o.s||410,c:false,am:1.2});D.line([[x,y-s*1.22],[x,y-s*1.42]],{w:s*.26,s:411,am:.5});D.line([[x-s*.34,y-s*.6],[x+s*.34,y-s*.62]],{w:5,s:412,am:.8});},
+ cake(x,y,s){D.shape([[x-s,y],[x-s,y-s*.9],[x+s,y-s*1.1],[x+s,y]],{fill:'#c98a54',c:false,w:9,s:420});D.line([[x-s*.95,y-s*.45],[x+s*.95,y-s*.55]],{w:s*.15,col:WH,s:421});D.shape([[x-s*1.05,y-s*.85],[x-s*.95,y-s*1.15],[x+s*.95,y-s*1.4],[x+s*1.06,y-s*1.05],[x,y-s*.9]],{fill:'#ff5fa2',w:9,s:422});D.circ(x,y-s*1.42,s*.18,{fill:R,solid:true,w:7,s:423,am:1});},
+ bird(x,y,s,o={}){const f=o.flip?-1:1,z=(a,b)=>[x+a*s*f,y+b*s];D.shape([z(-1.2,-.5),z(-.5,-.9),z(.1,-1.25),z(.6,-1.6),z(1.05,-1.3),z(1.0,-.8),z(.6,-.25),z(-.1,-.1),z(-.6,-.3)],{fill:o.col||'#FFE96B',solid:true,w:o.w||7,s:o.s||430,am:1.5});D.shape([z(1.0,-1.25),z(1.45,-1.08),z(1.0,-.95)],{fill:'#ff7a1a',solid:true,c:false,w:6,s:431,am:1});D.dot(...z(.72,-1.25),s*.09);D.line([z(-.3,-.75),z(.1,-.45),z(.45,-.75)],{w:6,s:432,am:1});for(const a of[.1,.4])D.line([z(a,-.15),z(a+.02,.15)],{w:6,s:433+a,am:.6});},
+ car(x,y,s,col=R,o={}){const f=o.flip?-1:1,z=(a,b)=>[x+a*s*f,y+b*s];if(o.head)o.head(z);D.shape([z(-2.4,-.4),z(-2.4,-1.15),z(-1.5,-1.3),z(-1.0,-2.1),z(.7,-2.1),z(1.35,-1.3),z(2.4,-1.1),z(2.5,-.4)],{fill:col,w:10,s:440,c:false});D.shape([z(-1.1,-1.35),z(-.8,-1.9),z(-.15,-1.9),z(-.15,-1.35)],{fill:WH,solid:true,w:7,s:441,c:false});D.shape([z(.05,-1.35),z(.05,-1.9),z(.55,-1.9),z(1.0,-1.35)],{fill:WH,solid:true,w:7,s:442,c:false});for(const a of[-1.45,1.45]){D.circ(...z(a,-.42),s*.45,{fill:K,solid:true,w:7,s:443+a});D.circ(...z(a,-.42),s*.18,{fill:WH,solid:true,w:4,s:445+a});}},
+ // regen schuin naar links
+ rain(t,o={}){const n=o.n||26,x0=o.x0??-40,x1=o.x1??1120,y0=o.y0??620,y1=o.y1??1500;for(let j=0;j<n;j++){const q=(t*(o.v||1.5)+D.h1(j*3))%1,x=x0+D.h1(j*7+1)*(x1-x0)-q*70,y=y0+q*(y1-y0);D.line([[x,y],[x-13,y+46]],{w:7,s:600+j,col:o.col||'#2f7fe0',c:false,am:1});}},
+ snow(t,o={}){const n=o.n||34,x0=o.x0??0,x1=o.x1??1080,y0=o.y0??620,y1=o.y1??1500;for(let j=0;j<n;j++){const q=(t*.22*(.6+D.h1(j*5))+D.h1(j*3))%1;D.dot(x0+D.h1(j)*(x1-x0)+Math.sin(t*2+j)*10,y0+q*(y1-y0),o.r||7+D.h1(j*9)*5,WH);}},
+ stars(n=9,y0=640,y1=1000){for(let j=0;j<n;j++)D.text('*',70+D.h1(j*3)*940,y0+D.h1(j*5+2)*(y1-y0),24+D.h1(j)*14,{col:WH,s:j});},
+ // tekst in een spreekballon met een puntje naar (tx,ty)
+ bub(t,px,py,z,tx,ty,o={}){const w=Math.min(D.wid(t,z),o.max||900)/2+z*.6,h=z*1.9;D.shape([[px-w,py-h/2],[px+w,py-h/2-3],[px+w+3,py+h/2],[px-w-2,py+h/2+2]],{fill:o.bg||WH,solid:true,c:false,w:8,s:o.s||t.length+50});D.shape([[px+(tx>px?.25:-.25)*w-16,py+h/2-4],[tx,ty],[px+(tx>px?.25:-.25)*w+20,py+h/2-4]],{fill:o.bg||WH,solid:true,c:false,w:8,s:51,open:true});D.text(t,px,py+z*.48,z,{col:o.col||K,s:o.s||t.length,max:o.max||900});},
+ // ronde klok met wijzers, min = minuten
+ clock(x,y,r,min,o={}){D.circ(x,y,r,{fill:WH,solid:true,w:10,s:460});for(let i=0;i<12;i++){const a=i*Math.PI/6;D.line([[x+Math.sin(a)*r*.8,y-Math.cos(a)*r*.8],[x+Math.sin(a)*r*.92,y-Math.cos(a)*r*.92]],{w:6,s:461+i,am:.5});}const a=min/60*6.283,b=min/720*6.283;D.line([[x,y],[x+Math.sin(b)*r*.45,y-Math.cos(b)*r*.45]],{w:11,s:475,am:.6});D.line([[x,y],[x+Math.sin(a)*r*.72,y-Math.cos(a)*r*.72]],{w:8,s:476,am:.6,col:o.col||R});D.dot(x,y,r*.07);},
+ // vuurwerk, u = seconden na de knal
+ boom(x,y,r,u,col=R){if(u<0||u>1.1)return;const e=1-Math.pow(1-Math.min(1,u/.5),3),f=Math.max(0,(u-.45)/.65);for(let j=0;j<11;j++){const a=j/11*6.283+x,g=u>.45?f*f*r*.5:0;D.line([[x+Math.cos(a)*r*(.2+.8*f)*e,y+Math.sin(a)*r*(.2+.8*f)*e+g],[x+Math.cos(a)*r*e,y+Math.sin(a)*r*e+g]],{w:11*(1-f*.7),col,s:480+j,am:1.5});}},
+ palm(x,y,s,o={}){D.line([[x,y],[x+s*.12,y-s*.9],[x+s*.05,y-s*1.8]],{w:s*.13,col:'#7a4a25',s:x+1});for(const[a,b]of[[-.95,-1.5],[-.7,-2.25],[.1,-2.55],[.85,-2.2],[1.0,-1.45]])D.line([[x+s*.05,y-s*1.8],[x+a*s*.55,y+(b-.28)*s*.95],[x+a*s,y+b*s*.92]],{w:s*.15,col:'#1f8a4c',s:x+a*9,am:3});}
+};};
