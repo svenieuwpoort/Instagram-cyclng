@@ -44,6 +44,8 @@
  fans(x0,x1,y,s,cols,t,o={}){let i=0;for(let a=x0;a<=x1;a+=s*1.9,i++){const j=Math.abs(Math.sin(t*8+i*2.1))*s*.45,c=cols[i%cols.length],q=1000+i*9+(o.s||0);for(const e of[-1,1])D.line([[a+e*s*.45,y-s*1.0-j],[a+e*s*.95,y-s*(2.3+.25*Math.sin(t*9+i+e))-j]],{w:s*.22,s:q+e+3});D.shape([[a-s*.6,y+s*.7],[a-s*.55,y-s*.9-j],[a,y-s*1.15-j],[a+s*.55,y-s*.9-j],[a+s*.6,y+s*.7]],{fill:c,w:s*.13,s:q,am:2});D.circ(a,y-s*1.55-j,s*.48,{fill:['#f2b48c','#a9704a','#f6cfa8','#7a4a30'][i%4],solid:true,w:s*.13,s:q+6,am:1.5});D.dot(a-s*.15,y-s*1.6-j,s*.06);D.dot(a+s*.17,y-s*1.6-j,s*.06);D.circ(a,y-s*1.36-j,s*.1,{fill:K,solid:true,w:0,s:q+7});}},
  // logo in hetzelfde handschrift, met het uitroepteken in een zwart hokje
  logo(px,py,z=46,col=K,bg='#FFD21F'){const o={al:'l',col,s:3,w:z*.15};D.text('cycl',px,py,z,o);const w=D.wid('cycl',z)+z*.17;x.save();x.fillStyle=col;x.translate(px+w,py);x.rotate(-.03);x.beginPath();x.moveTo(0,-z*1.2);x.lineTo(z*.5,-z*1.17);x.lineTo(z*.48,z*.16);x.lineTo(-z*.02,z*.14);x.fill();x.restore();D.text('!',px+w+z*.15,py-z*.06,z*.86,{al:'l',col:bg,s:6,w:z*.17});D.text('ng',px+w+z*.66,py,z,{...o,s:8});},
- // samenwerking: verplicht label plus de naam, in dezelfde stift
- partner(name,{y=1560,col=K,paid=true}={}){D.text((paid?'paid partnership with ':'with ')+name,540,y,38,{col,s:77});}};
+ // samenwerking. window.PARTNER={name,col,paid} komt uit rec.js (PARTNER='{...}'). br() = merknaam of gewone tekst, bc() = merkkleur of gewone kleur
+ br:t=>(window.PARTNER||{}).name||t,bc:c=>(window.PARTNER||{}).col||c,
+ // label rechtsboven, altijd in beeld. paid:true hoort bij betaald, gesponsord of gekregen spullen
+ partner(col=K){const p=window.PARTNER;if(p)D.text((p.paid===false?'with ':'paid partnership with ')+p.name,1022,192,36,{al:'r',col,s:77,max:620});}};
  return C;};})();

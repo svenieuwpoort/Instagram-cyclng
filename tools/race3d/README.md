@@ -1,4 +1,6 @@
 # Cycl!ng 3D-video's
+
+> OUDE STIJL, niet meer gebruiken voor nieuwe posts (Sven 22-12-2026: te AI-achtig). De vaste stijl staat in tools/doodle. Alleen het rekenmodel voor Race the pro hieronder is nog nuttig.
 Eigen low-poly wereld in three.js, eigen geluid in numpy/scipy. Geen beelden, samples of muziek van anderen.
 
 - `world.js` bouwstenen: berg met 21 bochten, renners (`rider`), zittende renner (`sitter`), publiek, koe, chalets, vlaggen, borden, bomen, `field`/`strip` voor vlakke scènes

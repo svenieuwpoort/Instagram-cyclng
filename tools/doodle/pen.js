@@ -22,7 +22,7 @@ window.Pen=(cv)=>{const x=cv.getContext('2d');cv.width=W;cv.height=H;let boil=0,
  // stiftlijn. p = hoeveel er al getekend is
  const ink=(P,w,col,p,s)=>{const n=Math.max(1,Math.floor((P.length-1)*p));x.strokeStyle=col;x.lineCap=x.lineJoin='round';let i=0;while(i<n){const j=Math.min(n,i+3);const e=Math.min(1,.72+i*.09,.78+(P.length-1-i)*.08);x.lineWidth=w*e*(1+.16*vn(i*.13,s+21));x.beginPath();x.moveTo(P[i][0],P[i][1]);for(let k=i+1;k<=j;k++)x.lineTo(P[k][0],P[k][1]);x.stroke();i=j;}};
  const D={x,W,H,K,WH,cl,h1,vn,seed(v){sd=v;},
-  begin(t,c='#FFD21F'){boil=Math.floor(t*6)%4;sd=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(paper(c),0,0);},
+  begin(t,c='#FFD21F'){this.ink=c=='#FFD21F'?K:WH;boil=Math.floor(t*6)%4;sd=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(paper(c),0,0);},
   line(P,{w=10,col=K,p=1,c=true,am=3.2,s}={}){if(p<=0)return;const q=s??++sd;const R=wob(resample(c&&P.length>2?curve(P):P),am,q);ink(R,w,col,cl(p),q);return R[Math.floor((R.length-1)*cl(p))];},
   // vlak: kleur is gekrast en valt net naast de lijn; daarna de rand, die elkaar aan het eind net mist
   shape(P,{fill,w=10,col=K,p=1,c=true,am=3.2,s,gap=0,solid=false,ang=-.8,open=false}={}){if(p<=0)return;const q=s??++sd,Q=open?P:[...P,P[0]];let R=c?curve(Q):Q;R=wob(resample(R),am,q);const f=cl((p-.45)/.55);
