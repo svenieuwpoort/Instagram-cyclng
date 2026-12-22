@@ -31,5 +31,14 @@ Een partner zit in het verhaal, niet als logo eroverheen:
 - Een betaalde post gaat nooit online zonder akkoord van Sven op die ene deal. Hooguit 1 op 5 posts.
 - Voorbeeld voor partners: /mnt/project-files/cyclng/stift/samenwerking-voorbeeld.jpg
 
-## Profiel en banners
-`scenes/avatar.js` (versie 3 = de koe met helm, uitsnede 1080x1080 vanaf y 420) en `scenes/banner.js` (`SIZE=2560x1440 node rec.js banner 0` voor YouTube, `SIZE=1640x624` voor Facebook). Kant-en-klaar: /mnt/project-files/cyclng/stift/profiel/
+## Merkbeeld: de koe, het logo, profiel en banners (brand/)
+Sven keurde op 22-12 pas de vierde ronde goed genoeg. Wat het verschil maakte: een dikke penseellijn met dik en dun, en alles moet meteen "wielrennen" en "Cycl!ng" zeggen.
+
+    cd brand && node shot.js avatars.js <map>     # profielfoto, roze versie, koe los (transparant), koe van voren, beeldmerk C!
+    cd brand && node shot.js banners.js <map>     # youtube-banner, facebook-cover, logo-berg, logo-transparant
+
+- De koe (`vaart.js`): racestuur met roze stuurlint en remgrepen als hoorns (`stuur:1`), helm met het uitroepteken, wielerbril met bergen, tong in de wind, zwart shirt met CYCL!NG. In de video's gebruikt `C.cow` dezelfde kop. Altijd deze koe, geen andere varianten.
+- Het logo (`word.js`): dikke letters, roze uitroepteken met een wiel als punt. In de video's via `C.logo`.
+- Logo als berg (`banners.js`): renners klimmen over de letters, de koe staat boven met koffie. In elke letter een grap.
+- `ink.js`: penseel (`brush`), lijn met druk (`stroke`), vlak (`shape`), `halo` (rand om iets los te maken van zwart), `laag` (stiftstrepen in de inkt).
+- Kant-en-klaar: /mnt/project-files/cyclng/stift/profiel/definitief/ en repo brand/definitief/. Sven uploadt zelf.
