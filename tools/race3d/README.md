@@ -23,3 +23,13 @@ Sven vond de gladde 3D "AI-achtig". Elk beeld gaat daarom door `inker` in world.
 - `far` = afstand waarop inktlijnen vervagen. Doorzichtige meshes en `userData.noInk` krijgen geen lijn (sneeuw, sterren).
 - Lettertypes staan in fonts/ (OFL). rec3.js stopt als een lettertype ontbreekt en elk proces heeft een eigen html-bestand; samen een bestand delen gaf een keer schreefletters in een kwart van de beelden.
 - Bekijk altijd beelden uit alle vier de processen (framenummer mod 4) voor je post.
+
+## Vaste standaard van het account (Sven, 22-12-2026)
+Alles wat Cycl!ng plaatst komt uit deze map. Snelste weg: `sh make.sh <scene> <uit.mp4>` (bundelen, geluid, 4 processen renderen, coderen, ca. 30 s).
+- Elke video begint als inktschets die in een halve seconde wordt ingekleurd en eindigt weer als schets. Dat doet `inker` vanzelf (uniform `fill`, gebruikt `SC.len`).
+- In elke video staat een verstopte koe: `M.hidden(sc, V(x,y,z), draai, schaal)`. Controleer op volle grootte dat ze echt te vinden is.
+- 'me' is altijd het figuurtje in het roze (#FF5FA2) met witte helm, vaak met buikje.
+- people.js: `person` (zittend of staand, handen als punten), `table`, `chair`, `cup`, `RB` (regenboogkleuren). synth.py: `acc`, `waltz`, `bla`, `motor`, `horn`, `boom`, `shutter`.
+- `rider.pose(ph, st, tired, up)`: up=1 is juichen. `drawnFlag(teken, schaal)` voor vlaggen met een embleem.
+- Scenes: race, h2h, tour1903, xmas, girmay (sprint, finishboog, Nice), vos (waslijn), coffee (terras), types (zes voertuigen).
+- Staat een scene ver van de oorsprong (x > 600), zet dan `A.sky.position.copy(A.cam.position)` voor het renderen, anders wordt de lucht zwart.

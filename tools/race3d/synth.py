@@ -50,3 +50,29 @@ def beat(m,s,e,bpm=132,v=1,root=55,lead=True,full=True):
             for h in(0,.5): 
                 if t+h*b<e and (2*k+int(h*2))%8 in(0,1,3,4,6): m.add(t+h*b,pluck(root*4*2**(mel[(2*k+int(h*2))%8]/12)),.20*v)
         t+=b;k+=1
+
+# accordeon, gemompel, fluitje, trom, plof: gedeeld door meerdere scenes
+NOTE=dict(A2=110,C3=130.8,D3=146.8,E3=164.8,F3=174.6,G3=196,A3=220,B3=246.9,C4=261.6,D4=293.7,E4=329.6,F4=349.2,G4=392,A4=440,B4=493.9,C5=523.3,D5=587.3,E5=659.3,F5=698.5,G5=784,A5=880)
+def acc(f,d,v=1):
+    t=T(d);x=sum(((2*f*k*t)%2-1) for k in(1,1.006,.995))+.6*((4*f*t)%2-1);return lp(x,2400)*env(len(t),.03,min(.06,d/3))*(1+.12*np.sin(2*np.pi*6*t))*v*.22
+def waltz(m,s,e,bpm=180,v=1,mel=None):
+    CH=[('C3',('E4','G4','C5')),('A2',('E4','A4','C5')),('F3',('F4','A4','C5')),('G3',('F4','G4','B4'))]
+    mel=mel or [('E5',2),('G5',1),('E5',1),('C5',1),('E5',1),('A5',2),('G5',1),('D5',1),('F5',1),('B4',1)];b=60/bpm;t=s;i=0
+    while t<e-.05:
+        r,c=CH[i%4];m.add(t,bass(NOTE[r]/2,.3),.6*v)
+        for q in(1,2):
+            if t+q*b<e:
+                for n in c: m.add(t+q*b,acc(NOTE[n],b*.4),.17*v)
+        t+=3*b;i+=1
+    t=s;j=0
+    while t<e-.12: n,l=mel[j%len(mel)];d=max(.12,min(l*b*.9,e-t));m.add(t,acc(NOTE[n],d),.52*v);t+=l*b;j+=1
+def bla(g,d,f0=170):
+    o=np.zeros(int(d*sr));p=0
+    while p<d-.16:
+        l=g.uniform(.1,.17);t=T(l);f=f0*g.uniform(.85,1.25);x=((2*f*t*(1+.1*t/l))%2-1);q=g.uniform(500,1100);x=(bp(x,q*.8,q*1.25)+.6*bp(x,1500,2300))*env(len(t),.015,.04);i=int(p*sr);o[i:i+len(x)]+=x[:len(o)-i];p+=l+g.uniform(.0,.05)
+    return o
+def boom(g,f=60,d=.5): t=T(d);return (np.sin(2*np.pi*(f*t+7*(1-np.exp(-t*22))))+.4*lp(g.normal(size=len(t)),500))*np.exp(-t*8)
+def motor(g,d,f0=40,f1=160,v=1):
+    t=T(d);f=np.linspace(f0,f1,len(t))*(1+.04*np.sin(2*np.pi*9*t));p=np.cumsum(f)/sr;return lp(((2*p)%2-1)+.7*((3.01*p)%2-1)+.25*g.normal(size=len(t)),1500)*env(len(t),.04,.08)*v
+def horn(f=233,d=.5): t=T(d);return lp(((2*f*t)%2-1)+((2*f*1.26*t)%2-1),1800)*env(len(t),.02,.06)*.5
+def shutter(g): t=T(.09);x=bp(g.normal(size=len(t)),2000,8000)*np.exp(-t*70);return np.concatenate([x,x*.7])

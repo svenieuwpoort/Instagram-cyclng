@@ -1,0 +1,19 @@
+// staande en zittende mensen, meubels en kopjes. Handen (lh, rh) zijn punten in de ruimte van de persoon zelf
+import * as M from './world.js';const {THREE,V}=M;
+export const bx=(g,c,w,h,d,x,y,z)=>{const q=M.box(M.mat(c),w,h,d,x,y,z);g.add(q);return q;};
+export const cylr=(g,c,a,b,h,x,y,z,n=10)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,n),M.mat(c));q.position.set(x,y,z);q.castShadow=true;g.add(q);return q;};
+export function person({col='#FF5FA2',skin='#E3A883',hair='#6B4A33',top='helmet',tcol='#F4F3EE',legs='#1b1b1b',shades=false,beard=null,belly=0,bands=null}={}){const g=new THREE.Group(),J=M.mat(col),S=M.mat(skin),L=M.mat(legs),K=M.mat('#181818');
+ const L2=[-1,1].map(s=>({s,th:M.limb(g,L,.095),sh:M.limb(g,S,.06),ft:M.ball(g,K,.075,V(0,0,0),.8,.6,1.7),ua:M.limb(g,J,.075),fa:M.limb(g,S,.055),h:M.ball(g,S,.075,V(0,0,0))}));
+ const tor=M.limb(g,J,.2),sho=M.ball(g,J,.2,V(0,0,0),1.2,.75,.85),hip=M.ball(g,L,.19,V(0,0,0),1.05,.85,.95),bel=belly?M.ball(g,J,.24+belly*.1,V(0,0,0)):null,rb=(bands||[]).map(c=>M.limb(g,M.mat(c),.212));
+ const hd=new THREE.Group();g.add(hd);M.ball(hd,S,.165,V(0,0,0),.95,1.12,1);const eye=[-1,1].map(s=>M.ball(hd,K,.022,V(s*.06,.03,.155)));M.ball(hd,S,.035,V(0,-.02,.17));const mo=bx(hd,'#7A2F26',.075,.022,.03,0,-.085,.15);
+ if(shades)bx(hd,'#181818',.27,.065,.06,0,.035,.14);if(beard)M.ball(hd,M.mat(beard),.125,V(0,-.12,.06),1,.75,.9);
+ if(top=='helmet'){M.ball(hd,M.mat(tcol),.185,V(0,.075,-.02),.95,.72,1.22);}else if(top=='pony'){M.ball(hd,M.mat(hair),.18,V(0,.045,-.035),1,.98,.95);const p=M.stick(hd,M.mat(hair),.055,V(0,.06,-.18),V(0,-.22,-.3));eye.forEach(e=>e.position.z=.158);}else if(top=='beanie'){const b=M.ball(hd,M.mat(tcol),.18,V(0,.08,-.015),1,.85,1);M.ball(hd,M.mat('#F4F3EE'),.06,V(0,.25,-.02));}else M.ball(hd,M.mat(hair),.175,V(0,.06,-.03),1,.85,.95);
+ return{g,hd,mo,eye,pose({sit=false,lh=V(-.3,.8,.05),rh=V(.3,.8,.05),lean=0,nod=0,turn=0,talk=0,step=0}={}){const hy=sit?.56:.92,H=V(0,hy,sit?-.08:0),C=V(0,hy+.55,H.z+lean*.4);M.put(tor,H,C);sho.position.copy(C);hip.position.copy(H);if(bel)bel.position.set(0,hy+.22,H.z+.1);rb.forEach((r,i)=>{const a=H.clone().lerp(C,.66-i*.075);M.put(r,a,a.clone().add(V(0,-.04,0)));});
+  hd.position.set(0,C.y+.29,C.z+.04+lean*.1);hd.rotation.set(nod,turn,0);mo.scale.set(1,1+talk*3,1);
+  for(const l of L2){const a=V(l.s*.11,hy-.02,H.z),w=Math.sin(step*6+(l.s>0?Math.PI:0))*(step?.22:0),k=sit?V(l.s*.13,.54,.36):V(l.s*.11,.5,w*.5+.02),f=sit?V(l.s*.13,.08,.38):V(l.s*.11,.07,w);M.put(l.th,a,k);M.put(l.sh,k,f);l.ft.position.copy(f).add(V(0,-.02,.05));
+   const s0=V(l.s*.25,C.y-.02,C.z),ha=l.s<0?lh:rh,d=ha.clone().sub(s0),D=Math.min(d.length(),.62);const h2=s0.clone().addScaledVector(d.normalize(),D),el=s0.clone().lerp(h2,.5).add(V(l.s*.1,-.09*(h2.y>s0.y?-.3:1),-.05));M.put(l.ua,s0,el);M.put(l.fa,el,h2);l.h.position.copy(h2);l.hand=h2;}},hand:s=>L2[s<0?0:1].hand};}
+export function table(){const g=new THREE.Group();cylr(g,'#F4EFE2',.52,.52,.06,0,.78,0,16);cylr(g,'#4B4A48',.04,.04,.76,0,.39,0,6);cylr(g,'#4B4A48',.26,.3,.05,0,.03,0,12);return g;}
+export function chair(c='#8C5B34'){const g=new THREE.Group();bx(g,c,.5,.06,.5,0,.46,0);bx(g,c,.5,.09,.05,0,.92,-.25);bx(g,c,.5,.09,.05,0,.74,-.25);for(const x of[-.22,.22]){bx(g,c,.05,.98,.05,x,.49,-.25);bx(g,c,.05,.46,.05,x,.23,.22);}return g;}
+export function cup(kind){const g=new THREE.Group();const w='#FBF8F0';if(kind=='espresso'){cylr(g,w,.055,.04,.075,0,.05,0);cylr(g,'#3A2115',.046,.046,.01,0,.088,0);}else if(kind=='choc'){cylr(g,'#D8322A',.1,.085,.2,0,.11,0);M.ball(g,M.mat(w),.11,V(0,.25,0),1,.7,1);M.ball(g,M.mat(w),.08,V(0,.34,0),1,.7,1);M.ball(g,M.mat(w),.045,V(0,.41,0));}else{cylr(g,w,kind=='flat'?.085:.105,.06,.09,0,.055,0);cylr(g,'#C98A54',kind=='flat'?.075:.093,.08,.01,0,.1,0);cylr(g,w,.045,.045,.006,0,.108,0);}
+ const s=cylr(g,w,.14,.12,.015,0,.008,0,14);g.saucer=s;return g;}
+export const RB=['#3F7FC8','#D8322A','#1b1b1b','#FFD21F','#2FA84F'];
