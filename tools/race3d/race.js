@@ -67,7 +67,7 @@ export function draw(t){const rt=rtAt(t),wide=t>=T3&&t<T4,top=t>=T4;
  else if(!top){const q=ss(T3,T4-.4,t);look(V(mix(-58,-44,q),mix(84,98,q),mix(-132,-116,q)),V(mix(0,2,q),mix(58,66,q),112),50);A.light(V(0,60,100),135,-.62,1,-.55);
   const pd=START+TOT*Math.min(1,rt/END);trail=ribbonY(pd);sc.add(trail);}
  else{const q=ss(T4,T5+1.5,t),z=road(FIN).p.z;look(V(mix(.5,.9,q),YT+mix(2.0,2.2,q),z+mix(12.9,13.5,q)),V(mix(-.1,.1,q),YT+3.3,z),54);const a=mix(0,1,cl((rt-35)/80));A.light(V(0,YT,z),34,mix(.7,-.9,a),mix(1.1,.55,a),mix(.8,.5,a));}
- A.r.render(sc,cam);x.drawImage(A.r.domElement,0,0);
+ A.paint(cam,{t,far:wide?520:t<T1?230:150});x.drawImage(A.r.domElement,0,0);
  // ---- tekst
  const at=(r,h=2.05,k=1)=>proj(r.p.clone().add(V(0,h*k,0)));
  O.logo(70,196,K,t>=T1&&t<T2?Y:null);

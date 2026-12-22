@@ -44,7 +44,7 @@ k.go(len,t=>{const{O}=k,q=km(t),pa=Math.min(q,KA+.09),za=pa*U,zv=Math.min(q,KV)*
  else if(t<T3){const s=ss(T2-.2,T2+.8,t),z=Math.min(zc,KA*U+ (t>T2?(t-T2)*4.4:0));k.look(V(mix(0,.5,s),yz(z)+mix(t<T1?2.5:3.3,3.1,s),z-mix(t<T1?9.2:10.6,9.8,s)),V(0,yz(z)+mix(3.6,3.3,s),z+12),60);A.light(V(0,yz(z),z+22),46,.55,1,-.7);A.sc.fog.near=60;}
  else{const f=ss(T4,T4+.6,t),r=ss(T3,T4,t);k.look(V(XV+mix(-1.7,1.9,r),yz(zv)+mix(1.5,2.5,r),zv-mix(5.2,7.6,r)-f*.6),V(XV-.1,yz(zv)+mix(2.5,3.9,r),zv+7),mix(62,60,r),Math.sin(t*9)*.006*w*(1-f));A.light(V(XV,yz(zv),zv+16),34,.55,1,-.7);}
  wind.forEach(o=>{o.m.visible=t>=T3&&w>.15&&!(fall>.4);const u=((o.x+t*o.v*1.5)%1);o.m.position.set(XV-7+u*14,yz(zv)+.3+o.y*5,zv-3+o.z*17);o.m.material.opacity=.8*w*Math.sin(u*Math.PI);});
- k.render();O.logo(70,196,K);
+ k.render(t,{far:t<T3?170:150});O.logo(70,196,K);
  const pa3=k.proj(V(XA,yz(za)+2.15,za)),pv=k.proj(v.root.position.clone().add(V(0,2.15,0)));
  if(t<T1){O.tape("ventoux vs alpe d'huez",540,330,82,{rot:-.03});O.tape('same speed: 12 km/h',540,445,72,{bg:Y,fg:K,rot:.012});const e=cl((t-.35)/.2);O.tag(pa3[0],pa3[1],'alpe','13.8 km','#FF6B35',e);O.tag(pv[0],pv[1],'ventoux','21.5 km','#3FA7F5',e);}
  else if(t<T2){O.clock(hm(q),540,330,130);O.tag(pa3[0],pa3[1],'alpe',(KA-Math.min(q,KA)).toFixed(1)+' km','#FF6B35');O.tag(pv[0],pv[1],'ventoux',(KV-q).toFixed(1)+' km','#3FA7F5');}

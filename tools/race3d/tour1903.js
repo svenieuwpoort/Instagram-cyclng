@@ -25,7 +25,7 @@ const R=[...Array(N).keys()].map(i=>{const m=M.rider(i?jer[(i*5+Math.floor(i/9))
  const o=[...Array(N-2).keys()].map(i=>i+1);for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]];}for(let i=0;i<23;i++)R[o[i]].out=2.75+2.75*Math.pow(i/22,.85);for(let i=0;i<16;i++)R[o[23+i]].out=6.5+2.7*(i/15);}
 const T1=2.3,T2=5.9,T3=9.6,T4=11.7,T5=14.7;
 const SKY={d:[new THREE.Color('#FFC90A'),new THREE.Color('#FFF3BE')],n:[new THREE.Color('#141B3C'),new THREE.Color('#3A3F73')]};
-const stars=M.instanced(new THREE.IcosahedronGeometry(1,0),[...Array(170).keys()].map(()=>{const a=rnd()*6.28,e=.08+rnd()*1.1,r=700;return{x:Math.cos(a)*Math.cos(e)*r,y:Math.sin(e)*r,z:Math.sin(a)*Math.cos(e)*r,s:1.1+rnd()*2.2};}),new THREE.MeshBasicMaterial({color:'#FFF3BE',fog:false}));stars.castShadow=false;const moon=new THREE.Mesh(new THREE.SphereGeometry(34,16,12),new THREE.MeshBasicMaterial({color:'#FFF3BE',fog:false}));sc.add(stars,moon);
+const stars=M.instanced(new THREE.IcosahedronGeometry(1,0),[...Array(170).keys()].map(()=>{const a=rnd()*6.28,e=.08+rnd()*1.1,r=700;return{x:Math.cos(a)*Math.cos(e)*r,y:Math.sin(e)*r,z:Math.sin(a)*Math.cos(e)*r,s:1.1+rnd()*2.2};}),new THREE.MeshBasicMaterial({color:'#FFF3BE',fog:false}));stars.castShadow=false;stars.userData.noInk=true;const moon=new THREE.Mesh(new THREE.SphereGeometry(34,16,12),new THREE.MeshBasicMaterial({color:'#FFF3BE',fog:false}));sc.add(stars,moon);
 const u=A.sky.material.uniforms;function sky(n,f){u.a.value.copy(SKY.d[0]).lerp(SKY.n[0],n);u.b.value.copy(SKY.d[1]).lerp(SKY.n[1],n);sc.fog.color.copy(u.b.value);A.hemi.intensity=mix(1.7,.75,n);A.hemi.color.set(n>.5?'#9FB0FF':'#FFF6D8');A.sun.color.set(n>.5?'#B9C6FF':'#FFF0CF');A.sun.intensity=mix(2.6,1.15,n);stars.visible=moon.visible=n>.45;stars.position.copy(A.cam.position);moon.position.copy(A.cam.position).add(f);}
 // kattenfiguur aan de streep
 const cat=new THREE.Group();{const c=M.mat('#2f2a26');cat.add(M.box(c,.22,.24,.55,0,.32,0),M.box(c,.2,.2,.2,0,.5,.33),M.box(c,.05,.1,.05,-.07,.64,.33),M.box(c,.05,.1,.05,.07,.64,.33));for(const x of[-.07,.07])for(const z of[-.2,.2])cat.add(M.box(c,.06,.22,.06,x,.11,z));M.stick(cat,c,.03,V(0,.4,-.27),V(0,.78,-.42));cat.position.set(-1.5,.06,FZ+2.5);cat.rotation.y=.5;sc.add(cat);}
@@ -42,7 +42,7 @@ k.go(len,t=>{const{O}=k;let night=0,left=0,head=0;const sp=6.4;
   else{const g=R[59],ta=T4+1.15,zz=FZ-13+(t-ta)*4.6;if(t>ta-.2){g.m.pose(t<T5+.1?t*5:1.2,.5,.9);RM(g.m,V(.35+Math.sin(t*3)*.15,.06,Math.min(zz,FZ+4.2)),0,0,1.12);g.m.root.rotation.z=Math.sin(t*3.2)*.06;g.m.root.visible=true;}g.p=g.m.root.position.clone();k.look(V(1.3,1.7,FZ+11.6),V(0,3.2,FZ),56);}
   cat.visible=late&&days>1.4;A.light(V(0,0,FZ),32,late?mix(-.9,.9,cyc):.5,1,.55);sky(night,V(-120,330,-600));}
  CR.upd(t,t>=T4?cl((t-T4)/.5):t>=T3?0:0);
- k.render();O.logo(70,196,night>.5?W:K);const cnt=(n,s)=>{O.clock(String(n),540,480,150,n<=21);O.tape(s||'still riding',540,600,58,{hand:true,bg:W,fg:K,rot:.015});};
+ k.render(t,{far:t<T3?120:150});O.logo(70,196,night>.5?W:K);const cnt=(n,s)=>{O.clock(String(n),540,480,150,n<=21);O.tape(s||'still riding',540,600,58,{hand:true,bg:W,fg:K,rot:.015});};
  if(t<T1){O.tape('60 men started',540,330,104,{rot:-.03});O.tape('the first tour de france',540,450,72,{bg:Y,fg:K,rot:.012});}
  else if(t<T2){O.tape('stage 1: 467 km, all night',540,330,74,{e:(t-T1)/.18});cnt(left);}
  else if(t<T3){O.tape('stages 2 to 6',540,330,84,{e:(t-T2)/.18});cnt(left);}
