@@ -1,5 +1,7 @@
 // vaste figuren. s = straal van een wiel in pixels; (x,y) = punt op de grond
-(()=>{window.Cast=(D)=>{const{x,K,WH,cl}=D,SK='#f2b48c';
+(()=>{// merkbeelden een keer tekenen en daarna plakken
+const MK={},merk=(key,w,h,f)=>{if(!MK[key]){const c=document.createElement('canvas');f(Ink(c,Math.ceil(w),Math.ceil(h),2));MK[key]=c;}return MK[key];};
+window.Cast=(D)=>{const{x,K,WH,cl}=D,SK='#f2b48c';
  const ik=(a,b,l1,l2,dir=1)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.001),A=Math.atan2(dy,dx),c=Math.acos(cl2((l1*l1+d*d-l2*l2)/(2*l1*d)));return[a[0]+l1*Math.cos(A-dir*c),a[1]+l1*Math.sin(A-dir*c)];},cl2=v=>Math.max(-1,Math.min(1,v));
  const face=(P,s,o,q)=>{// hoofd, neus, oog, mond, helm. P(u,v) zet hoofdruimte om, kijkt naar rechts
   D.circ(...P(0,0),s*.62,{fill:o.skin||SK,solid:true,w:o.lw,s:q+1,am:2});const L=o.nose||0;if(L)D.limb([P(.5,.06),P(.5+L/2,.04),P(.5+L,.0)],s*.13,o.skin||SK,{lw:o.lw*.8,s:q+2});else D.line([P(.56,-.1),P(.8,.08),P(.56,.16)],{w:o.lw*.85,s:q+2,am:1});
@@ -29,7 +31,8 @@
   arm(lh,-1);D.shape([R(-.5,hy+.12),R(-.58,sy+.5),R(-.4,sy),R(.38,sy),R(.55+b*.3,sy+.6),R(.6+b*.75,hy-.55),R(.45+b*.3,hy+.16)],{fill:o.col||'#ff5fa2',w:lw,s:q+6,am:2.4});arm(rh,1);
   const nd=o.nod||0;face((u,v)=>[(.08+u*Math.cos(nd)-v*Math.sin(nd))*s,(sy-.62+u*Math.sin(nd)+v*Math.cos(nd))*s],s,o,q+14);x.restore();},
  cow(px,py,s,o={}){const lw=o.lw||Math.max(4,s*.1),q=o.s||90,n=o.nod||0;x.save();x.translate(px,py);if(o.flip)x.scale(-1,1);const R=(u,v)=>[u*s,v*s];for(const u of[-1.35,-.95,.75,1.12])D.limb([R(u,-1.2),R(u+.04,-.06)],s*.16,WH,{lw,s:q+u});D.line([R(-1.65,-2.2),R(-2.0,-1.6),R(-1.9,-1.0)],{w:lw,s:q+3,am:1.5});D.shape([R(-1.65,-1.2),R(-1.7,-2.2),R(-1.1,-2.5),R(.8,-2.45),R(1.4,-2.2),R(1.3,-1.2),R(0,-1.02)],{fill:WH,solid:true,w:lw,s:q+4,am:2});D.shape([R(-1.0,-2.4),R(-.2,-2.42),R(-.35,-1.75),R(-.95,-1.8)],{fill:K,w:0,s:q+5});D.shape([R(.35,-1.6),R(.95,-1.75),R(.9,-1.2),R(.45,-1.18)],{fill:K,w:0,s:q+6});
-  const P=(u,v)=>R(1.75+u*Math.cos(n)-v*Math.sin(n),-2.55+u*Math.sin(n)+v*Math.cos(n));D.line([P(-.35,-.45),P(-.5,-.85)],{w:lw,s:q+7,am:1});D.line([P(.1,-.5),P(.12,-.9)],{w:lw,s:q+8,am:1});D.shape([P(-.42,-.45),P(-.95,-.5),P(-.8,-.15),P(-.42,-.15)],{fill:WH,solid:true,w:lw*.9,s:q+9,am:1});D.shape([P(-.45,-.5),P(.2,-.52),P(.55,.1),P(.62,.5),P(.1,.62),P(-.35,.3)],{fill:WH,solid:true,w:lw,s:q+10,am:1.6});D.shape([P(.3,.05),P(.62,.12),P(.72,.52),P(.2,.62)],{fill:'#ff9fb6',solid:true,w:lw*.9,s:q+11,am:1});D.dot(...P(-.02,-.14),lw*.65);D.dot(...P(.5,.3),lw*.35);if(o.bell!==0)D.circ(...P(-.3,.75),s*.17,{fill:o.bellc||'#ff5fa2',solid:true,w:lw*.7,s:q+12,am:1});x.restore();},
+  // kop = de mascotte van de profielfoto (brand/cow.js), los getekend en opgeplakt; knikt met nod
+  const kop=merk('kop'+Math.round(s),Math.ceil(3.1*s),Math.ceil(3.3*s),I=>{I.x.translate(1.5*s,1.55*s);I.x.scale(s*.0031,s*.0031);vaart(I,{los:1,w:28,tong:0});});if(o.bell!==0)D.circ(1.5*s,-1.15*s,s*.2,{fill:o.bellc||'#ffd21f',solid:true,w:lw*.7,s:q+12,am:1});x.translate(1.45*s,-2.55*s);x.rotate(n-.05);x.drawImage(kop,-1.3*s,-1.55*s,3.1*s,3.3*s);x.restore();},
  tree(px,py,s,o={}){const q=o.s||px;D.line([[px,py],[px+2,py-s*.5]],{w:s*.13,col:'#7a4a25',s:q,am:2});const a=[];for(let i=0;i<5;i++){const y=py-s*.35-i*s*.42,w=s*(.62-.11*i);a.push([px-w,y],[px+w*.95,y-s*.1]);}a.push([px,py-s*2.45]);D.line(a,{w:s*.17,col:o.col||'#1f8a4c',s:q+1,am:3,c:false});},
  cup(px,py,s,o={}){const q=o.s||px;D.shape([[px-s*.5,py-s*.75],[px+s*.5,py-s*.75],[px+s*.36,py],[px-s*.36,py]],{fill:o.col||WH,solid:true,w:o.lw||6,s:q,c:false,am:1.5});D.line([[px+s*.45,py-s*.6],[px+s*.85,py-s*.5],[px+s*.42,py-s*.18]],{w:o.lw||6,s:q+1,am:1});},
  // tekst in een scheef getekend hokje (klok, bord, ballon)
@@ -42,8 +45,8 @@
  chair(px,py,s,o={}){D.line([[px-s*.95,py-s*3],[px-s*.7,py-s*1.35],[px+s*.75,py-s*1.35],[px+s*.8,py]],{w:s*.16,c:false,s:940,col:o.col||K});D.line([[px-s*.7,py-s*1.35],[px-s*.8,py]],{w:s*.16,s:941,col:o.col||K});},
  // publiek: rij koppen met armen in de lucht
  fans(x0,x1,y,s,cols,t,o={}){let i=0;for(let a=x0;a<=x1;a+=s*1.9,i++){const j=Math.abs(Math.sin(t*8+i*2.1))*s*.45,c=cols[i%cols.length],q=1000+i*9+(o.s||0);for(const e of[-1,1])D.line([[a+e*s*.45,y-s*1.0-j],[a+e*s*.95,y-s*(2.3+.25*Math.sin(t*9+i+e))-j]],{w:s*.22,s:q+e+3});D.shape([[a-s*.6,y+s*.7],[a-s*.55,y-s*.9-j],[a,y-s*1.15-j],[a+s*.55,y-s*.9-j],[a+s*.6,y+s*.7]],{fill:c,w:s*.13,s:q,am:2});D.circ(a,y-s*1.55-j,s*.48,{fill:['#f2b48c','#a9704a','#f6cfa8','#7a4a30'][i%4],solid:true,w:s*.13,s:q+6,am:1.5});D.dot(a-s*.15,y-s*1.6-j,s*.06);D.dot(a+s*.17,y-s*1.6-j,s*.06);D.circ(a,y-s*1.36-j,s*.1,{fill:K,solid:true,w:0,s:q+7});}},
- // logo in hetzelfde handschrift, met het uitroepteken in een zwart hokje
- logo(px,py,z=46,col=K,bg='#FFD21F'){const o={al:'l',col,s:3,w:z*.15};D.text('cycl',px,py,z,o);const w=D.wid('cycl',z)+z*.17;x.save();x.fillStyle=col;x.translate(px+w,py);x.rotate(-.03);x.beginPath();x.moveTo(0,-z*1.2);x.lineTo(z*.5,-z*1.17);x.lineTo(z*.48,z*.16);x.lineTo(-z*.02,z*.14);x.fill();x.restore();D.text('!',px+w+z*.15,py-z*.06,z*.86,{al:'l',col:bg,s:6,w:z*.17});D.text('ng',px+w+z*.66,py,z,{...o,s:8});},
+ // het echte logo (brand/word.js): dikke penseelletters, wiel als punt onder het uitroepteken
+ logo(px,py,z=46,col=K){const im=merk('logo'+z+col,z*8.4,z*1.9,I=>word(I,z*.1,z*1.6,z*1.25,{col,streep:0,velg:col==K?WH:'#2b3566'}));x.drawImage(im,px-z*.1,py-z*1.5,z*8.4,z*1.9);},
  // samenwerking. window.PARTNER={name,col,paid} komt uit rec.js (PARTNER='{...}'). br() = merknaam of gewone tekst, bc() = merkkleur of gewone kleur
  br:t=>(window.PARTNER||{}).name||t,bc:c=>(window.PARTNER||{}).col||c,
  // label rechtsboven, altijd in beeld. paid:true hoort bij betaald, gesponsord of gekregen spullen
