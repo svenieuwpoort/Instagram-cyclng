@@ -2,7 +2,7 @@
 // V = [onderdeel, van, tot, midden x en y op de pagina, breedte in beeld, scheef]
 window.MV=[['heel',1.15,3.35,750,1060,1640,0],['p',3.35,6.75,850,1190,1170,-.01],['a',6.75,8.95,268,1790,520,.02],['b',8.95,11.2,746,1790,520,-.02],['w',11.2,13.3,1231,1668,520,.018],['v',13.3,14.9,1231,1892,520,-.018],['z',14.9,17.1,750,1060,1640,0]];
 go(20.8,(t,D,C)=>{const x=D.x,K=D.K,W=D.WH,Q=window.MOO,V=window.MV,E=V[V.length-1][2],M=D.moo||(D.moo=MOOTEKEN(D,C)),R=M.R,A={};D.begin(t);
- for(const[k,a,b]of V)A[k]=Math.max(0,Math.min(t,b)-a);
+ for(const[k,a,b]of V)A[k]=Math.max(0,Math.min(t,b)-a);if(t>=V[V.length-1][1])A.p=1; // koe weer op de foto, anders klopt het aantal niet
  const leg=(px,py,s,rot,sx=540,sy=870)=>{x.save();x.translate(sx,sy);x.rotate(rot);x.scale(s,s);x.translate(-px,-py);x.fillStyle='rgba(60,35,0,.28)';x.fillRect(22,26,1500,2120);KRANT(D,C,t,A);x.restore();},
  // kleine krant die door de lucht vliegt: een keer getekend
  mini=(px,py,s,rot)=>{if(!window.MINI){const c=document.createElement('canvas'),d=Pen(c),k=Cast(d);Object.assign(k,Props(d,k));c.width=750;c.height=1060;d.x.scale(.5,.5);KRANT(d,k,0,{});window.MINI=c;}x.save();x.translate(px,py);x.rotate(rot);x.scale(s,s);x.drawImage(window.MINI,-750,-1060,1500,2120);x.strokeStyle=K;x.lineWidth=8/Math.max(s,.12);x.strokeRect(-750,-1060,1500,2120);x.restore();},
