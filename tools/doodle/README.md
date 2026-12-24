@@ -20,21 +20,27 @@ Alles wat Cycl!ng plaatst ziet eruit alsof het met een dikke stift op geel papie
 
 Verder `skin`, `pony:1` (vlecht), `col2`/`col3` (nummers 2 en 3), `decor` palm, boom, berg of zand. Uitslag altijd in 2 bronnen nakijken. De grap is elke keer nieuw en klopt met wat er die dag gebeurde.
 
-## The Weekly Moo (elke zondag, voorpagina met het nieuws van de week)
+## The Weekly Moo (elke zondag, levende voorpagina met het nieuws van de week)
+De koe gooit de zondagkrant naar je hoofd, de camera gaat langs de vakken en elke foto speelt zijn eigen grap af. Een vergrootglas zoekt koeien en aan het eind krijgt 'me' de volgende krant tegen zijn helm, zodat het filmpje doorloopt naar het begin.
+
 Kopieer `editions/voorbeeld.js` naar `editions/<datum>.js`, vul nieuwe teksten in en teken een nieuwe foto. Daarna:
 
-    sh moo.sh <datum> <map> test   # proefbeelden in /tmp/w/moovideo.jpg
-    sh moo.sh <datum> <map>        # moo-<datum>.jpg (voorpagina) en moo-<datum>.mp4 (18 s)
+    sh moo.sh <datum> <map> test   # voorpagina plus 21 proefbeelden in /tmp/w/moovideo.jpg
+    sh moo.sh <datum> <map>        # moo-<datum>.jpg (voorpagina) en moo-<datum>.mp4 (20,8 s), samen ca. 30 s werk
 
-- `head`: twee regels, samen kort (tot ongeveer 12 tekens per regel). Lange regels worden vanzelf kleiner.
-- `photo(D,C,t)`: vak van 960x532, linksboven is (0,0), grond op y=474. Klaar voor gebruik: `FOTO.winst(D,C,t,{win:{col,helmet,skin,top},fans})` en `FOTO.modder(...)`. Beter is elke week een eigen tekening. De koe staat altijd ergens op de foto.
-- `story1.draw` en `small.draw` zijn eigen tekeningen bij die stukjes. Zonder draw komen de fiets met prijskaartje en de taart terug, dus vul ze meestal in.
-- Vaste grappen die elke week terugkomen met een nieuwe draai: Dave die er alleen staat, het weer (altijd tegenwind), de advertentie onderaan en de man (43).
-- WAAR EN VERZONNEN GESCHEIDEN: de grote kop, de regel eronder en alles over echte renners is echt gebeurd en staat in minstens 2 bronnen. Geen verzonnen citaten, boetes, straffen of verdenkingen bij echte mensen. Verzonnen stukjes gaan alleen over naamloze fietsers, Dave, me en de koe. Geen grappen over blessures, ongelukken, overlijden of doping.
+De pagina zelf staat in `krant.js` (1500x2120), de camera in `scenes/moovideo.js` (`MV` = wanneer welk vak in beeld is), het geluid in `sound/moovideo_sound.py`.
+
+- `head`: twee regels, samen kort. Regel 1 wit op zwart, regel 2 (liefst een naam) enorm over de foto. `hook` = rode zin in de eerste seconde, standaard de kop.
+- `photo(D,C,t,u,M,kop)`: vak van 1420x756, grond op y=690. `kop()` zet de grote kop neer; teken lucht ervoor en figuren erna, dan staan die voor de letters. `u` = seconden sinds de camera er is (0 tot 3,4; 99 = klaar). Bij u=0 moet het beeld al kloppen. Bouw er iets in wat pas later gebeurt.
+- `story1.draw` (vak 444x270, u tot 2,2): elke week een nieuw schandaal met een clou rond u=1.
+- `story2` (Dave), `weather` en `ad` hebben een vaste animatie (`DAVE`, `WEER`, `AD` in krant.js). Nieuwe tekst is genoeg, maar verander minstens om de week ook de tekening via `draw`.
+- `M` bevat hulpjes: `M.F` vette letters met rand, `M.L` gewone tekst links, `M.ballon` spreekballon opzij, `M.agent`, `M.kop` koeienkop, `M.bezorger` koe op de fiets.
+- KOEIEN TELLEN: `hide` = verstopte koeien `[x,y,grootte,spiegel]`. Antwoord = 1 in de titel + 1 op de foto + aantal in `hide` (functie `KOEIEN()`). Elke week andere plekken en een ander aantal, nooit over tekst heen die je moet lezen. Zet in de volgende editie `last:'last week: 9 cows'`.
+- WAAR EN VERZONNEN GESCHEIDEN: de grote kop, de rode balk eronder en alles over echte renners is echt gebeurd en staat in minstens 2 bronnen. Geen verzonnen citaten, boetes, straffen of verdenkingen bij echte mensen, ook niet in een spreekballon. Verzonnen stukjes gaan alleen over naamloze fietsers, Dave, me en de koe. Geen grappen over blessures, ongelukken, overlijden of doping.
 - Eigen krantennaam houden, geen logo of opmaak van een bestaande krant.
 - Partnerplek: de advertentie rechtsonder. Alleen met akkoord van Sven en het label uit de kop Samenwerkingen.
 
-`SCALE=2` tekent een scene dubbel zo scherp, `EDITION` laadt een editiebestand en `IMGS=a.jpg,b.jpg` geeft een scene beelden mee (`rec.js`).
+`SCALE=2` tekent een scene dubbel zo scherp, `EDITION` laadt krant.js en een editiebestand (`rec.js`).
 
 ## Regels voor elke post
 - Geel papier (#FFD21F), nacht mag donkerblauw (#2b3566). Zwart, rood voor de clou, en de kleuren van de poppetjes.
