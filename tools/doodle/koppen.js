@@ -19,6 +19,8 @@ const WIE={
  poulidor:{n:['poulidor'],tag:'never wore yellow',hair:'#33251a',st:'pet',N:.38,b:.07,brow:1.25,col:'#7a3fa0',band:['#ffd21f'],pet:W,pet2:'#7a3fa0',rimpel:1},
  pogacar:{n:['pogačar'],tag:'5 tours already',hair:'#dfae52',st:'plukken',N:.29,brow:.85,col:W,band:['#d5202a',K],helm:W,helm2:'#d5202a'},
  vingegaard:{n:['vingegaard'],tag:'used to pack fish',hair:'#c79a5c',st:'kort',N:.4,brow:.8,col:'#ffd21f',band:[K],helm:W,helm2:K,mager:1},
+ indurain:{n:['indurain'],tag:'big mig',hair:'#2a1c14',st:'kort',N:.42,b:.05,brow:1.25,col:W,band:['#1c4fb0','#d5202a'],sk:'#e6a87c'},
+ kopecky:{n:['kopecky'],tag:'',hair:'#a5763f',st:'staart',N:.28,brow:.85,col:K,band:['#ffd21f','#d5202a'],lip:1},
  ganna:{n:['ganna'],hair:'#2a1c14',st:'kort',N:.36,b:.03,brow:1.25,baard:'#2a1c14'},
  niewiadoma:{n:['niewiadoma'],hair:'#c89a55',st:'staart',lang:1,N:.27,brow:.7,lip:1},
  roglic:{n:['roglič'],hair:'#5a3d26',st:'kort',N:.42,b:.03,brow:1,stoppel:.5},

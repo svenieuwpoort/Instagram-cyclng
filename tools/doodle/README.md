@@ -32,6 +32,10 @@ Idee van Sven naar voorbeeld van voetbalpagina 433. Alleen het idee is overgenom
 - `scenes/klas.js` klassenfoto: renners in het shirt van hun nieuwe ploeg. Alleen bevestigde transfers uit 2 bronnen.
 - `scenes/knechten.js` winnaar en knechten: `DATA='{"wie":"pogacar","naam":"...","plek":"willunga","koers":"tour down under, stage 5","goal":"alone, 2 km to go","help":["naam 1","naam 2"],"assist":"deltoro","begin":"from km zero","shirt":{"band":["#d5202a"]},"na":{...}}'`. `help` = volgorde op kop uit 2 koersverslagen, `assist` = kop uit `WIE`. Zonder een echt "twee weken later" een ander waar slot in `na` zetten. Te gebruiken naast `uitslag` als een ploeg het verschil maakte.
 
+- `scenes/club.js` wie een record deelt mag naar binnen: kloppen, oude leden aan de muur, jarenlang niemand, stempelkaart, nieuw lid, lege lijst voor de volgende. `DATA` met `titel`, `eis`, `leden` (vier van [kop uit `WIE`, jaar]), `wacht`, `nieuw`, `stempels` (vijf), `kaartgrap`, `lid`, `leeg`, `vraag`, `mijn`, `koe`. Bruikbaar bij elk record dat geëvenaard wordt.
+- `scenes/trui.js` touwtrekken om een trui: elke ronde dezelfde renner rechts en een ander links, `DATA` met `vast`, `rondes` ([jaar, wie, verschil, 1 als de vaste renner wint], vijf stuks), `slot`, `slotsub`, `vraag`. Bruikbaar bij elke koers waar iemand steeds op het podium staat.
+- Wissel af: gebruik per maand hooguit één keer dezelfde scène, en geef een record of rivaliteit elke keer een andere vorm (club, touwtrekken, toernooi, assists, klassenfoto).
+
 ## The Weekly Moo (elke zondag, levende voorpagina met het nieuws van de week)
 De koe gooit de zondagkrant naar je hoofd, de camera gaat langs de vakken en elke foto speelt zijn eigen grap af. Een vergrootglas zoekt koeien en aan het eind krijgt 'me' de volgende krant tegen zijn helm, zodat het filmpje doorloopt naar het begin.
 
