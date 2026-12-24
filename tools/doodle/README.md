@@ -94,3 +94,8 @@ Sven keurde op 22-12 pas de vierde ronde goed genoeg. Wat het verschil maakte: e
 - Logo als berg (`banners.js`): renners klimmen over de letters, de koe staat boven met koffie. In elke letter een grap.
 - `ink.js`: penseel (`brush`), lijn met druk (`stroke`), vlak (`shape`), `halo` (rand om iets los te maken van zwart), `laag` (stiftstrepen in de inkt).
 - Kant-en-klaar: /mnt/project-files/cyclng/stift/profiel/definitief/ en repo brand/definitief/. Sven uploadt zelf.
+
+## Populaire renners en de gewone kijker
+- `teckel` (20,6 s): profs met een teckel, daarna ik met de koe op mijn rug. `bank` (22 s): een etappe van 5 uur op de bank, met tv, chips en slapen.
+- Nieuwe spullen in `props.js`: `C.tkop` (kop van een teckel), `C.teckel` (hele hond, `len` = lengte), `C.rugteckel` (rugzak met hond op `C.rider`), `C.bank`, `C.leuning` en `C.tv(x,y,w,h,scherm)`. De functie `scherm(w,h)` tekent binnen het glas, oorsprong linksboven. Zak chips op tafel is de partnerplek.
+- Renners die weinig winnen: altijd met sympathie. Nooit "verliezer", geen verzonnen citaten, wel hun hond, vlog of rare hobby. De mislukking in het verhaal is altijd van "me".
