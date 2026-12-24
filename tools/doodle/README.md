@@ -20,6 +20,18 @@ Alles wat Cycl!ng plaatst ziet eruit alsof het met een dikke stift op geel papie
 
 Verder `skin`, `pony:1` (vlecht), `col2`/`col3` (nummers 2 en 3), `decor` palm, boom, berg of zand. Uitslag altijd in 2 bronnen nakijken. De grap is elke keer nieuw en klopt met wat er die dag gebeurde.
 
+## Grote koppen, toernooi, klassenfoto, winnaar en knechten (sinds 24-12-2026)
+Idee van Sven naar voorbeeld van voetbalpagina 433. Alleen het idee is overgenomen (duel, schema, presentatie, scorekaart), nooit hun beeld, tekst of opmaak.
+
+- `koppen.js`: `KOPPEN(D,C)` geeft `big(wie,x,y,s,{flip,t,mond,modder})` (kop van opzij met shirt), `beker`, `half` (tweede helft van het beeld met bliksemrand), `stralen`, `rond`. Nieuwe renner = een regel in `WIE`: haar, stijl (glad, bak, krul, kort, kuif, staart, pet, plukken), neus `N`/`b`, helm, `col`, `band`, `onder`, `mouw`. Vriendelijke spotprent uit bekende kenmerken, nooit een foto natrekken, geen logo's.
+- `scenes/cup.js` toernooi van 16 (`LOTING` = vaste loting). Kijkers typen vier letters, a of b per duel. `DATA='{"part":1}'` en `2` zijn de achtste finales. Volgende ronde:
+
+      DATA='{"part":3,"titel":["last 8","1 cup"],"sub":"quarter finals","duels":[["merckx","vos"],["boonen","vanaert"],["coppi","vollering"],["poulidor","pogacar"]],"door":["merckx","vos","boonen","vanaert","coppi","vollering","poulidor","pogacar"],"code":"abab","grap":["regel 1","regel 2"]}' sh make.sh cup uit.mp4
+
+  `door` streept de verliezers door in het schema. Elke ronde een nieuwe grap bij de code. Alleen echte stemmen noemen: tel de codes in de comments (Sven stuurt een schermafdruk). Zijn die er niet of is het gelijk, dan beslist de koe, en dat zeggen we er gewoon bij.
+- `scenes/klas.js` klassenfoto: renners in het shirt van hun nieuwe ploeg. Alleen bevestigde transfers uit 2 bronnen.
+- `scenes/knechten.js` winnaar en knechten: `DATA='{"wie":"pogacar","naam":"...","plek":"willunga","koers":"tour down under, stage 5","goal":"alone, 2 km to go","help":["naam 1","naam 2"],"assist":"deltoro","begin":"from km zero","shirt":{"band":["#d5202a"]},"na":{...}}'`. `help` = volgorde op kop uit 2 koersverslagen, `assist` = kop uit `WIE`. Zonder een echt "twee weken later" een ander waar slot in `na` zetten. Te gebruiken naast `uitslag` als een ploeg het verschil maakte.
+
 ## The Weekly Moo (elke zondag, levende voorpagina met het nieuws van de week)
 De koe gooit de zondagkrant naar je hoofd, de camera gaat langs de vakken en elke foto speelt zijn eigen grap af. Een vergrootglas zoekt koeien en aan het eind krijgt 'me' de volgende krant tegen zijn helm, zodat het filmpje doorloopt naar het begin.
 
@@ -48,6 +60,7 @@ De pagina zelf staat in `krant.js` (1500x2120), de camera in `scenes/moovideo.js
 - Eerste seconde: titel staat er al, er beweegt iets. Een grap of clou aan het eind, eindvraag in een woord te beantwoorden.
 - Tekst tussen x 55 en 1025, onderste 350 px leeg (knoppen van TikTok en Instagram). Titelbasis y 350 tot 500. Labels nooit over een hoofd of klok.
 - Omschrijvingen in spreektaal (Sven, altijd): 1 tot 3 korte zinnen zoals een fietser typt, gewone woorden, een gewone vraag. Geen beeldspraak, geen drieslag, geen feitenlijst, niet steeds "send this to". Lees hem hardop.
+- Gaat het over een renner die nog leeft, dan altijd taggen (Sven 24-12-2026): Instagram @naam in de tekst en in `carouselTags`, elders de volledige naam. Lijst met gecontroleerde namen: projectgeheugen, cyclng-tags.md. Een verkeerde naam in `carouselTags` laat de hele post mislukken.
 - Vooruit werken: alles wat niet van nieuws afhangt staat minstens 4 weken vooruit klaar.
 - Fouten mogen: scheef, naast de lijn, doorgestreept. Niets netjes uitlijnen.
 - Nooit in een caption beweren dat Sven het met de hand tekende. Volg de regels van elk platform voor AI-labels.
@@ -62,7 +75,7 @@ Een partner zit in het verhaal, niet als logo eroverheen:
 - NOOIT een echte renner of ploeg in een betaalde post zonder hun schriftelijke toestemming: dat lijkt op reclame door die renner. Betaalde posts gaan over types, 'me', de koe of de partner zelf.
 - Merknaam getekend in stift; logo alleen overnemen als de partner dat schriftelijk goed vindt.
 - Altijd ook het officiele label zetten: Instagram `isPaidPartnership` + `paidPartnershipBrands` (werkt alleen met een zakelijk account dat aan de Facebook-pagina hangt; Sven heeft nu een makersaccount), TikTok `commercialContentThirdParty: true`, YouTube zelf aanvinken bij betaalde promotie, en in de caption "ad" of "paid partnership" vooraan.
-- Samen posten met een renner, ploeg of pagina: Instagram `collaborators`. Alleen handles die Sven gaf.
+- Samen posten met een renner, ploeg of pagina: Instagram `collaborators`. Alleen gecontroleerde namen (projectgeheugen, cyclng-tags.md).
 - Een betaalde post gaat nooit online zonder akkoord van Sven op die ene deal. Hooguit 1 op 5 posts.
 - Voorbeeld voor partners: /mnt/project-files/cyclng/stift/samenwerking-voorbeeld.jpg
 
