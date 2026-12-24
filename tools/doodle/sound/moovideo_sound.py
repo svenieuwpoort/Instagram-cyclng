@@ -44,7 +44,7 @@ for a in(.2,.75): m.add(AD+a,ring(),.25)
 # tel de koeien
 m.add(Z,whoosh(g,.4),.8)
 for k in range(11): m.add(Z+.2+k*.17,pluck((262,294,311,294,262,294,311,349,370,349,392)[k],.16),.6)
-for a in(.75,1.25,1.72): m.add(Z+a,bell(1760,.4),.4);m.add(Z+a+.05,moo(.25),.3)
+for a in(.75,1.25,1.72): m.add(Z+a,bell(1760,.4),.4);m.add(Z+a+.05,moo(.35),.3)
 # koffie, krant, bonk
 waltz(m,E,E+2.3,150,.5);m.add(E+.35,clink(),.4);m.add(E+1.3,ring(),.4);m.add(E+1.55,ring(),.35);m.add(E+2.2,whoosh(g,.4),.9)
 m.add(E+2.62,hout(),1.2);m.add(E+2.63,boom(g,70,.3),.9);m.add(E+2.68,boing(),.7);m.add(E+2.95,moo(.6),.6);beat(m,E+3.1,L,152,.6,55,lead=False)
