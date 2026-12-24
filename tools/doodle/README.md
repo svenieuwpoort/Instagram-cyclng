@@ -20,6 +20,22 @@ Alles wat Cycl!ng plaatst ziet eruit alsof het met een dikke stift op geel papie
 
 Verder `skin`, `pony:1` (vlecht), `col2`/`col3` (nummers 2 en 3), `decor` palm, boom, berg of zand. Uitslag altijd in 2 bronnen nakijken. De grap is elke keer nieuw en klopt met wat er die dag gebeurde.
 
+## The Weekly Moo (elke zondag, voorpagina met het nieuws van de week)
+Kopieer `editions/voorbeeld.js` naar `editions/<datum>.js`, vul nieuwe teksten in en teken een nieuwe foto. Daarna:
+
+    sh moo.sh <datum> <map> test   # proefbeelden in /tmp/w/moovideo.jpg
+    sh moo.sh <datum> <map>        # moo-<datum>.jpg (voorpagina) en moo-<datum>.mp4 (18 s)
+
+- `head`: twee regels, samen kort (tot ongeveer 12 tekens per regel). Lange regels worden vanzelf kleiner.
+- `photo(D,C,t)`: vak van 960x532, linksboven is (0,0), grond op y=474. Klaar voor gebruik: `FOTO.winst(D,C,t,{win:{col,helmet,skin,top},fans})` en `FOTO.modder(...)`. Beter is elke week een eigen tekening. De koe staat altijd ergens op de foto.
+- `story1.draw` en `small.draw` zijn eigen tekeningen bij die stukjes. Zonder draw komen de fiets met prijskaartje en de taart terug, dus vul ze meestal in.
+- Vaste grappen die elke week terugkomen met een nieuwe draai: Dave die er alleen staat, het weer (altijd tegenwind), de advertentie onderaan en de man (43).
+- WAAR EN VERZONNEN GESCHEIDEN: de grote kop, de regel eronder en alles over echte renners is echt gebeurd en staat in minstens 2 bronnen. Geen verzonnen citaten, boetes, straffen of verdenkingen bij echte mensen. Verzonnen stukjes gaan alleen over naamloze fietsers, Dave, me en de koe. Geen grappen over blessures, ongelukken, overlijden of doping.
+- Eigen krantennaam houden, geen logo of opmaak van een bestaande krant.
+- Partnerplek: de advertentie rechtsonder. Alleen met akkoord van Sven en het label uit de kop Samenwerkingen.
+
+`SCALE=2` tekent een scene dubbel zo scherp, `EDITION` laadt een editiebestand en `IMGS=a.jpg,b.jpg` geeft een scene beelden mee (`rec.js`).
+
 ## Regels voor elke post
 - Geel papier (#FFD21F), nacht mag donkerblauw (#2b3566). Zwart, rood voor de clou, en de kleuren van de poppetjes.
 - 'me' = roze shirt, witte helm, buikje. Ergens loopt de koe.

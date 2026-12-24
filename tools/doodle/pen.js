@@ -12,7 +12,7 @@ const gl=c=>AC[c]?[...G[AC[c][0]],...AC[c].slice(1)]:G[c],gw=c=>{if(c==' ')retur
 // gladde lijn door de punten
 const curve=(P,n=9)=>{const r=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;r.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3)));}}r.push(P[P.length-1]);return r;};
 const resample=(P,d=7)=>{const r=[P[0]];let L=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l/d));for(let j=1;j<=n;j++)r.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);L+=l;}r.L=L;return r;};
-window.GLYPH={gl,gw};window.Pen=(cv)=>{const x=cv.getContext('2d');cv.width=W;cv.height=H;let boil=0,sd=0;
+window.GLYPH={gl,gw};window.Pen=(cv)=>{const SC=window.SCALE||1,x=cv.getContext('2d');cv.width=W*SC;cv.height=H*SC;let boil=0,sd=0;
  const papers={};const paper=c=>{if(papers[c])return papers[c];const q=document.createElement('canvas');q.width=W;q.height=H;const g=q.getContext('2d');g.fillStyle=c;g.fillRect(0,0,W,H);
   // papier: vlekkerig, vezels, een beetje ongelijk licht zoals op een foto van een vel
   const lo=document.createElement('canvas');lo.width=27;lo.height=48;const l=lo.getContext('2d'),d=l.createImageData(27,48);for(let i=0;i<27*48;i++){const v=h1(i*3.3)>.5?255:0;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=h1(i)*4;}l.putImageData(d,0,0);g.imageSmoothingQuality='high';g.drawImage(lo,0,0,W,H);
@@ -23,7 +23,7 @@ window.GLYPH={gl,gw};window.Pen=(cv)=>{const x=cv.getContext('2d');cv.width=W;cv
  // stiftlijn. p = hoeveel er al getekend is
  const ink=(P,w,col,p,s)=>{const n=Math.max(1,Math.floor((P.length-1)*p));x.strokeStyle=col;x.lineCap=x.lineJoin='round';let i=0;while(i<n){const j=Math.min(n,i+3);const e=Math.min(1,.72+i*.09,.78+(P.length-1-i)*.08);x.lineWidth=w*e*(1+.16*vn(i*.13,s+21));x.beginPath();x.moveTo(P[i][0],P[i][1]);for(let k=i+1;k<=j;k++)x.lineTo(P[k][0],P[k][1]);x.stroke();i=j;}};
  const D={x,W,H,K,WH,cl,h1,vn,seed(v){sd=v;},
-  begin(t,c='#FFD21F'){this.ink=c=='#FFD21F'?K:WH;boil=Math.floor(t*6)%4;sd=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.drawImage(paper(c),0,0);},
+  begin(t,c='#FFD21F'){this.ink=c=='#FFD21F'?K:WH;boil=Math.floor(t*6)%4;sd=0;x.setTransform(SC,0,0,SC,0,0);x.globalAlpha=1;x.drawImage(paper(c),0,0,W,H);},
   line(P,{w=10,col=K,p=1,c=true,am=3.2,s}={}){if(p<=0)return;const q=s??++sd;const R=wob(resample(c&&P.length>2?curve(P):P),am,q);ink(R,w,col,cl(p),q);return R[Math.floor((R.length-1)*cl(p))];},
   // vlak: kleur is gekrast en valt net naast de lijn; daarna de rand, die elkaar aan het eind net mist
   shape(P,{fill,w=10,col=K,p=1,c=true,am=3.2,s,gap=0,solid=false,ang=-.8,open=false}={}){if(p<=0)return;const q=s??++sd,Q=open?P:[...P,P[0]];let R=c?curve(Q):Q;R=wob(resample(R),am,q);const f=cl((p-.45)/.55);
