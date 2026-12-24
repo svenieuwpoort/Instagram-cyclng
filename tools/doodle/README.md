@@ -99,3 +99,7 @@ Sven keurde op 22-12 pas de vierde ronde goed genoeg. Wat het verschil maakte: e
 - `teckel` (20,6 s): profs met een teckel, daarna ik met de koe op mijn rug. `bank` (22 s): een etappe van 5 uur op de bank, met tv, chips en slapen.
 - Nieuwe spullen in `props.js`: `C.tkop` (kop van een teckel), `C.teckel` (hele hond, `len` = lengte), `C.rugteckel` (rugzak met hond op `C.rider`), `C.bank`, `C.leuning` en `C.tv(x,y,w,h,scherm)`. De functie `scherm(w,h)` tekent binnen het glas, oorsprong linksboven. Zak chips op tafel is de partnerplek.
 - Renners die weinig winnen: altijd met sympathie. Nooit "verliezer", geen verzonnen citaten, wel hun hond, vlog of rare hobby. De mislukking in het verhaal is altijd van "me".
+
+## Engagement: pauzespel en vervolgserie
+- `pauze` (12 s, loopt rond): gokkast met drie rijen die elk beeldje verspringt, precies 1 beeldje is de gouden koe. Vullen met DATA (`kop`, `rij`, `goud`, `onder`), aantallen per rij onderling ondeelbaar (9, 10, 11). Hooguit 1x per maand, telkens ander thema: je seizoen, je pechdag, je rol in de klassieker, je Tourploeg.
+- `koe01` (20,8 s): Road to the Tour, aflevering 1. Elke aflevering: bordje "road to the tour. ep N" bovenaan, dagen tot de Tour (start vr 2-7-2027 Edinburgh), één mislukking, en de kijker beslist wat er daarna gebeurt. `koefiets` in de scene zet de koe op de fiets.
