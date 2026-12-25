@@ -128,7 +128,10 @@ Ons vaste format voor echte video's van kijkers: de video ligt in een gat in het
 - Alleen met schriftelijke YES van de maker, naam erbij. Het geluid van de video gaat er altijd uit (muziek van de speaker is een claim). Origineel nooit in deze openbare repo, wel in /mnt/project-files/cyclng/fanclips/.
 - Voorbijgangers die groot in beeld komen krijgen een bord voor hun hoofd. Grappen gaan over het filmen van 'me', nooit over de mensen in beeld. Geen kinderen herkenbaar.
 - Een volgende: kopieer `scenes/clip01.js`, volg hoofden met een lijstje [tijd, x, y] (zie `pad`).
-- EINDE IS ALTIJD DE OPROEP (Sven 25-12-2026: "nog iets meer focus op dat mensen eigen filmpjes door moeten sturen"): laatste 4 s = leeg vak 'your clip here', 'dm or tag @cyclng', koe met leeg cijferbord. Omschrijving heeft 1 vraag: stuur een filmpje dat je zelf gemaakt hebt, je naam komt erbij. Dag erna de laatste 4 s los als story.
+- Regel `// SCHUIF 300` schuift de video omlaag, handig als de renner bovenin beeld staat en anders achter de titel verdwijnt.
+- Voorbeelden: `clip01` (Vingegaard, koe zoekt vlekken), `clip02` (Mezgec op de rollen, 'the only pro i can keep up with', koe ziet haar moeder in de bus). Elke clip een nieuwe openingsgrap, de koe die vlekken telt is vast.
+- Naam van de maker precies zoals die wil (voornaam of bijnaam mag). Wil iemand zijn account niet delen, dan nergens noemen, ook niet in deze repo.
+- EINDE IS ALTIJD DE OPROEP (Sven 25-12-2026: "nog iets meer focus op dat mensen eigen filmpjes door moeten sturen"): laatste 4 s = `C.jouwclip(t,u,[drie voorstellen],'ballon van de koe')`, leeg vak 'your clip here', 'dm or tag @cyclng', koe met leeg cijferbord. Omschrijving heeft 1 vraag: stuur een filmpje dat je zelf gemaakt hebt, je naam komt erbij. Dag erna de laatste 4 s los als story.
 
 ## Meeliften met renners (Sven, 25-12-2026: "doe dat regelmatig")
 - `braet` (19,8 s): de renner met de minste volgers van de Tour 2025. Hulpjes in de scene: `hart`, `bord` (kartonnen bord met naam), `weg` (landschap met weg), telefoon met teller en volgknop.
