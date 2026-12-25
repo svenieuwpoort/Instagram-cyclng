@@ -118,5 +118,6 @@ Alleen wat wij zelf in de hand hebben, dus geen likes of bereik. 100 punten: 50 
 
 ## Meeliften met renners (Sven, 25-12-2026: "doe dat regelmatig")
 - `braet` (19,8 s): de renner met de minste volgers van de Tour 2025. Hulpjes in de scene: `hart`, `bord` (kartonnen bord met naam), `weg` (landschap met weg), telefoon met teller en volgknop.
+- `rex` (21,4 s): Tim Rex in de Giro van 2026 als eigen speelhalspel, etappe = level. Nieuw in `cast.js`: `mouth:'hap'` met `hap` 0..1 (kauwende mond), `oog:'pijn'` en `oog:'draai'`. Hulpjes in de scene: `rij` (dingen die precies in de mond vallen), `accu`, `ster`, `flits`, `vlieg` (ook bij). Bewust geen beeld, naam of geluid van Pac-Man of een ander bestaand spel.
 - Vaste plek: dinsdag. De renner is de held, de mislukking is van 'me', en het einde vraagt iets wat zijn fans in een woord kunnen beantwoorden.
 - Instagram: de renner uitnodigen via `collaborators` (dan niet ook in `carouselTags`). Hooguit 2 uitnodigingen per week, alleen als de hele video over die renner gaat.
