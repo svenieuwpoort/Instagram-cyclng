@@ -103,3 +103,15 @@ Sven keurde op 22-12 pas de vierde ronde goed genoeg. Wat het verschil maakte: e
 ## Engagement: pauzespel en vervolgserie
 - `pauze` (12 s, loopt rond): gokkast met drie rijen die elk beeldje verspringt, precies 1 beeldje is de gouden koe. Vullen met DATA (`kop`, `rij`, `goud`, `onder`), aantallen per rij onderling ondeelbaar (9, 10, 11). Hooguit 1x per maand, telkens ander thema: je seizoen, je pechdag, je rol in de klassieker, je Tourploeg.
 - `koe01` (20,8 s): Road to the Tour, aflevering 1. Elke aflevering: bordje "road to the tour. ep N" bovenaan, dagen tot de Tour (start vr 2-7-2027 Edinburgh), één mislukking, en de kijker beslist wat er daarna gebeurt. `koefiets` in de scene zet de koe op de fiets.
+
+## Keuring: elke post 2% beter (Sven, 25-12-2026)
+Alleen wat wij zelf in de hand hebben, dus geen likes of bereik. 100 punten: 50 gemeten, 50 zelf beoordeeld.
+
+    python3 keur.py ../../posts/<datum>/*.mp4     # M = niveau 1, N2 = niveau 2 (strenger)
+
+- Zelf beoordelen, 10 punten per onderdeel en streng: openingsvraag (snapt iemand het in 1 seconde), grap of draai aan het eind, feiten (2 bronnen, geen claim die verouderd kan zijn), tekening (niets half in beeld of over tekst heen), omschrijving (spreektaal en zegt wat je moet typen).
+- Rente op rente: totaal van deze post >= totaal van de vorige video x 1,02. Niet gehaald: eerst beter maken, dan pas inplannen. Swipeposts vergelijk je met de vorige swipepost, alleen op de 50 eigen punten.
+- Niveaus: haalt een post 95 of meer, dan komt er een strenger niveau bij in keur.py, zo afgesteld dat dezelfde post nog ongeveer 70 haalt. Lat gaat nooit omlaag. We zitten op niveau 2, omdat niveau 1 op 25-12 vol was (50 van 50).
+- Punten zijn een middel. Meer beweging dan nodig levert expres niets op; een video die hoog scoort maar niet grappig is, gaat terug.
+- Wat het meeste scheelde: gevulde achtergrond die meebeweegt (`C.veld`, `C.heuvel`, `C.baan`, `C.kamer`, `C.hek`), figuren groot in beeld, iets dat in seconde 1 door beeld raast, een klap in het geluid op elke titelwissel. `make.sh` zet het geluid zelf op -13,5 LUFS.
+- Scores per post: projectgeheugen, cyclng-keuring.md. Nieuwe versies 25-12: `coffee2`, `vos2`, `types2`, `uur2`, `jaar2`.

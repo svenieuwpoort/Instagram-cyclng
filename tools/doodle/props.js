@@ -1,5 +1,18 @@
 // losse spullen en decor. (x,y) = punt op de grond, tenzij anders vermeld
 window.Props=(D,C)=>{const{K,WH}=D,R='#d5202a';return{
+ // gevulde grond onder de lijn, y = hoogte van de lijn
+ veld(y,col='#8cc152',o={}){D.shape([[-30,y],[270,y-5],[540,y+2],[810,y-4],[1110,y+3],[1110,1960],[-30,1960]],{fill:col,solid:true,w:12,s:o.s||4,c:false,am:2});},
+ // wielerbaan: publiek, reclameborden en houten vloer schieten voorbij. v = px per seconde, borden = teksten
+ baan(t,v,o={}){const y0=o.y0||900,y1=o.y1||1090,B=o.borden||['allez','moo','hop hop','cake'],CB=['#2f7fe0','#d5202a','#1f9d4d','#ff5fa2'],w=520,off=(t*v)%(w*4);C.fans(-30-(t*v*.35)%107,1130,y0+6,56,['#2f7fe0','#d5202a','#1f9d4d','#ff5fa2','#8c5bb0'],t*.8,{s:3});
+  for(let j=0;j<9;j++){const x=j*w-off;if(x>1100||x<-w)continue;const k=j%4;D.shape([[x,y0],[x+w,y0-2],[x+w,y1],[x,y1+2]],{fill:CB[k],solid:true,w:10,s:30+k,c:false});D.text(k==0?C.br(B[0]):B[k],x+w/2,y0+(y1-y0)*.72,100,{col:k==9?K:WH,s:35+k,max:w-90});}
+  D.shape([[-30,y1],[1110,y1-3],[1110,1960],[-30,1960]],{fill:'#dda15e',solid:true,w:10,s:40,c:false});for(let j=0;j<7;j++){const x=1300-((t*v*1.15+j*230)%1610);D.line([[x,y1+18],[x-90,1290],[x-230,1900]],{w:6,s:41+j,col:'#b87a3c',am:1});}
+  D.line([[-20,1240],[540,1236],[1100,1242]],{w:13,s:50,col:'#2f7fe0'});D.line([[-20,1600],[540,1604],[1100,1598]],{w:13,s:51,col:R});D.line([[-20,1668],[540,1664],[1100,1670]],{w:13,s:52});D.shape([[-30,1760],[1110,1756],[1110,1960],[-30,1960]],{fill:'#7cc6f2',solid:true,w:10,s:53,c:false});},
+ // rij gevulde heuvels of heg die meeschuift: om en om h0 en h1 hoog boven base, off = verschuiving in px
+ heuvel(base,h0,h1,col,off=0,o={}){const st=o.stap||260,d=((off%(st*2))+st*2)%(st*2),P=[[-st*2-d,base]];for(let k=-1;k<1100/st+4;k++)P.push([k*st-d,base-(k%2?h1:h0)]);P.push([1200+st*4,base]);D.shape(P,{fill:col,solid:true,w:o.w||10,s:o.s||6,am:2});},
+ // tuinhek, x = verschuiving
+ hek(y,h,x=0,o={}){const w=o.w||96;for(const q of[.3,.72])D.line([[-20,y-h*q],[1100,y-h*q-4]],{w:22,s:60+q*10,col:'#c9a27a'});for(let j=-1;j<1080/w+2;j++){const a=j*w-(((x%w)+w)%w),k=(j+Math.floor(x/w))%7;D.shape([[a+9,y],[a+9,y-h+20],[a+w/2,y-h-14],[a+w-9,y-h+20],[a+w-9,y]],{fill:o.col||WH,solid:true,w:8,s:62+((k%7)+7)%7,c:false,am:1.5});}},
+ // binnen: gekleurde muur met lambrisering tot y en een tegelvloer
+ kamer(y,o={}){const y0=o.y0||900;D.shape([[-30,y0],[1110,y0-4],[1110,y],[-30,y]],{fill:o.col||'#7fc9b8',solid:true,w:11,s:20,c:false});for(let j=0;j<8;j++)D.line([[j*155-10,y0+26],[j*155-14,y-22]],{w:6,s:21+j,col:o.lijn||'#5aa897',am:1.5});D.shape([[-30,y],[1110,y-3],[1110,1960],[-30,1960]],{fill:o.vloer||'#e8845a',solid:true,w:12,s:29,c:false});for(let j=0;j<9;j++)D.line([[540+(j-4)*120,y+10],[540+(j-4)*330,1930]],{w:5,s:30+j,col:o.voeg||'#c4663f',am:1});for(const q of[60,150,290])D.line([[-20,y+q],[1100,y+q]],{w:5,s:40+q,col:o.voeg||'#c4663f',am:1});},
  ground(y,o={}){D.line([[-20,y+4],[270,y-3],[540,y+3],[810,y-4],[1100,y+5]],{w:12,s:1,...o});},
  // strepen die voorbij schieten: v = snelheid in px per seconde
  speed(y,v,t,o={}){for(let j=0;j<(o.n||4);j++){const a=1250-((t*v+j*430)%1750);D.line([[a,y+j%2*30],[a+(o.l||170),y-3+j%2*30]],{w:8,s:5+j,col:o.col||K});}},
