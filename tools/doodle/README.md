@@ -117,6 +117,17 @@ Alleen wat wij zelf in de hand hebben, dus geen likes of bereik. 100 punten: 50 
 - Wat het meeste scheelde: gevulde achtergrond die meebeweegt (`C.veld`, `C.heuvel`, `C.baan`, `C.kamer`, `C.hek`), figuren groot in beeld, iets dat in seconde 1 door beeld raast, een klap in het geluid op elke titelwissel. `make.sh` zet het geluid zelf op -13,5 LUFS.
 - Scores per post: projectgeheugen, cyclng-keuring.md. Nieuwe versies 25-12: `coffee2`, `vos2`, `types2`, `uur2`, `jaar2`.
 
+## De koe keurt je filmpje (Sven, 25-12-2026)
+Ons vaste format voor echte video's van kijkers: de video ligt in een gat in het gele papier, alles eroverheen is stift. De koe geeft per stukje een cijfer en telt alleen vlekken en bollen.
+
+    sh clip.sh clip01 <video> proef 1 3.5 8     # proefbeelden met de echte video eronder: /tmp/w/clip01.jpg
+    sh clip.sh clip01 <video> uit.mp4
+
+- De regel `// KNIP a-b a-b` bovenaan de scene kiest de stukken. Beeldpunt (x,y) van een staande video van 720x1280 wordt (1,5x, 1,5y+90) op het doek.
+- Alleen met schriftelijke YES van de maker, naam erbij. Het geluid van de video gaat er altijd uit (muziek van de speaker is een claim). Origineel nooit in deze openbare repo, wel in /mnt/project-files/cyclng/fanclips/.
+- Voorbijgangers die groot in beeld komen krijgen een bord voor hun hoofd. Grappen gaan over het filmen van 'me', nooit over de mensen in beeld. Geen kinderen herkenbaar.
+- Een volgende: kopieer `scenes/clip01.js`, volg hoofden met een lijstje [tijd, x, y] (zie `pad`).
+
 ## Meeliften met renners (Sven, 25-12-2026: "doe dat regelmatig")
 - `braet` (19,8 s): de renner met de minste volgers van de Tour 2025. Hulpjes in de scene: `hart`, `bord` (kartonnen bord met naam), `weg` (landschap met weg), telefoon met teller en volgknop.
 - `rex` (21,4 s): Tim Rex in de Giro van 2026 als eigen speelhalspel, etappe = level. Nieuw in `cast.js`: `mouth:'hap'` met `hap` 0..1 (kauwende mond), `oog:'pijn'` en `oog:'draai'`. Hulpjes in de scene: `rij` (dingen die precies in de mond vallen), `accu`, `ster`, `flits`, `vlieg` (ook bij). Bewust geen beeld, naam of geluid van Pac-Man of een ander bestaand spel.
