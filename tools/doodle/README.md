@@ -51,9 +51,10 @@ De pagina zelf staat in `krant.js` (1500x2120), de camera in `scenes/moovideo.js
 - `story1.draw` (vak 444x270, u tot 2,2): elke week een nieuw schandaal met een clou rond u=1.
 - `story2` (Dave), `weather` en `ad` hebben een vaste animatie (`DAVE`, `WEER`, `AD` in krant.js). Nieuwe tekst is genoeg, maar verander minstens om de week ook de tekening via `draw`.
 - `M` bevat hulpjes: `M.F` vette letters met rand, `M.L` gewone tekst links, `M.ballon` spreekballon opzij, `M.agent`, `M.kop` koeienkop, `M.bezorger` koe op de fiets.
-- KOEIEN TELLEN: `hide` = verstopte koeien `[x,y,grootte,spiegel]`. Antwoord = 1 in de titel + 1 op de foto + aantal in `hide` (functie `KOEIEN()`). Elke week andere plekken en een ander aantal, nooit over tekst heen die je moet lezen. Zet in de volgende editie `last:'last week: 9 cows'`.
+- KOEIEN TELLEN: `hide` = verstopte koeien `[x,y,grootte,spiegel]`. Antwoord = 1 in de titel + 1 op de foto + aantal in `hide`, plus 1 als `ADCLIP` in de advertentie staat (functie `KOEIEN()`). Elke week andere plekken en een ander aantal, nooit over tekst heen die je moet lezen. Zet in de volgende editie `last:'last week: 9 cows'`.
 - WAAR EN VERZONNEN GESCHEIDEN: de grote kop, de rode balk eronder en alles over echte renners is echt gebeurd en staat in minstens 2 bronnen. Geen verzonnen citaten, boetes, straffen of verdenkingen bij echte mensen, ook niet in een spreekballon. Verzonnen stukjes gaan alleen over naamloze fietsers, Dave, me en de koe. Geen grappen over blessures, ongelukken, overlijden of doping.
 - Eigen krantennaam houden, geen logo of opmaak van een bestaande krant.
+- FILMPJES INSTUREN (Sven 25-12-2026): zolang er geen partner is staat in de advertentie de oproep `ad:{l:['wanted','your cycling clip','our cow rates it','dm @cyclng'],draw:ADCLIP}`. Regel 2 en 3 mogen elke week anders.
 - Partnerplek: de advertentie rechtsonder. Alleen met akkoord van Sven en het label uit de kop Samenwerkingen.
 
 `SCALE=2` tekent een scene dubbel zo scherp, `EDITION` laadt krant.js en een editiebestand (`rec.js`).
@@ -127,6 +128,7 @@ Ons vaste format voor echte video's van kijkers: de video ligt in een gat in het
 - Alleen met schriftelijke YES van de maker, naam erbij. Het geluid van de video gaat er altijd uit (muziek van de speaker is een claim). Origineel nooit in deze openbare repo, wel in /mnt/project-files/cyclng/fanclips/.
 - Voorbijgangers die groot in beeld komen krijgen een bord voor hun hoofd. Grappen gaan over het filmen van 'me', nooit over de mensen in beeld. Geen kinderen herkenbaar.
 - Een volgende: kopieer `scenes/clip01.js`, volg hoofden met een lijstje [tijd, x, y] (zie `pad`).
+- EINDE IS ALTIJD DE OPROEP (Sven 25-12-2026: "nog iets meer focus op dat mensen eigen filmpjes door moeten sturen"): laatste 4 s = leeg vak 'your clip here', 'dm or tag @cyclng', koe met leeg cijferbord. Omschrijving heeft 1 vraag: stuur een filmpje dat je zelf gemaakt hebt, je naam komt erbij. Dag erna de laatste 4 s los als story.
 
 ## Meeliften met renners (Sven, 25-12-2026: "doe dat regelmatig")
 - `braet` (19,8 s): de renner met de minste volgers van de Tour 2025. Hulpjes in de scene: `hart`, `bord` (kartonnen bord met naam), `weg` (landschap met weg), telefoon met teller en volgknop.
