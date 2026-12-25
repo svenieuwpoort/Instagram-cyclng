@@ -115,3 +115,8 @@ Alleen wat wij zelf in de hand hebben, dus geen likes of bereik. 100 punten: 50 
 - Punten zijn een middel. Meer beweging dan nodig levert expres niets op; een video die hoog scoort maar niet grappig is, gaat terug.
 - Wat het meeste scheelde: gevulde achtergrond die meebeweegt (`C.veld`, `C.heuvel`, `C.baan`, `C.kamer`, `C.hek`), figuren groot in beeld, iets dat in seconde 1 door beeld raast, een klap in het geluid op elke titelwissel. `make.sh` zet het geluid zelf op -13,5 LUFS.
 - Scores per post: projectgeheugen, cyclng-keuring.md. Nieuwe versies 25-12: `coffee2`, `vos2`, `types2`, `uur2`, `jaar2`.
+
+## Meeliften met renners (Sven, 25-12-2026: "doe dat regelmatig")
+- `braet` (19,8 s): de renner met de minste volgers van de Tour 2025. Hulpjes in de scene: `hart`, `bord` (kartonnen bord met naam), `weg` (landschap met weg), telefoon met teller en volgknop.
+- Vaste plek: dinsdag. De renner is de held, de mislukking is van 'me', en het einde vraagt iets wat zijn fans in een woord kunnen beantwoorden.
+- Instagram: de renner uitnodigen via `collaborators` (dan niet ook in `carouselTags`). Hooguit 2 uitnodigingen per week, alleen als de hele video over die renner gaat.
