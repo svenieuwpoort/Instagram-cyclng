@@ -139,3 +139,20 @@ Ons vaste format voor echte video's van kijkers: de video ligt in een gat in het
 - `rex` (21,4 s): Tim Rex in de Giro van 2026 als eigen speelhalspel, etappe = level. Nieuw in `cast.js`: `mouth:'hap'` met `hap` 0..1 (kauwende mond), `oog:'pijn'` en `oog:'draai'`. Hulpjes in de scene: `rij` (dingen die precies in de mond vallen), `accu`, `ster`, `flits`, `vlieg` (ook bij). Bewust geen beeld, naam of geluid van Pac-Man of een ander bestaand spel.
 - Vaste plek: dinsdag. De renner is de held, de mislukking is van 'me', en het einde vraagt iets wat zijn fans in een woord kunnen beantwoorden.
 - Instagram: de renner uitnodigen via `collaborators` (dan niet ook in `carouselTags`). Hooguit 2 uitnodigingen per week, alleen als de hele video over die renner gaat.
+
+## Muziek die bij de post past (Sven, 27-12-2026: "bijpassend geluid ipv altijd hetzelfde")
+- Alle muziek maken we zelf: `sound/muziek.py` heeft 15 stijlen (ska, rock, surf, swing, musette, western, ragtime, mystery, fanfare, funk, bossa, cumbia, disco, quiz, chip). Melodie en akkoorden zijn eigen werk, dus geen claim mogelijk. Nooit bestaande liedjes nazingen.
+- Klank: FluidSynth met de vrije soundfont FluidR3_GM (MIT-licentie). In een nieuwe container eerst: `apt-get install -y fluidsynth fluid-soundfont-gm`.
+- Welke stijl bij welke video: de tabel `KEUZE` onderaan `muziek.py` (scene: stijl, toonhoogte, tempo, startdeel). Nieuwe scene = nieuwe regel. Nooit twee dagen achter elkaar dezelfde stijl. The Weekly Moo wisselt vanzelf per week.
+- `sh make.sh` pakt de stijl vanzelf. Proberen: `MUZIEK=funk,2,1,0 sh make.sh ...`, oude trommel terug: `MUZIEK=uit`.
+- Alleen het geluid van een bestaande video vervangen (beeld blijft gelijk): `sh muziek.sh <scene> <in.mp4> <uit.mp4>`.
+- De muziek eindigt altijd met een slotakkoord 1 seconde voor het einde. Kies de lengte van een video zo dat lengte min 1 seconde een heel aantal maten is; dan vallen titelwissels op de tel.
+- Stilte voor de grap: zet in het geluidsbestand `m.stil=[(van,tot)]`, dan valt de muziek daar bijna weg.
+- Niemand van ons kan het geluid horen bij het maken. Controle is alleen gemeten (luidheid, tel). Zegt Sven dat een stijl niet klinkt: stijl wisselen in `KEUZE` en `muziek.sh` draaien.
+
+## Twee vaste experts: ontwerp en animatie (Sven, 27-12-2026)
+- Beschrijving: `.claude/agents/cyclng-ontwerp.md` en `.claude/agents/cyclng-animatie.md` in de hoofdmap van de repo. Ze lezen en meten alleen; ze plaatsen niets en passen de repo niet aan.
+- Elke nieuwe of aangepaste video gaat langs allebei voordat hij ingepland wordt. Ze geven elk een cijfer op 50, wat MOET, wat BETER kan en 1 les.
+- Wat zij zeggen is advies. Botst het met een regel van Sven, dan wint de regel.
+- Samenvoegen: plek en grootte van ontwerp, timing en beweging van animatie. Daarna opnieuw `keur.py` en naar de beelden kijken.
+- Lessen van de eerste ronde (stelvio, helm): op 0,0 s staat het onderwerp groot en rechtop in beeld en is de titel compleet; ballon altijd boven het hoofd en vlak bij wie praat; de grap boven y=1570; geen handen naast het hoofd (lijken oren); titelwissels op de tel; muziek een halve seconde weg voor de grap; in een trendpost geen partnerplek.

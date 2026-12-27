@@ -1,14 +1,16 @@
 from synth import *
 import sys
-C=[0,2.5,6.5,9.3,13,15.6];L=18;m=Mix(L);g=m.g
+C=[0,2.72,6.52,9.24,13.05,15.77];L=18.4;m=Mix(L);g=m.g
 for a in C[1:]: m.add(a,boom(g,78,.32),.95);m.add(a,ring() if a in(C[2],C[4]) else whoosh(g,.3),.4)
 m.add(0,whoosh(g,.5),.9);m.add(0,boom(g,70,.35),.9);m.add(.05,cheer(g,2.2)*env(int(2.2*sr),.05,.6),.35)
-beat(m,0,C[1],150,.62,55);beat(m,C[1],C[2],150,.7,55)
+beat(m,0,C[1],150,.62,55);m.add(1.75,moo(.6),.5)
+for j in range(4): m.add(1.0+j*.31,cowbell(480+60*(j%2)),.3)
+beat(m,C[1],C[2],150,.7,55)
 k=0;t=C[1]+.2
 while t<C[2]-.1: m.add(t,tick(1700+90*(k%4)),.16);t+=.2;k+=1
 m.add(C[1]+1.4,cowbell(620),.35);m.add(C[1]+2.6,horn(330,.3),.22)
 # plof, hijgen, koe
-m.add(C[2]+.02,boom(g,52,.5),1.0)
+m.add(C[2]+.33,boom(g,52,.5),1.0);m.stil=[(C[4]+.7,C[4]+1.65)]
 for j in range(6): n=int(.3*sr);m.add(C[2]+.35+j*.4,bp(g.normal(size=n),500,1800)*env(n,.12,.14),.34)
 for j in range(7): m.add(C[2]+.15+j*.13*(1+j*.1),tick(2500),.16)
 for j in range(4): m.add(C[2]+.3+j*.33,cowbell(480),.16)

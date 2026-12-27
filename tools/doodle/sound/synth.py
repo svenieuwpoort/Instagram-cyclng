@@ -1,17 +1,40 @@
 # Eigen geluid voor de 3D-video's. Alles wordt hier berekend: geen samples, geen muziek van anderen.
-import numpy as np, wave
+import numpy as np, wave, sys, os
 from scipy.signal import butter, sosfilt
 sr=44100
+def stijl():
+    """muziekstijl van deze video uit muziek.KEUZE; MUZIEK=uit geeft de oude trom terug, MUZIEK=stijl,toonsoort,tempo,melodie kiest zelf"""
+    k=os.environ.get('MUZIEK')
+    if k=='uit': return None
+    if k: a=k.split(',');return (a[0],int(a[1]) if len(a)>1 else 0,float(a[2]) if len(a)>2 else 1,int(a[3]) if len(a)>3 else 0)
+    import muziek
+    n=os.path.basename(sys.argv[0]).replace('_sound.py','')
+    if n=='moovideo' and os.environ.get('EDITION','')[:2]=='20': # de krant krijgt elke week een andere stijl
+        import datetime;w=datetime.date.fromisoformat(os.environ['EDITION']).isocalendar()[1];return (('swing','cumbia','ska','ragtime','funk','surf')[w%6],w%5,1,w%2)
+    return muziek.KEUZE.get(n)
 class Mix:
-    def __init__(s,sec,seed=4): s.n=int(sr*sec);s.a=np.zeros(s.n);s.g=np.random.default_rng(seed)
+    def __init__(s,sec,seed=4): s.n=int(sr*sec);s.a=np.zeros(s.n);s.g=np.random.default_rng(seed);s.seg=[];s.K=stijl()
     def add(s,at,x,v=1):
         i=int(at*sr)
         if i<0: x=x[-i:];i=0
         m=min(len(x),s.n-i)
         if m>0: s.a[i:i+m]+=x[:m]*v
     def save(s,p,peak=.86):
+        if s.K and s.seg: return s.save2(p,peak)
         a=np.tanh(s.a*1.15);a[-int(.25*sr):]*=np.linspace(1,0,int(.25*sr));a/=abs(a).max()/peak
         w=wave.open(p,'wb');w.setparams((1,2,sr,s.n,'NONE',''));w.writeframes((a*32767).astype('<i2').tobytes())
+    def save2(s,p,peak):
+        # doorlopende muziek (stereo) onder de effecten: vol waar de scene een ritme vraagt, zachter daarbuiten, en even opzij voor een harde klap
+        import muziek
+        k,key,tempo,van=s.K;M,_,_=muziek.spoor(k,key,tempo,van,s.n/sr);M=np.vstack([M,np.zeros((max(0,s.n-len(M)),2))])[:s.n]
+        g=np.full(s.n,.6)
+        for a,b,v in s.seg: g[int(max(0,a)*sr):int(b*sr)]=np.maximum(g[int(max(0,a)*sr):int(b*sr)],min(1,.72+.4*v))
+        for a,b in getattr(s,'stil',[]): g[int(a*sr):int(b*sr)]*=.12
+        g[-int(1.1*sr):]=1;w=int(.12*sr);z=lambda x:np.convolve(np.pad(x[::50],w//100,mode='edge'),np.ones(w//50//1|1)/(w//50|1),'same')
+        g=np.interp(np.arange(s.n),np.arange(len(g[::50]))*50,z(g)[w//100:w//100+len(g[::50])])
+        e=np.tanh(s.a*1.05);q=lp(np.abs(e),6,1);g*=1-.5*np.clip(q/.3,0,1)
+        o=e[:,None]*.85+M*(g*.15)[:,None];o=np.tanh(o*1.1);f=int(.12*sr);o[-f:]*=np.linspace(1,0,f)[:,None];o*=peak/abs(o).max()
+        w=wave.open(p,'wb');w.setparams((2,2,sr,s.n,'NONE',''));w.writeframes((o*32767).astype('<i2').tobytes())
 def T(d): return np.arange(int(d*sr))/sr
 def bp(x,lo,hi,o=2): return sosfilt(butter(o,[lo,hi],'band',fs=sr,output='sos'),x)
 def lp(x,f,o=2): return sosfilt(butter(o,f,fs=sr,output='sos'),x)
@@ -21,7 +44,7 @@ def kick(): t=T(.28);return np.sin(2*np.pi*(48*t+9*(1-np.exp(-t*32))))*np.exp(-t
 def clap(g): t=T(.16);return bp(g.normal(size=len(t)),900,3800)*np.exp(-t*26)*1.6
 def hat(g): t=T(.05);return bp(g.normal(size=len(t)),6500,14000)*np.exp(-t*80)
 def bass(f,d=.2): t=T(d);return lp(np.sign(np.sin(2*np.pi*f*t))*.6+np.sin(2*np.pi*f*t),420)*np.exp(-t*5)*env(len(t),.004,.03)
-def pluck(f,d=.35): t=T(d);return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t+.4)+.2*np.sin(6*np.pi*f*t))*np.exp(-t*11)
+def pluck(f,d=.35): t=T(d);return (.4 if stijl() else 1)*(np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t+.4)+.2*np.sin(6*np.pi*f*t))*np.exp(-t*11)
 def bell(f=1318,d=1.1): t=T(d);return sum(v*np.sin(2*np.pi*f*k*t)*np.exp(-t*q) for k,v,q in((1,.6,4),(2.01,.3,6),(2.99,.2,9),(4.2,.1,14)))
 def cowbell(f=540): t=T(.35);return bp(np.sign(np.sin(2*np.pi*f*t))+np.sign(np.sin(2*np.pi*f*1.48*t)),400,3000)*np.exp(-t*16)*.6
 def ring(): t=T(.5);return (np.sin(2*np.pi*2350*t)+.6*np.sin(2*np.pi*3710*t))*np.exp(-t*7)*(.6+.4*np.sign(np.sin(2*np.pi*24*t)))
@@ -40,6 +63,7 @@ def clink(): t=T(.2);return (np.sin(2*np.pi*3100*t)+.7*np.sin(2*np.pi*4650*t))*n
 def tick(f=1900): t=T(.03);return np.sin(2*np.pi*f*t)*np.exp(-t*160)
 def whoosh(g,d=.35): t=T(d);return bp(g.normal(size=len(t)),500,3500)*np.sin(np.pi*t/d)**2
 def beat(m,s,e,bpm=132,v=1,root=55,lead=True,full=True):
+    if m.K: m.seg.append((s,e,v));return
     b=60/bpm;k=0;t=s;line=[0,0,3,0,5,0,3,-2];mel=[12,15,19,15,22,19,15,17]
     while t<e-.02:
         m.add(t,kick(),.95*v)
@@ -54,8 +78,9 @@ def beat(m,s,e,bpm=132,v=1,root=55,lead=True,full=True):
 # accordeon, gemompel, fluitje, trom, plof: gedeeld door meerdere scenes
 NOTE=dict(A2=110,C3=130.8,D3=146.8,E3=164.8,F3=174.6,G3=196,A3=220,B3=246.9,C4=261.6,D4=293.7,E4=329.6,F4=349.2,G4=392,A4=440,B4=493.9,C5=523.3,D5=587.3,E5=659.3,F5=698.5,G5=784,A5=880)
 def acc(f,d,v=1):
-    t=T(d);x=sum(((2*f*k*t)%2-1) for k in(1,1.006,.995))+.6*((4*f*t)%2-1);return lp(x,2400)*env(len(t),.03,min(.06,d/3))*(1+.12*np.sin(2*np.pi*6*t))*v*.22
+    v*=.3 if stijl() else 1;t=T(d);x=sum(((2*f*k*t)%2-1) for k in(1,1.006,.995))+.6*((4*f*t)%2-1);return lp(x,2400)*env(len(t),.03,min(.06,d/3))*(1+.12*np.sin(2*np.pi*6*t))*v*.22
 def waltz(m,s,e,bpm=180,v=1,mel=None):
+    if m.K: m.seg.append((s,e,v));return
     CH=[('C3',('E4','G4','C5')),('A2',('E4','A4','C5')),('F3',('F4','A4','C5')),('G3',('F4','G4','B4'))]
     mel=mel or [('E5',2),('G5',1),('E5',1),('C5',1),('E5',1),('A5',2),('G5',1),('D5',1),('F5',1),('B4',1)];b=60/bpm;t=s;i=0
     while t<e-.05:
