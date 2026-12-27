@@ -19,12 +19,21 @@ m.add(H,boom(g,52,.7),1.15);m.add(H,clap(g),.8);m.add(H+.03,cowbell(),.5)
 for k,f in enumerate((233,233,311)): m.add(H+.3+k*.17,horn(f,.15 if k<2 else .5),.7)
 beat(m,H+.3,PF,152,.8,55)
 # de foto
-m.add(PF,whoosh(g,.4),.9);beat(m,PF+.05,PF+.6,152,.7,49);m.add(PF+.52,rem(.48),.33);m.add(PF+.6,fluit(.45),.5);m.add(PF+.65,sirene(1.1),.22)
-for a in(.85,1.02): m.add(PF+a,bla(g,.15,125),.7)
-m.add(PF+1.75,bell(1568,.9),.55)
-for a in(1.85,2.0,2.15,2.3): m.add(PF+a,bla(g,.14,135+25*(a>2)),.65)
-for k in range(7): m.add(PF+2.1+k*.17,pluck((330,311,294,277,262,247,233)[k],.16),.55)
-beat(m,PF+1.75,A,152,.35,49,lead=False)
+def foto_politie():
+    m.add(PF,whoosh(g,.4),.9);beat(m,PF+.05,PF+.6,152,.7,49);m.add(PF+.52,rem(.48),.33);m.add(PF+.6,fluit(.45),.5);m.add(PF+.65,sirene(1.1),.22)
+    for a in(.85,1.02): m.add(PF+a,bla(g,.15,125),.7)
+    m.add(PF+1.75,bell(1568,.9),.55)
+    for a in(1.85,2.0,2.15,2.3): m.add(PF+a,bla(g,.14,135+25*(a>2)),.65)
+    for k in range(7): m.add(PF+2.1+k*.17,pluck((330,311,294,277,262,247,233)[k],.16),.55)
+    beat(m,PF+1.75,A,152,.35,49,lead=False)
+def foto_donuts():                      # editie 27-12-2026: gooien, juichen, koe neemt de kist mee
+    m.add(PF,whoosh(g,.4),.9);beat(m,PF+.05,A,152,.6,49)
+    m.add(PF+.15,cheer(g,1.7)*env(int(1.7*sr),.1,.4),.5)
+    for k in range(5): m.add(PF+.2+k*.32,whoosh(g,.18),.7);m.add(PF+.4+k*.32,pluck((523,587,659,784,880)[k],.16),.5)
+    m.add(PF+1.75,moo(.6),.8);m.add(PF+1.8,cowbell(),.4)
+    for a in(1.9,2.05,2.2): m.add(PF+a,bla(g,.14,150),.5)
+import os
+{'2026-12-27':foto_donuts}.get(os.environ.get('EDITION'),foto_politie)()
 # de prijs
 m.add(A,whoosh(g,.4),.85);waltz(m,A+.1,A+1.0,170,.4);m.add(A+1.05,boing(),.9);m.add(A+1.08,cowbell(),.4)
 for k,f in enumerate((233,220,208,196)): m.add(A+1.25+k*.2,toeter(f,.18 if k<3 else .4),.5)

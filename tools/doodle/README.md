@@ -48,6 +48,7 @@ De pagina zelf staat in `krant.js` (1500x2120), de camera in `scenes/moovideo.js
 
 - `head`: twee regels, samen kort. Regel 1 wit op zwart, regel 2 (liefst een naam) enorm over de foto. `hook` = rode zin in de eerste seconde, standaard de kop.
 - `photo(D,C,t,u,M,kop)`: vak van 1420x756, grond op y=690. `kop()` zet de grote kop neer; teken lucht ervoor en figuren erna, dan staan die voor de letters. `u` = seconden sinds de camera er is (0 tot 3,4; 99 = klaar). Bij u=0 moet het beeld al kloppen. Bouw er iets in wat pas later gebeurt.
+- `fx` (mag weg): x van de camera op de foto, standaard 850; lager = verder naar links. Geluid bij de foto kies je per editie in `sound/moovideo_sound.py` (`foto_...`).
 - `story1.draw` (vak 444x270, u tot 2,2): elke week een nieuw schandaal met een clou rond u=1.
 - `story2` (Dave), `weather` en `ad` hebben een vaste animatie (`DAVE`, `WEER`, `AD` in krant.js). Nieuwe tekst is genoeg, maar verander minstens om de week ook de tekening via `draw`.
 - `M` bevat hulpjes: `M.F` vette letters met rand, `M.L` gewone tekst links, `M.ballon` spreekballon opzij, `M.agent`, `M.kop` koeienkop, `M.bezorger` koe op de fiets.
