@@ -1,7 +1,7 @@
 // breaking 27-12-2026 (idee Sven): Thibau Nys en Wout van Aert moesten in de wereldbeker cross in Namen allebei van schoen wisselen. Dus: Assepoester, met een glazen crossschoen.
 // Feiten: beiden een kapotte schoen en een wissel tijdens de koers (cyclingflash.com, wielerflits.be, cyclinguptodate.com); Van Aert wint, eerste crosszege in bijna twee jaar (domestiquecycling.com, tour-magazin.de, cyclingmagazine.ca); Nys 6e op 1:15 (wielerflits.nl, cyclinguptodate.com).
 // Het oude sprookje, eigen tekening: niets uit een film. Geen partner in deze video, want er staan echte renners in.
-go(15.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',B='#2f7fe0',Y='#ffd21f',Br='#8a5a34',GL='#c9f0fb',KP=D.kp||(D.kp=KOPPEN(D,C)),T=[0,2.6,4.9,7.2,9.8,12.3];let i=T.findIndex((a,j)=>t>=a&&t<(T[j+1]||99));const u=t-T[i];D.begin(t);
+go(16.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',B='#2f7fe0',Y='#ffd21f',Br='#8a5a34',GL='#c9f0fb',KP=D.kp||(D.kp=KOPPEN(D,C)),T=[0,2.7,5.0,7.6,9.9,12.5];let i=T.findIndex((a,j)=>t>=a&&t<(T[j+1]||99));const u=t-T[i];D.begin(t);
  const nys={n:['nys'],hair:'#c9a86a',st:'kort',N:.3,brow:.95,col:B,band:[W],helm:B,helm2:W},me={col:P,helmet:W,belly:1.1,s:200},wout={col:Y,helmet:K,s:300},
  hd=(a,b,o={})=>{D.text(a,540,350,o.z||104,{s:i+3,p:i?on(u,-.12,.26):1,max:930});if(b)D.text(b,540,466,o.z2||76,{col:R,s:i+11,p:i?on(u,.12,.28):1,max:930});},
  ster=(a,b,z,j)=>{const q=z*(.6+.4*Math.abs(Math.sin(t*6+j)));D.line([[a-q,b],[a+q,b]],{w:7,col:W,s:600+j});D.line([[a,b-q],[a,b+q]],{w:7,col:W,s:620+j});},
@@ -11,24 +11,42 @@ go(15.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',B='#2f7fe0',Y
   if(o.stuk){D.line([[z*.1,-z*.24],[z*.22,-z*.02],[z*.1,z*.1],[z*.24,z*.36]],{w:w*1.1,s:658});D.line([[z*.22,-z*.02],[z*.4,z*.04]],{w:w*.8,s:659});}x.restore();if(o.ster!==0)for(let j=0;j<4;j++)ster(a+Math.cos(j*1.7+.6)*z*1.25,b-z*.25+Math.sin(j*2.1)*z*.75,z*.17,j);},
  lucht=(c,y=1480)=>{D.shape([[-30,545],[1110,541],[1110,y],[-30,y]],{fill:c,solid:true,w:12,s:2,c:false});D.shape([[-30,y],[300,y-10],[700,y+6],[1110,y-6],[1110,1960],[-30,1960]],{fill:Br,solid:true,w:12,s:6,c:false});for(let j=0;j<9;j++){const a=((j*137-t*(i==0?260:0))%1240+1240)%1240-60;D.line([[a,y+60+(j%4)*62],[a+60,y+54+(j%4)*62]],{w:8,s:30+j,col:'#5f3b1e'});}},
  citadel=(a,b,s)=>{x.save();x.translate(a,b);x.scale(s,s);D.shape([[-420,0],[-420,-210],[-370,-210],[-370,-250],[-320,-250],[-320,-210],[-250,-210],[-250,-420],[-150,-560],[-50,-420],[-50,-240],[60,-240],[60,-480],[40,-480],[150,-640],[260,-480],[240,-480],[240,-200],[330,-200],[330,-240],[380,-240],[380,-200],[430,-200],[430,0]],{fill:'#8d86a8',solid:true,w:12,s:5,c:false});C.clock(150,-370,64,720+Math.min(0,-4+t*1.6),{});for(const[c,d]of[[-150,-330],[-330,-110],[-100,-110],[330,-100]])D.shape([[c-22,d],[c-22,d-50],[c,d-74],[c+22,d-50],[c+22,d]],{fill:'#ffd76a',solid:true,w:7,s:c+900,c:false});x.restore();};
- if(i==0){hd('cinderella raced in namur',"who's missing a shoe?",{z:92,z2:88});lucht('#c9a7ea');citadel(700,1482,1.02);
-  const q=ease(u/1.15),rx=mix(130,790,q);C.rider(rx,1590,128,{...wout,ph:t*13,mouth:'open',stand:.4,rot:-.05});
-  const f=Math.min(1,Math.max(0,(u-.35)/.55));if(u>.35)schoen(mix(420,290,f),1500-Math.sin(f*3.14)*420+f*20,150,{rot:f<1?-f*6.3:Math.sin(t*4)*.04});
-  for(let j=0;j<9;j++){const p=(t*2.1+D.h1(j))%1;if(u<1.3)D.dot(rx-80-p*260*D.h1(j*3),1560-Math.sin(p*3.1)*230*(.4+D.h1(j*5)*.6),10+D.h1(j)*8,Br);}}
- if(i==1||i==2){const n=i==1;hd(n?'thibau nys':'wout van aert',n?'broken shoe. mid race':'same race. same problem',{z:112,z2:84});lucht(n?'#8fd0ee':'#ffb9d3');
-  const sk=u<.35?Math.sin(t*40)*10:0;KP.big(n?nys:'vanaert',300+sk,1080,220,{t,mond:'open'});
-  schoen(770+sk,1040+Math.sin(t*5)*16,190,{rot:-.12+Math.sin(t*4)*.06,stuk:1});C.cow(860,1610,72,{s:88,flip:true,nod:Math.sin(t*9)*.15});if(u>.7)C.bub(n?'new shoe!':'another one?!',690,1275,56,780,1365,{s:n?52:53,max:480});}
- if(i==3){hd('whose glass shoe is this?','me? size 46. not even close',{z:96,z2:74});lucht('#bfe3b4');
-  D.shape([[120,1500],[120,1330],[390,1330],[390,1500]],{fill:'#8c5bb0',solid:true,w:12,s:40,c:false});C.guy(250,1490,112,{...me,sit:true,mouth:'open',rh:[1.1,-3.9],lh:[-1.1,-3.9]});
-  const d=Math.sin(t*16)*16;schoen(520+d,1425,118,{rot:-.14,flip:true});
-  C.cow(905,1590,92,{s:88,flip:true,nod:Math.sin(t*10)*.1});D.shape([[718,1232],[708,1160],[745,1198],[775,1140],[806,1196],[842,1156],[838,1230]],{fill:Y,solid:true,w:9,s:88});if(u>.6)C.bub('push harder',700,960,62,770,1090,{s:52});}
- if(i==4){hd('it fits wout. he won','thibau came sixth',{z:104,z2:84});lucht('#8c7bd6');for(let j=0;j<14;j++)ster(60+D.h1(j)*960,590+D.h1(j*7)*330,18,j);
-  // pompoenkoets met Wout erin, de koe trekt
-  const gx=mix(1300,0,ease(u/.6)),hb=Math.sin(t*12)*7;x.save();x.translate(gx,hb);C.guy(690,1235,84,{...wout,mouth:'smile',rh:[.8,-5.1],lh:[-.8,-5.1],elb:-1});schoen(690,760,92,{rot:Math.sin(t*6)*.12});
-  for(const[c,r]of[[520,120],[860,120],[620,140],[760,140],[690,150]])D.circ(c,1310,r,{fill:'#f08a24',solid:true,w:11,s:c});D.line([[690,1170],[705,1120],[740,1110]],{w:16,col:'#2f7a3a',s:44});x.restore();
-  for(const c of[530,850]){D.circ(c+gx,1480,92,{fill:W,solid:true,w:12,s:c+1});for(let j=0;j<4;j++){const a=-t*5+j*.785;D.line([[c+gx+Math.cos(a)*84,1480+Math.sin(a)*84],[c+gx-Math.cos(a)*84,1480-Math.sin(a)*84]],{w:7,s:c+j});}}
-  D.line([[410+gx,1400],[370+gx,1395]],{w:12,s:46});C.cow(290+gx,1570,70,{s:88,flip:true,nod:Math.sin(t*12)*.12});if(u>1)C.bub('hop hop',240,1210,60,200,1310,{s:52});}
- if(i==5){hd('who is the real cinderella?','type WOUT or THIBAU',{z:92,z2:92});lucht('#ffb9d3');schoen(540,760+Math.sin(t*4)*14,170,{rot:Math.sin(t*3)*.08});
-  KP.big('vanaert',250,1190,170,{t,mond:'open'});KP.big(nys,830,1190,170,{t,flip:true,mond:'open'});C.cow(560,1660,62,{s:88,flip:true,nod:Math.sin(t*9)*.15});}
+ // baljurk over een staand mannetje, sleep achter een renner, kroontje op de helm, vliegende scherven
+ const TK='#28b5a4',kroon=(a,b,z)=>D.shape([[a-z,b],[a-z*1.1,b-z*.8],[a-z*.5,b-z*.35],[a,b-z*1.15],[a+z*.5,b-z*.35],[a+z*1.1,b-z*.8],[a+z,b]],{fill:Y,solid:true,w:Math.max(6,z*.2),s:700}),
+ rok=(a,b,s,col,j=0)=>{const w=Math.sin(t*9+j)*.1,Z=(u,v)=>[a+u*s,b+v*s];D.shape([Z(-.55,-2.5),Z(-1.05-w,-1.6),Z(-1.6-w,-.55),Z(-1.15-w,-.3),Z(-.75,-.52),Z(-.3,-.26),Z(.15,-.5),Z(.6,-.26),Z(1.05-w,-.5),Z(1.6-w,-.55),Z(1.05-w,-1.6),Z(.6,-2.5)],{fill:col,solid:true,w:Math.max(8,s*.11),s:710+j});for(const e of[-.6,0,.6])D.line([Z(e*.5,-2.1),Z(e*1.3-w,-.75)],{w:s*.07,s:720+e*5+j,col:W});for(const[u,v]of[[-.9,-.9],[.4,-.85],[.95,-1.0],[-.2,-1.2]])D.dot(...Z(u,v),s*.09,Br);},
+ sleep=(a,b,s,col,j)=>{const w=k=>Math.sin(t*13+k+j)*.16,Z=(u,v)=>[a+u*s,b+v*s];D.shape([Z(-.15,-3.35),Z(-1.0,-3.35+w(0)),Z(-1.9,-2.95+w(1)),Z(-2.75,-2.75+w(2)),Z(-2.45,-2.3+w(2)),Z(-2.65,-1.85+w(3)),Z(-1.9,-1.75+w(2)),Z(-1.1,-2.0+w(1)),Z(-.1,-2.35)],{fill:col,solid:true,w:Math.max(8,s*.11),s:730+j});for(const k of[0,1])D.line([Z(-.4,-3.0+k*.35),Z(-1.4,-2.85+k*.4+w(1)),Z(-2.2,-2.55+k*.35+w(2))],{w:s*.07,col:W,s:740+k+j});},
+ baal=(a,b,s,o,j)=>{sleep(a,b,s,o.col,j);C.rider(a,b,s,o);kroon(a+s*1.0,b-s*5.75+(o.tired||0)*0,s*.36);},
+ dame=(a,b,s,o,j)=>{C.guy(a,b,s,o);rok(a,b,s,o.col,j);kroon(a+s*.05,b-s*5.15,s*.36);},
+ scherf=(a,b,v,r=330)=>{if(v<0||v>1)return;for(let j=0;j<16;j++){const q=j*.393+D.h1(j)*.4,d=r*(.35+D.h1(j*3)*.65)*(1-Math.pow(1-v,2)),z=(16+D.h1(j*5)*24)*(1-v*.5),X=a+Math.cos(q)*d,Q=b+Math.sin(q)*d+v*v*150,h=q+t*9;D.shape([[X+Math.cos(h)*z,Q+Math.sin(h)*z],[X+Math.cos(h+2.2)*z,Q+Math.sin(h+2.2)*z],[X+Math.cos(h+4)*z*.8,Q+Math.sin(h+4)*z*.8]],{fill:GL,solid:true,w:6,s:760+j,am:.5});}},
+ conf=()=>{for(let j=0;j<30;j++){const b=570+((D.h1(j*3)*900+t*(230+D.h1(j)*200))%900),a=40+D.h1(j*7)*1000+Math.sin(t*4+j)*24;D.line([[a,b],[a+16*Math.cos(t*8+j),b+16*Math.sin(t*8+j)]],{w:12,col:[Y,P,B,W,TK][j%5],s:800+j});}},
+ WO={...wout,s:300},TH={col:TK,helmet:W,s:340},NK=Object.assign({},nys,{col:TK,band:[W],helm:W,helm2:TK});
+ if(i==0){hd('once upon a time in namur','who breaks a glass shoe?',{z:92,z2:84});lucht('#b796e6');D.circ(150,690,62,{fill:'#fff2b0',solid:true,w:10,s:3});for(let j=0;j<9;j++)ster(260+D.h1(j)*760,590+D.h1(j*7)*150,15,j);citadel(690,1482,1.05);C.fans(20,1080,1462,42,[R,B,Y,W,'#1f9d4d'],t,{s:20});
+  const q=ease(u/1.0);baal(mix(60,470,q)+Math.sin(t*6)*10-(u>1.55?(u-1.55)*60:0),1690,98,{...TH,ph:t*13,mouth:'open',stand:.4},1);baal(mix(330,860,q)+Math.sin(t*5)*10-(u>1.9?(u-1.9)*50:0),1560,98,{...WO,ph:t*13+2,mouth:'open',stand:.4},2);
+  for(let j=0;j<16;j++){const p=(t*2.1+D.h1(j))%1,c=j%2?mix(330,860,q):mix(60,470,q);D.dot(c-90-p*230*D.h1(j*3),(j%2?1540:1670)-Math.sin(p*3.1)*190*(.4+D.h1(j*5)*.6),9+D.h1(j)*9,Br);}
+  scherf(500,1660,(u-1.5)/.8,260);scherf(890,1530,(u-1.85)/.7,260);if(u>1.5)D.text('crack',200,1290,78,{rot:-.08,col:W,s:52});if(u>1.85)D.text('crack',880,890,78,{rot:.08,col:W,s:53});}
+ if(i==1){hd('both broke a shoe','thibau first. then wout',{z:112,z2:80});lucht('#8fd0ee',1980);D.shape([[540,543],[1110,541],[1110,1960],[470,1960],[560,1500],[500,1200],[585,860]],{fill:'#ffb9d3',solid:true,w:14,s:12,c:false});
+  const sh=v=>v>0&&v<.35?Math.sin(t*44)*12:0;KP.big(NK,215+sh(u),1130+Math.sin(t*9)*12,165,{t,mond:'open'});kroon(205+sh(u),940+Math.sin(t*9)*12,62);C.sign('thibau nys',262,1560,60,{s:61,max:420});
+  if(u>.45){KP.big('vanaert',870+sh(u-.45),1130+Math.cos(t*9)*12,165,{t,flip:true,mond:'open'});kroon(880+sh(u-.45),940+Math.cos(t*9)*12,62);C.sign('wout van aert',800,1560,60,{s:62,max:420});}
+  const v2=u-.45;schoen(300,700,115,{rot:-.15+Math.sin(t*7)*.14,stuk:1,ster:0});scherf(300,700,u/.7,220);if(v2>0){schoen(790,700,115,{rot:.15+Math.cos(t*7)*.14,stuk:1,flip:true,ster:0});scherf(790,700,v2/.7,220);}}
+ if(i==2){hd('the fairy godmother','she works in the pits',{z:104,z2:84});lucht('#c9a7ea');
+  // pits: tent met wielen, koe met vleugels en toverstaf
+  D.shape([[560,1482],[560,1010],[520,1010],[790,850],[1070,1010],[1030,1010],[1030,1482]],{fill:W,solid:true,w:12,s:14,c:false});for(let j=0;j<3;j++)D.shape([[520+j*184,1010],[704+j*184,1010],[690+j*184,1066],[612+j*184,1090],[534+j*184,1066]],{fill:j%2?W:R,solid:true,w:9,s:15+j,c:false});D.text('pits',850,985,60,{s:19});for(const a of[660,930])D.circ(a,1240,88,{w:14,s:a});
+  const hv=Math.sin(t*5)*16,fl=Math.sin(t*18)*.35;for(const e of[0,1])D.shape([[395,1250+hv],[470+e*70,1010+hv-fl*60],[590+e*60,1060+hv-fl*70],[560+e*30,1190+hv],[430,1270+hv]],{fill:GL,solid:true,w:9,s:70+e});
+  const wz=Math.sin(t*12)*26;D.line([[200,1290+hv],[100+wz,1010+hv]],{w:17,col:Br,s:73});ster(98+wz,985+hv,70,2);D.circ(98+wz,985+hv,24,{fill:Y,solid:true,w:8,s:74});
+  C.cow(400,1500+hv,118,{s:88,flip:true,nod:Math.sin(t*9)*.12});
+  const v=ease((u-.55)/.3);if(v>0){for(const[a,b,k]of[[330,690,0],[790,690,1]]){D.x.save();D.x.translate(a,b+Math.sin(t*6+k)*12);D.x.scale(v,v);schoen(0,0,118,{rot:k?.1:-.1,flip:!!k});D.x.restore();}for(let j=0;j<10;j++)ster(120+D.h1(j*3)*860,600+D.h1(j*5)*330,26,j);}if(u>1.0)C.bub('new shoes. go go',345,900,54,270,1010,{s:52,max:470});}
+ if(i==3){hd('i tried one too','size 46. too much cake',{z:116,z2:80});lucht('#bfe3b4');
+  D.shape([[90,1520],[90,1330],[400,1330],[400,1520]],{fill:'#8c5bb0',solid:true,w:12,s:40,c:false});D.shape([[90,1340],[70,1010],[150,1000],[170,1340]],{fill:'#8c5bb0',solid:true,w:12,s:41,c:false});
+  const d=Math.sin(t*17)*16;C.guy(260,1500,122,{...me,sit:true,mouth:'open',tired:1,rh:[.6,-2.0],lh:[-.5,-2.0]});schoen(545+d,1440,128,{rot:-.16,flip:true});for(let j=0;j<5;j++){const p=(t*1.7+j/5)%1;D.shape([[330+p*120,1010-Math.sin(p*3)*90-10],[338+p*120,1010-Math.sin(p*3)*90+10],[322+p*120,1010-Math.sin(p*3)*90+10]],{fill:'#7cc6f2',solid:true,w:5,s:44+j});}
+  C.cow(900+d*.5,1590,98,{s:88,flip:true,nod:-.05+Math.sin(t*17)*.08});kroon(752+d*.5,1235,56);C.bub(u<1.2?'push':'butter?',720,960,78,780,1100,{s:52});}
+ if(i==4){hd('wout won the ball','thibau came sixth',{z:116,z2:88});lucht('#6f5bc4');for(let j=0;j<12;j++)ster(60+D.h1(j)*960,590+D.h1(j*7)*300,17,j);C.fans(20,1080,1440,46,[R,B,Y,W,'#1f9d4d'],t,{s:20});
+  D.shape([[930,1500],[930,760],[966,760],[966,1500]],{fill:W,solid:true,w:10,s:33,c:false});for(let j=0;j<9;j++)D.shape([[930+(j%2)*18,770+j*80],[948+(j%2)*18,770+j*80],[948+(j%2)*18,810+j*80],[930+(j%2)*18,810+j*80]],{fill:K,solid:true,w:3,s:34+j,c:false});C.clock(948,690,78,720,{});
+  const gx=mix(-900,-40,ease(u/.75)),hb=Math.sin(t*14)*7;x.save();x.translate(gx,hb);for(const[c,r]of[[380,128],[740,128],[480,150],[640,150],[560,160]])D.circ(c,1300,r,{fill:'#f08a24',solid:true,w:12,s:c});dame(560,1200,82,{...WO,mouth:'open',rh:[.85,-5.1],lh:[-.85,-5.1],elb:-1},5);schoen(560,720,112,{rot:Math.sin(t*7)*.14});x.restore();
+  for(const c of[390,730]){D.circ(c+gx,1500,96,{fill:W,solid:true,w:13,s:c+1});for(let j=0;j<4;j++){const a=t*6+j*.785;D.line([[c+gx+Math.cos(a)*88,1500+Math.sin(a)*88],[c+gx-Math.cos(a)*88,1500-Math.sin(a)*88]],{w:7,s:c+j});}}
+  if(u>.7)conf();}
+ if(i==5){const d=u>1.45;hd('who is the real cinderella?','type WOUT or THIBAU',{z:92,z2:92});lucht('#ffb9d3');for(let j=0;j<8;j++)ster(80+D.h1(j*3)*920,600+D.h1(j*5)*160,22,j);
+  dame(225,1480,112,{...WO,mouth:'smile',rh:[.9,-2.6],lh:[-1.1,-4.6+Math.sin(t*8)*.2]},5);dame(855,1480,112,{...TH,flip:true,mouth:'smile',rh:[.9,-2.6],lh:[-1.1,-4.6+Math.cos(t*8)*.2]},6);
+  // clou: de koe heeft vier glazen schoenen aan
+  const cx=mix(1500,575,ease((u-1.0)/.45)),cy=1690+(u>1.45?-Math.abs(Math.sin(t*10))*26:0);C.cow(cx,cy-46,96,{s:88,flip:true,nod:Math.sin(t*10)*.15});for(const a of[-1.35,-.95,.75,1.12])schoen(cx-a*96-14,cy-24,44,{flip:true,ster:0});if(d)C.bub('they fit me. all four',560,1205,58,470,1330,{s:52,max:640});}
  C.logo(62,196,44);
 });
