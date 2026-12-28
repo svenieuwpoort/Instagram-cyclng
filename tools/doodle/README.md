@@ -181,6 +181,19 @@ Vaste punten van de twee experts:
 - Landschap in 1 regel: `C.land(t,v,{y,lucht,berg,heuvel,veld,weg,zon,maan,wolk,bomen,streep,gras,spriet})` (props.js). `v` = snelheid, 0 = stilstaand, `streep:0` = onverharde weg. Zweetdruppels: `C.zweet(t,x,y,z,n)`.
 - Stilte voor de clou: laat `t` in de scene stilstaan (`if(t>a&&t<b)t=a`) en zet dezelfde tijden in `m.stil` van het geluid.
 
+## Niveau 4 van de tekenmotor: licht, schaduw en wereld in ELKE post (28-12-2026)
+
+Sven 28-12-2026, 13:30: "Top, dit moet dus over de gehel lijn gebeuren he. Met andere woorden, bij alle posts". Dus elke post, ook wat al ingepland stond, krijgt deze look. Het zit in de motor en gaat vanzelf: opnieuw maken met `make.sh`, `slides.sh` of `clip.sh` is genoeg.
+
+- Aan of uit: `NIVEAU=3` geeft de vorige look, `WERELD=0` alleen het vanzelf getekende landschap uit.
+- Licht: elk vlak en elk been krijgt 4 harde stifttinten. De zon staat links (`D.zon=1`) of rechts (`-1`); wie een zon tekent zet dat vanzelf goed. `stof:'katoen'` voor kleding, `stof:'helm'` voor glans.
+- Schaduw hoort bij de GROND, niet bij de voeten. Springt een figuur, geef dan `op` mee (pixels boven de grond) in plaats van y te verlagen; `...C.hop(t,duur,hoogte)` doet de hele sprong (door de knieen, los, landen). Voertuigen en losse dingen: `C.blok(x,y,schaal,[punten])`.
+- Acteren: `gevoel` zet een vaste stemming, `kijk`/`kijkv` of `D.blik=[x,y]` waar iedereen naar kijkt. Ogen en wenkbrauw zitten onder de helmrand.
+- Landschap vanzelf: een scene die alleen `C.ground(y)` tekent krijgt per deel een eigen landschap onder de titels. Sturen: `C.ground(y,{land:'kamer'|'nacht'|'sneeuw'|'modder'|'droog'|'gras'|'lucht'|'weg'|0, n:kleur 0-5, v:snelheid, dorp:0, zon:0, wolk:0, toch:1})`. `kit.js` loopt de video daarvoor eerst droog na, dus een scene mag niets onthouden tussen twee beelden.
+- Voorgrond (gras, steentjes) schuift mee zodra `D.loop` gezet is; `C.land`, `C.poles` en het landschap hierboven doen dat zelf.
+- Echte video (`clip.sh`): bekijk altijd proefbeelden MET de video eronder. Op 28-12 lag er even een gele waas over het echte beeld.
+- Elke NIEUWE video krijgt ook minstens 1 kort shot in echt 3D uit `ruimte.js` (zie hieronder). Vlakke video's scoren op de Toy Story-ladder 20 van de 70, de 3D-video `dave` 28.
+
 ## Groeien in stappen, altijd herkenbaar (Sven, 28-12-2026)
 Sven: "zorg dat onze content ook langzaam evolueert zoals bijvoorbeeld Toystory gedaan heeft" en "Let op: onze content moet herkenbaar blijven!!"
 Blijft altijd: geel papier, dikke stift, handletters, 'me' in roze met witte helm en buikje, de koe, het logo, de grap aan het eind.
