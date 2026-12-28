@@ -1,40 +1,50 @@
+// Versie 2 (28-12-2026, niveau 3): echt klaslokaal, elk duo een eigen kleurpaar, titels in een keer, foto op het schoolplein met mij als fotograaf, stilte voor de pizza.
 // Klassenfoto 2027: renners op de eerste schooldag in het shirt van hun nieuwe ploeg. Alleen bevestigde transfers, kleuren zonder logo's.
-go(18.6,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Q=D.kp||(D.kp=KOPPEN(D,C)),M=Q.M,F=M.F,BORD='#2f6b55',y=1490;
+go(18.6,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Q=D.kp||(D.kp=KOPPEN(D,C)),M=Q.M,F=M.F,BORD='#2f6b55',y=1490;if(t>17.1&&t<17.54)t=17.1;const LK=['#8fd0ee','#ffe08a','#ffc2dc','#a8dfc8'];
+ const lokaal=(c='#9fcdb0',yv=1500)=>{D.shape([[-40,-20],[1120,-20],[1120,yv],[-40,yv]],{fill:c,solid:true,w:0,s:2,c:false,sh:0});D.shape([[-40,yv-190],[1120,yv-194],[1120,yv],[-40,yv]],{fill:'#e9d3a4',solid:true,w:10,s:3,c:false});D.shape([[-40,yv],[1120,yv-5],[1120,1980],[-40,1980]],{fill:'#c98a54',solid:true,w:12,s:4,c:false});for(let j=0;j<9;j++)D.line([[540+(j-4)*130,yv+10],[540+(j-4)*340,1960]],{w:6,s:30+j,col:'#a56a3a',am:1});},
+ pop=(f,X,Y,a,d=.16)=>{const q=Math.min(1,Math.max(0,(a)/d));if(q<=0)return;const z=1.25-.25*q;x.save();x.translate(X,Y);x.scale(z,z);x.translate(-X,-Y);f();x.restore();};
  const LT={col:R,onder:'#1f3f8f',mouw:'#ffd21f',band:[]},NSN={col:'#ff7a1a',onder:'#2f5fd0',band:[]},MOV={col:'#9fdcf2',onder:'#1c2f6b',band:[]},EUS={col:'#ff7a1a',onder:K,band:[]},UNO={col:'#ffd21f',mouw:R,band:[R]},TUD={col:K,band:[R]},WIT={col:W,band:[],onder:0,mouw:0};
  const PR=[['ganna','ineos',LT,'lidl-trek','niewiadoma','canyon',LT,'lidl-trek','the twins','#ffb3d1'],['roglic','red bull',NSN,'nsn','carapaz','ef',NSN,'nsn','sharing a desk','#8fd0ee'],['blasi','uae',MOV,'movistar','landa','soudal',EUS,'euskaltel','landa is back home','#b6e39a'],['ludwig','canyon',UNO,'uno-x','delie','lotto',TUD,'tudor',"they call him the bull",'#ffb3d1']];
  const T1=2.2,DU=2.3,T2=T1+4*DU,T3=T2+3.8;D.begin(t);
  const bord=(a,b,c,d)=>{D.shape([[a-18,b-18],[c+18,b-22],[c+20,d+18],[a-20,d+22]],{fill:'#a56a3a',solid:true,c:false,w:11,s:20});D.shape([[a,b],[c,b-3],[c+2,d],[a-2,d+3]],{fill:BORD,solid:true,c:false,w:8,s:21});};
- if(t<T1){// het bord en de juf
-  C.logo(62,196,44);bord(90,300,990,800);D.text('class of',540,440,104,{col:W,s:3});F('2027',540,690,210,{col:'#ffd21f',s:4,p:on(t,-.45,.5),k:.2});D.text('new teams. first day',540,770,50,{col:W,s:5,p:on(t,.5,.5)});C.ground(y);
-  C.cow(320,y,118,{s:88,nod:Math.sin(t*6)*.1});D.line([[560,1236],[790+Math.sin(t*7)*34,850]],{w:15,col:'#a56a3a',s:6});
-  // rugzakken komen binnen
-  for(let j=0;j<3;j++){const X=1180-((t*330+j*190)%760)*.62-j*20,J=Math.abs(Math.sin(t*9+j))*16;C.guy(Math.max(690+j*140,X),y-J,54,{col:[LT.col,'#ff7a1a','#9fdcf2'][j],helmet:[W,K,W][j],s:300+j*30,step:t*9+j,flip:true,mouth:j==1?'sad':'smile'});}}
+ if(t<T1){// klaslokaal: de koe is de juf, de nieuwe klas rent naar binnen
+  D.cam(1,500,1100,0,0,-10);lokaal();bord(70,235,1010,800);D.text('class of',540,400,124,{col:W,s:3,max:820});F('2027',540,690,250,{col:'#ffd21f',s:4,max:820});D.text('new teams. first day',540,775,58,{col:W,s:5,max:820});for(let j=0;j<3;j++)D.shape([[760+j*62,806],[806+j*62,804],[806+j*62,820],[760+j*62,822]],{fill:[W,'#ffd21f',P][j],solid:true,w:5,s:12+j,c:false});
+  C.logo(62,196,44);// ramen links en klok rechts
+  C.clock(945,960,74,30+t*8);D.line([[545,1190],[770+Math.sin(t*7)*34,800]],{w:26,col:K,s:6});D.line([[545,1190],[770+Math.sin(t*7)*34,800]],{w:15,col:'#a56a3a',s:6});C.cow(290,1610,132,{s:88,nod:Math.sin(t*6)*.12,sq:Math.abs(Math.sin(t*6))*.03});if(t>.25)C.bub('sit!',250,1010,96,440,1160,{s:21});
+  for(let j=0;j<4;j++){const X=Math.max(560+j*150,820+j*150-t*230),J=X>561+j*150?Math.abs(Math.sin(t*12+j*1.3))*34:Math.abs(Math.sin(t*6+j))*8;C.guy(X,1660+(j%2)*70-J,86,{col:[LT.col,NSN.col,MOV.col,UNO.col][j],helmet:[W,K,W,K][j],s:300+j*30,step:X>561+j*150?t*14+j:0,flip:true,mouth:['smile','grijns','open','smile'][j]});// rugzak
+   D.shape([[X+30,1660+(j%2)*70-J-330],[X+86,1660+(j%2)*70-J-326],[X+90,1660+(j%2)*70-J-200],[X+34,1660+(j%2)*70-J-196]],{fill:['#2f7fe0',R,'#ffd21f','#8c5bb0'][j],solid:true,w:8,s:360+j});}D.uncam(0);}
  else if(t<T2){const i=Math.floor((t-T1)/DU),u=t-T1-i*DU,[a,fa,sa,ta,b,fb,sb,tb,kop,kl]=PR[i],v=on(u,.62,.22),nw=u>.72,e=ease(u/.3+.25);
-  Q.half(kl,ease(u/.25+.3));const s=262,yy=850,st=(q,S)=>Object.assign({},Q.WIE[q],nw?S:WIT),hop=nw?-Math.abs(Math.sin(Math.min(1,(u-.72)/.5)*3.14))*46:0;
-  Q.big(st(a,sa),mix(-380,225,e),yy+hop+Math.sin(t*3)*3,s,{t,s:300+i*70,mond:nw?'lach':'boos'});Q.big(st(b,sb),mix(1460,855,e),yy+hop+Math.sin(t*3+1)*3,s,{t:t+1,s:330+i*70,flip:true,mond:nw?'lach':'boos'});
+  D.shape([[-40,-20],[1120,-20],[1120,1980],[-40,1980]],{fill:LK[i],solid:true,w:0,s:1,c:false,sh:0});Q.half(kl,1);const sk=nw&&u<1.0?Math.sin((u-.72)*75)*13*(1-(u-.72)/.28):0;x.save();x.translate(540,960+sk);x.scale(1.03,1.03);x.translate(-540,-960);const s=262,yy=850,st=(q,S)=>Object.assign({},Q.WIE[q],nw?S:WIT),hop=nw?-Math.abs(Math.sin(Math.min(1,(u-.72)/.5)*3.14))*46:0;
+  Q.big(st(a,sa),mix(-380,225,Math.max(.72,e)),yy+hop+Math.sin(t*3)*3,s,{t,s:300+i*70,mond:nw?'lach':'boos'});Q.big(st(b,sb),mix(1460,855,Math.max(.72,e)),yy+hop+Math.sin(t*3+1)*3,s,{t:t+1,s:330+i*70,flip:true,mond:nw?'lach':'boos'});
   if(!nw)for(const X of[225,855])F('?',X+(X<540?-30:30),1500,190,{col:P,s:30});
   // het nieuwe shirt valt uit de lucht
   if(u>.3&&!nw)for(const[X,S]of[[190,sa],[890,sb]])C.jersey(X,mix(-100,1230,Math.pow(on(u,.3,.42),1.6)),190,S.col,{s:31,solid:true});
   if(nw&&u<1.15)for(const X of[225,855])for(let j=0;j<9;j++){const h=j/9*6.283,r=150+(u-.72)*420;D.circ(X+Math.cos(h)*r,1390+Math.sin(h)*r*.6,34*(1.15-u)/.43,{fill:W,solid:true,w:7,s:40+j});}
   if(i==3&&nw){const h=ease((u-1)/.3);M.kop(130,540,1560-h*190,Math.sin(t*5)*.06);for(let j=0;j<3;j++){const q=((u*.9+j*.33)%1);if(u>1.2){x.save();x.translate(540+Math.sin(q*6+j)*36,1240-q*330);x.scale(1-q*.4,1-q*.4);D.shape([[0,34],[-38,-4],[-30,-34],[-6,-28],[0,-12],[8,-28],[32,-34],[38,-4]],{fill:R,solid:true,w:8,s:50+j});x.restore();}}}
   if(i==1&&nw)for(const X of[540]){D.line([[330,1545],[750,1540]],{w:24,col:'#a56a3a',s:60});}
-  F(kop,540,330,kop.length>18?82:104,{col:W,ol:25,sh:7,s:5+i,max:960,p:on(u,.85,.4)});
-  [[a,262,fa,ta],[b,818,fb,tb]].forEach(([q,X,f,g],k)=>{F(Q.WIE[q].n[0],X,470,84,{col:W,ol:23,sh:6,max:430,s:70+k,p:on(u,.05,.3)});
-   const T=1560,w=218;D.shape([[X-w,T-62],[X+w,T-66],[X+w+3,T+24],[X-w-3,T+27]],{fill:W,solid:true,c:false,w:9,s:80+k});D.text(f,X-w+18,T+4,40,{al:'l',s:82+k,max:165});if(nw){D.cross(X-w+14,T-14,X-w+22+Math.min(165,D.wid(f,40)),T-8,{w:7,col:R,p:on(u,.72,.2)});D.text(g,X+w-16,T+4,46,{al:'r',s:84+k,col:R,max:220,p:on(u,.8,.3)});}});}
+  x.restore();C.logo(62,196,44);if(u>.9)pop(()=>F(kop,540,340,kop.length>18?84:kop.length>12?112:122,{col:W,ol:kop.length>12?27:28,sh:8,s:5+i,max:900}),540,320,u-.9);
+  [[a,262,fa,ta],[b,818,fb,tb]].forEach(([q,X,f,g],k)=>{F(Q.WIE[q].n[0],X===262?272:808,476,86,{col:W,ol:23,sh:6,max:410,s:70+k});
+   const T=1560,w=218;D.shape([[X-w,T-62],[X+w,T-66],[X+w+3,T+24],[X-w-3,T+27]],{fill:W,solid:true,c:false,w:9,s:80+k});D.text(f,X-w+18,T+4,40,{al:'l',s:82+k,max:165});if(nw){D.cross(X-w+14,T-14,X-w+22+Math.min(165,D.wid(f,40)),T-8,{w:7,col:R,p:on(u,.72,.2)});pop(()=>D.text(g,X+w-16,T+4,48,{al:'r',s:84+k,col:R,max:220}),X+w-90,T-10,u-.8);}});}
  else if(t<T3){// de foto
-  const u=t-T2,fl=u>1.25&&u<1.5,na=u>=1.35,k=na?ease((u-1.35)/.4):0;x.save();if(na){x.translate(540,960);x.rotate(-.035*k);x.scale(1-.07*k,1-.07*k);x.translate(-540,-960);}
+  const u=t-T2,fl=u>1.5&&u<1.75,na=u>=1.6,k=na?ease((u-1.6)/.4):0;D.shape([[-40,-20],[1120,-20],[1120,1980],[-40,1980]],{fill:na?'#ffc2dc':'#8c7bd0',solid:true,w:0,s:1,c:false,sh:0});C.logo(62,196,44,na?K:W);x.save();if(na){x.translate(540,960);x.rotate(-.035*k);x.scale(1-.07*k,1-.07*k);x.translate(-540,-960);}
   const w=na?1:0;if(na){x.fillStyle='#fffdf6';x.fillRect(-10,430,1100,1130);}x.fillStyle='#cfe6f5';x.save();x.beginPath();x.rect(20,460,1040,1030);x.clip();x.fillRect(0,440,1080,1100);D.line([[0,1120],[1080,1116]],{w:9,s:90});x.fillStyle='#e8cf9e';x.fillRect(0,1122,1080,420);
-  const rij=[['roglic',NSN],['ganna',LT],['delie',TUD],['landa',EUS],['carapaz',NSN],['niewiadoma',LT],['blasi',MOV],['ludwig',UNO]],Z=u<1.25?1:0;
+  const rij=[['roglic',NSN],['ganna',LT],['delie',TUD],['landa',EUS],['carapaz',NSN],['niewiadoma',LT],['blasi',MOV],['ludwig',UNO]],Z=u<1.5?1:0;
   rij.forEach(([q,S],j)=>{const ro=j>3?1:0,c=j%4,X=[168,408,680,920][c],Y=ro?985:640,f=c>1,bl=q=='ganna'&&na;Q.big(Object.assign({},Q.WIE[q],S),X,Y+(Z?Math.sin(t*7+j*2)*9:0),96,{t:Z?t+j:1.5,s:700+j*70,flip:f,mond:'lach',knip:na?q=='landa':undefined});});
   // de koe duikt op het laatste moment in beeld
-  const ko=ease((u-.95)/.3);if(ko>0)M.kop(135,540,1640-ko*270,Math.sin(t*3)*.04*Z);x.restore();D.shape([[20,460],[1060,457],[1063,1490],[17,1493]],{w:13,c:false,s:91});x.restore();
-  if(fl){x.fillStyle='rgba(255,255,255,'+(1-(u-1.25)/.25)+')';x.fillRect(0,0,1080,1920);}
-  if(u<1.25){F('ok, stand still',540,350,106,{col:W,ol:26,sh:7,s:6,max:930});}else{F('every single year',540,350,104,{col:P,ol:26,sh:7,s:7,max:930,p:on(u,1.45,.35)});}}
- else{// ik wacht nog op een telefoontje
-  const u=t-T3,bel=u>.9&&u<1.7,sh=bel?Math.sin(t*50)*7:0;F('who wins first?',540,330,118,{col:W,ol:28,sh:8,s:8,max:950});D.text('one name. go',540,440,66,{col:R,s:9,p:on(u,.3,.35)});C.ground(y);
-  C.chair(250,y,96);C.guy(250,y,96,{col:P,helmet:W,belly:1.1,s:500,sit:true,mouth:u>2?'sad':bel?'open':'flat',rh:u>1.6?[1.0,-3.9]:[1.05,-2.0]});C.cow(870,y,70,{s:88,flip:true,nod:Math.sin(t*4)*.1});
-  // tafel met telefoon
-  D.line([[440,1290],[690,1286]],{w:20,col:'#a56a3a',s:92});for(const a of[470,660])D.line([[a,1290],[a+3,y]],{w:15,col:'#a56a3a',s:93+a});D.shape([[510+sh,1282],[524+sh,1216],[610+sh,1214],[626+sh,1282]],{fill:R,solid:true,c:false,w:10,s:94});D.circ(567+sh,1250,20,{fill:W,solid:true,w:7,s:95});if(u<1.6)D.line([[496+sh,1206],[520+sh,1186],[614+sh,1184],[640+sh,1204]],{w:24,col:R,s:96});else D.line([[352,1068],[366,1100],[366,1150],[350,1176]],{w:24,col:R,s:97});
-  if(bel)for(const e of[-1,1])for(let j=0;j<3;j++)D.line([[567+e*(90+j*8),1190-j*40],[567+e*(130+j*10),1170-j*52]],{w:10,s:98+j+e*4,col:K});
-  if(u<.9)C.bub('any team?',420,790,70,300,930,{s:99});if(u>1.0&&u<1.75)C.bub('yes???',430,790,84,310,930,{s:100});if(u>1.85)C.bub('your pizza is here',560,760,66,420,1050,{s:101,max:820});}
+  const ko=ease((u-1.15)/.3);if(ko>0)M.kop(135,540,1640-ko*270,Math.sin(t*3)*.04*Z);x.restore();D.shape([[20,460],[1060,457],[1063,1490],[17,1493]],{w:13,c:false,s:91});x.restore();
+  if(fl){x.fillStyle='rgba(255,255,255,'+(1-(u-1.5)/.25)+')';x.fillRect(0,0,1080,1920);}
+  // ik ben de fotograaf
+  {const fy=2090+(na?0:Math.sin(t*5)*6);C.guy(885,fy,118,{col:P,helmet:W,belly:1.1,s:640,flip:true,mouth:na?'sad':'grijns',lh:[.3,-4.3],rh:[.95,-4.35],nod:na?.12:0,sq:na?Math.abs(Math.sin(t*9))*.02:0,schaduw:0});const ca=na?ease((u-1.75)/.25):0,cy=fy-560+ca*250;D.shape([[715,cy-70],[840,cy-74],[843,cy+52],[713,cy+55]],{fill:K,solid:true,w:9,s:650,c:false});D.circ(716,cy-8,44,{fill:'#7a86a8',solid:true,w:11,s:651,sh:0});D.shape([[760,cy-104],[815,cy-106],[816,cy-72],[759,cy-70]],{fill:'#ffd21f',solid:true,w:8,s:652,c:false});}
+  if(u>2.0){const h=ease((u-2.0)/.25);M.kop(140,130,2060-h*170+Math.abs(Math.sin(t*9))*-26,Math.sin(t*9)*.12);}
+  if(u>2.2)C.bub('who let her in?',470,1622,72,690,1640,{s:66,max:560});
+  if(u<1.5){F('stand still',540,372,146,{col:W,ol:32,sh:9,s:6,max:900});const nn=3-Math.floor(u/.5);if(nn>0)F(String(nn),540,1450,210,{col:'#ffd21f',ol:34,sh:9,s:60+nn});}else{pop(()=>F('every year',540,372,150,{col:P,ol:32,sh:9,s:7,max:900}),540,330,u-1.65);}}
+ else{// ik wacht nog op een telefoontje. stilte, dan de pizza
+  const u=t-T3,bel=u>.75&&u<1.45,op=u>1.45,pz=u>2.35,sh=bel?Math.sin(t*50)*9:0,yv=1560;D.cam(1.01+(op&&!pz?.05*ease((u-1.45)/.3):pz?.05-.05*ease((u-2.35)/.12):0),430,1150,0,pz&&u<2.6?Math.sin((u-2.35)*75)*12*(1-(u-2.35)/.25):0,545);D.shape([[-40,540],[1120,540],[1120,yv],[-40,yv]],{fill:'#a8dfc8',solid:true,w:0,s:2,c:false});for(let j=0;j<9;j++)D.line([[j*140-10,560],[j*140-14,yv-10]],{w:7,s:21+j,col:'#7fc4a8',am:1.5});D.shape([[-40,yv],[1120,yv-5],[1120,1980],[-40,1980]],{fill:'#e8845a',solid:true,w:12,s:4,c:false});for(let j=0;j<9;j++)D.line([[540+(j-4)*130,yv+10],[540+(j-4)*340,1960]],{w:6,s:30+j,col:'#c4663f',am:1});
+  // foto van de klas aan de muur, zonder mij
+  D.shape([[640,610],[990,606],[994,850],[638,854]],{fill:W,solid:true,w:12,s:40,c:false});D.shape([[662,630],[970,627],[972,828],[660,831]],{fill:'#cfe6f5',solid:true,w:6,s:41,c:false});for(let j=0;j<8;j++){const a=700+(j%4)*78,b=690+(j>3?70:0);D.circ(a,b,22,{fill:['#f2b48c','#a9704a','#f6cfa8'][j%3],solid:true,w:6,s:42+j,sh:0});D.shape([[a-30,b+62],[a-20,b+24],[a+20,b+24],[a+30,b+62]],{fill:[NSN.col,LT.col,K,EUS.col,NSN.col,LT.col,MOV.col,UNO.col][j],solid:true,w:5,s:52+j,sh:0});}
+  C.chair(250,1700,124);C.guy(250,1700,124,{col:P,helmet:W,belly:1.1,s:500,sit:true,sq:bel?.04*Math.sin(t*30):0,mouth:pz?'sad':bel?'open':op?'grijns':'flat',rh:op?[1.0,-3.9]:[1.05,-2.0],nod:pz?.2:0});C.cow(925,1780,104,{s:88,flip:true,nod:pz?-.15+Math.sin(t*14)*.14:Math.sin(t*4)*.08});if(pz)D.shape([[700,1440],[742,1418],[736,1486]],{fill:'#fff',solid:true,w:0,s:300,sh:0,am:.1});
+  D.line([[455,1420],[740,1415]],{w:24,col:'#a56a3a',s:92});for(const a of[485,712])D.line([[a,1420],[a+3,1690]],{w:18,col:'#a56a3a',s:93+a});D.shape([[525+sh,1410],[542+sh,1326],[650+sh,1323],[670+sh,1410]],{fill:R,solid:true,c:false,w:12,s:94});D.circ(597+sh,1370,25,{fill:W,solid:true,w:8,s:95});if(!op)D.line([[508+sh,1314],[538+sh,1288],[656+sh,1286],[688+sh,1312]],{w:30,col:R,s:96});else D.line([[374,1168],[392,1208],[392,1268],[372,1300]],{w:30,col:R,s:97});
+  if(bel)for(const e of[-1,1])for(let j=0;j<3;j++)D.line([[597+e*(110+j*8),1290-j*50],[597+e*(165+j*10),1262-j*64]],{w:12,s:98+j+e*4,col:R});
+  if(u<.7)C.bub('any team?',372,890,84,300,1000,{s:99});if(op&&u<2.0)C.bub('yes???',330,880,104,300,1000,{s:100});if(pz)C.bub('your pizza is here',455,925,78,330,1030,{s:101,max:740});D.uncam();
+  D.text('who wins first?',540,350,118,{s:8,max:900});D.text('type one name',540,466,92,{col:R,s:9,max:900,p:on(u,.1,.3)});C.logo(62,196,44);}
 });

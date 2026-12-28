@@ -14,6 +14,16 @@ window.Props=(D,C)=>{const{K,WH}=D,R='#d5202a';return{
  // binnen: gekleurde muur met lambrisering tot y en een tegelvloer
  kamer(y,o={}){const y0=o.y0||900;D.shape([[-30,y0],[1110,y0-4],[1110,y],[-30,y]],{fill:o.col||'#7fc9b8',solid:true,w:11,s:20,c:false});for(let j=0;j<8;j++)D.line([[j*155-10,y0+26],[j*155-14,y-22]],{w:6,s:21+j,col:o.lijn||'#5aa897',am:1.5});D.shape([[-30,y],[1110,y-3],[1110,1960],[-30,1960]],{fill:o.vloer||'#e8845a',solid:true,w:12,s:29,c:false});for(let j=0;j<9;j++)D.line([[540+(j-4)*120,y+10],[540+(j-4)*330,1930]],{w:5,s:30+j,col:o.voeg||'#c4663f',am:1});for(const q of[60,150,290])D.line([[-20,y+q],[1100,y+q]],{w:5,s:40+q,col:o.voeg||'#c4663f',am:1});},
  ground(y,o={}){D.line([[-20,y+4],[270,y-3],[540,y+3],[810,y-4],[1100,y+5]],{w:12,s:1,...o});},
+ // heel landschap in een keer (niveau 3): lucht, bergen, heuvels, veld en weg; alles schuift mee met v. y = waar de wielen staan
+ // o: lucht, berg, heuvel, veld, weg = kleuren (0 = weg laten), zon, maan, wolk, streep:0 = oude grindweg met steentjes, bomen = kleur, gras:0
+ land(t,v,o={}){const y=o.y||1500,h=y-230,vl=(a,b,c,s)=>D.shape([[-40,a],[1120,a-4],[1120,b],[-40,b+3]],{fill:c,solid:true,w:11,s,c:false});vl(545,h+40,o.lucht||'#8fd0ee',2);
+  if(o.zon)C.sun(o.zon,705,54,{col:'#ffc400'});if(o.maan)D.circ(o.maan,705,62,{fill:'#FFF3BE',solid:true,w:8,s:50,sh:0});if(o.wolk!==0){C.cloud(1290-((t*v*.05+(o.wolk||300))%1560),690,96,{s:21});C.cloud(1290-((t*v*.07+(o.wolk||300)+820)%1560),800,64,{s:22});}
+  if(o.berg!==0)C.heuvel(h+30,150,430,o.berg||'#8a86b8',t*v*.06+90,{s:23,stap:300});if(o.heuvel!==0)C.heuvel(h+34,50,170,o.heuvel||'#79bf7a',t*v*.16,{s:24});D.shape([[-40,h+30],[300,h+22],[700,h+34],[1120,h+26],[1120,1980],[-40,1980]],{fill:o.veld||'#5aa45a',solid:true,w:11,s:25,c:false});
+  if(o.bomen!==0)for(let j=0;j<4;j++){const a=1330-((t*v*.34+j*395)%1580);C.tree(a,h+96,120+(j%2)*40,{s:26+j,col:o.bomen||'#1f8a4c'});}
+  vl(y-86,y+140,o.weg||'#8f8a86',9);if(o.streep===0)for(let j=0;j<9;j++){const a=1260-((t*v+j*173)%1400),b=y-50+(j*67)%170;D.circ(a,b,9+j%3*4,{ry:7,fill:'#a98a5c',solid:true,w:5,s:300+j,sh:0});}else for(let j=0;j<4;j++){const a=1320-((t*v+j*430)%1740);D.line([[a,y+58],[a+190,y+55]],{w:14,s:15+j,col:D.WH});}
+  if(o.gras!==0)for(let j=0;j<6;j++){const a=1300-((t*v*1.35+j*290)%1740),b=y+196+(j%3)*52;for(const[e,k]of[[-17,30],[1,46],[18,28]])D.line([[a,b],[a+e*.5,b-k*.55],[a+e,b-k]],{w:9,col:o.spriet||'#2f6b3a',s:120+j*3+e,am:1.5});if(j%2){D.line([[a+46,b],[a+45,b-26]],{w:6,col:o.spriet||'#2f6b3a',s:126+j,am:1});D.circ(a+45,b-34,12,{fill:j%4==1?D.WH:'#ffd21f',solid:true,w:5,s:130+j,sh:0});}}},
+ // zweetdruppels die naar achteren vliegen, z = maat van de renner
+ zweet(t,X,Y,z,n=3){for(let j=0;j<n;j++){const q=(t*1.5+j/n)%1,a=X-q*z*1.7,b=Y-Math.sin(q*3.14)*z*.8+q*z*.6;D.shape([[a,b-z*.17],[a+z*.1,b+z*.03],[a,b+z*.14],[a-z*.1,b+z*.03]],{fill:'#bfeaff',solid:true,w:5,s:70+j,am:.6,sh:0});}},
  // strepen die voorbij schieten: v = snelheid in px per seconde
  speed(y,v,t,o={}){for(let j=0;j<(o.n||4);j++){const a=1250-((t*v+j*430)%1750);D.line([[a,y+j%2*30],[a+(o.l||170),y-3+j%2*30]],{w:8,s:5+j,col:o.col||K});}},
  // paaltjes langs de weg die voorbij komen
