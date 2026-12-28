@@ -69,7 +69,7 @@ S=dict(
   b=('5 7 0 0','6:.5 8:.5 11:.5 8:.5 10:1 8:1|7:.5 9:.5 12:.5 9:.5 11:1 9:1|12:1 10:.5 8:.5 5:1 8:1|10:.5 9:.5 8:1 5:1 -:1'),
   dr={36:'x...x...x...x...',38:'....x.......x...',42:'x.x.x.x.x.x.x.x.'},cp='xxxxxxxxxxxxxxxx',cd=.08,bs='r.r.8.r.r.r.8.5.'),
 )
-KEUZE=dict(ooo=('bossa',2,1.04,0),galibier=('musette',0,1,0),stelvio=('western',2,1,0),types2=('ska',0,1,0),helm=('mystery',0,1,0),radio=('funk',4,1,0),uur2=('disco',0,1.02,0),jaar2=('swing',0,1,0),pauze=('chip',0,1,0),
+KEUZE=dict(dave=('surf',0,.96,0),ooo=('bossa',2,1.04,0),galibier=('musette',0,1,0),stelvio=('western',2,1,0),types2=('ska',0,1,0),helm=('mystery',0,1,0),radio=('funk',4,1,0),uur2=('disco',0,1.02,0),jaar2=('swing',0,1,0),pauze=('chip',0,1,0),
  rank=('quiz',0,1,0),klas=('ska',5,.96,1),strada=('ragtime',0,1,0),cup=('fanfare',-2,1,0),rex=('chip',4,1.06,1),koe01=('cumbia',2,1,0),clip01=('musette',0,.96,0),clip02=('surf',4,1,0),
  etappes=('quiz',4,.95,1),appgroep=('bossa',0,1,0),knechten=('rock',4,1,0),braet=('funk',0,1.04,1),wind=('surf',0,1,1),letras=('cumbia',-3,1.05,1),burton=('ragtime',3,.98,1),
  teckel=('swing',4,1.04,1),steil=('rock',0,1.04,1),trui=('disco',4,1,1),plassen=('mystery',3,1.05,1),bank=('bossa',5,.96,1),elleboog=('western',-2,1.05,1),club=('fanfare',2,1,1),veldrit=('ska',-3,1.04,0),
