@@ -176,6 +176,7 @@ Vaste punten van de twee experts:
 4. Laatste 0,3 s: terug naar beeld 1 (de helm vliegt terug, een geel vlak vult het beeld), dan loopt de video door.
 5. Wissels hard met een klein duwtje (zoom 1,06 naar 1), niet inschuiven.
 
+- Mailkaartje (scene `ooo`, out of office): `mail(regel 1, regel 2, kleur, nummer)` boven, tekening eronder. Regel 1 = smoes, regel 2 = de waarheid; in de video komt die na 1 s met een klap en klapt ook de tekening om. In de aanloop alleen de smoes laten zien, niets dat de clou verklapt.
 - Klimduel (elke maandag): `duel.js` geeft titels, klok bij gelijke snelheid, bergen en de twee banen onder elkaar: `const U=Duel(D,C,t,T,kmPerUur)`. Voorbeeld `scenes/galibier.js` met `sound/galibier_sound.py` (zelfde tijden `C` en `J`). Lessen: ballon nooit over het ding waar de grap over gaat; klok en kilometerborden uit dezelfde som; `v*factor/12` onder de helft van de tussenafstand van strepen en gras.
 - Landschap in 1 regel: `C.land(t,v,{y,lucht,berg,heuvel,veld,weg,zon,maan,wolk,bomen,streep,gras,spriet})` (props.js). `v` = snelheid, 0 = stilstaand, `streep:0` = onverharde weg. Zweetdruppels: `C.zweet(t,x,y,z,n)`.
 - Stilte voor de clou: laat `t` in de scene stilstaan (`if(t>a&&t<b)t=a`) en zet dezelfde tijden in `m.stil` van het geluid.
