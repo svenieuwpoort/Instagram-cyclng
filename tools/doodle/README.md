@@ -194,6 +194,30 @@ Sven 28-12-2026, 13:30: "Top, dit moet dus over de gehel lijn gebeuren he. Met a
 - Echte video (`clip.sh`): bekijk altijd proefbeelden MET de video eronder. Op 28-12 lag er even een gele waas over het echte beeld.
 - Elke NIEUWE video krijgt ook minstens 1 kort shot in echt 3D uit `ruimte.js` (zie hieronder). Vlakke video's scoren op de Toy Story-ladder 20 van de 70, de 3D-video `dave` 28.
 
+## Niveau 5 (28-12-2026): Svens master prompt samengevoegd met onze stift
+Sven: "Voeg bovenstaande prompt bij hetgeen wij al hebben om zo alles te optimaliseren". Onze stiftstijl blijft, zijn regels komen erbij. Staat vanzelf aan (NIVEAU=5), opnieuw maken is genoeg.
+
+Wat de motor zelf doet
+- Wereld is geschilderd: lucht, bergen, gras en asfalt bestaan uit losse verfstreken (`verf` in pen.js) met een dunne gekleurde rand. Alleen figuren houden de dikke zwarte lijn. Kleur van de lucht bepaalt licht en schaduw (`sfeer`), harde banen zonlicht over het hele beeld (`eindlicht`, uit met `window.LICHT=0`), schaduw van arm, hoofd en kop op het lijf (`C.opval`).
+- Fiets op ware maat (`C.fiets`, maten in `C.M`): zuivere cirkels, diamantframe, cranks om de trapas, stuur lager dan het zadel, voeten vast op de pedalen, platte rug, handen op de grepen (`C.renner`). Frame krijgt de kleur van het shirt. `tt:1` tijdritfiets, `baan:1` baanfiets, `D.oud=1` oude fiets, `drop:1` onderin de beugel, `zit` 0 tot 1 rechtop. Wielrenners zien fouten meteen: nooit een kromme fiets.
+- Alles wat de grond raakt heeft een snelheid v (px/s): `D.loop=t*v` voor gras en asfalt, strepen op v, `ph:t*v/s` voor de benen (s = wielstraal). Niemand trapt sneller dan ongeveer 12,5 (120 toeren). Spaken blijven dan de goede kant op draaien.
+- Fietscomputer voor tijd, km, stijging: `C.meter(x,y,breedte,[[label,waarde],..])`, NA `D.uncam()` tekenen zodat hij niet meezoomt. `C.pct(g)` geeft de kleur bij een stijging.
+- Koe: droog en uitgestreken (`lach:1` alleen met een reden). Lopen met `stap:(eindtijd-u)*5`, nooit huppen. Kop met `C.kijk(t)` (een trage beweging, dan stil). Eerst kijken, dan stil, dan pas de ballon.
+
+Regels uit de prompt die voor elke nieuwe video gelden
+1. Opbouw 15 tot 20 s: 0-2 s de vraag groot in beeld (split screen bij een duel), 2-12 s samen lijden met lopende cijfers, 12-16 s de clou, laatste 2 s een echte vraag.
+2. Boven en onder 120 px geen belangrijke tekst (onder houden we zelfs 350 px vrij voor de knoppen). `node tekst.js <scene>` moet "alles goed" zeggen: niets afgesneden, niets over elkaar.
+3. Tellers, bordjes en titel zeggen hetzelfde op hetzelfde moment ("2 km" op het bord = 2 km op de computer).
+4. Cijfers en feiten kloppen (twee bronnen), de rest is droge humor over wat iedereen op de fiets herkent.
+5. Een camerabeweging met een reden, bijvoorbeeld dicht op het gezicht beginnen en dan terug (galibier.js i==3).
+
+Bewust niet letterlijk overgenomen
+- Exacte 3 px vectorlijn en vaste lettertypes: dat haalt de herkenbare stift weg. Wel zijn de lijnen nu overal even dik en rustig.
+- "Vote below": Facebook toont zulke posts minder, dus een echte vraag over iets wat mensen meemaakten.
+- Kleuren uit de prompt gebruiken we als accent (geel papier, asfaltgrijs, blauw, sneeuwwit, roze), elk deel houdt zijn eigen kleurwereld.
+
+Voorbeeldfilms van Sven (alleen techniek, nooit figuren): Gatto van Pixar is de beste maatstaf, daar zie je de verf en de lijn van de hand over het 3D-beeld heen. Verder Hoppers (simpele vormen, rustige geschilderde achtergrond, droog spel), Not Alone (warm licht), Masha en de Beer (verhaal zonder woorden, rijke stof).
+
 ## Groeien in stappen, altijd herkenbaar (Sven, 28-12-2026)
 Sven: "zorg dat onze content ook langzaam evolueert zoals bijvoorbeeld Toystory gedaan heeft" en "Let op: onze content moet herkenbaar blijven!!"
 Blijft altijd: geel papier, dikke stift, handletters, 'me' in roze met witte helm en buikje, de koe, het logo, de grap aan het eind.
