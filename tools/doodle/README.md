@@ -63,7 +63,7 @@ De pagina zelf staat in `krant.js` (1500x2120), de camera in `scenes/moovideo.js
 ## Regels voor elke post
 - Geel papier (#FFD21F), nacht mag donkerblauw (#2b3566). Zwart, rood voor de clou, en de kleuren van de poppetjes.
 - 'me' = roze shirt, witte helm, buikje. Ergens loopt de koe.
-- Eerste seconde: titel staat er al, er beweegt iets. Een grap of clou aan het eind, eindvraag in een woord te beantwoorden.
+- Eerste seconde: titel staat er al, er beweegt iets. Een grap of clou aan het eind, daarna een echte vraag over iets wat mensen zelf meemaakten. Sinds 28-12 nooit meer "type X", "tag" of "most likes wins" in beeld of tekst: Facebook toont dat minder.
 - Tekst tussen x 55 en 1025, onderste 350 px leeg (knoppen van TikTok en Instagram). Titelbasis y 350 tot 500. Labels nooit over een hoofd of klok.
 - Omschrijvingen in spreektaal (Sven, altijd): 1 tot 3 korte zinnen zoals een fietser typt, gewone woorden, een gewone vraag. Geen beeldspraak, geen drieslag, geen feitenlijst, niet steeds "send this to". Lees hem hardop.
 - Gaat het over een renner die nog leeft, dan altijd taggen (Sven 24-12-2026): Instagram @naam in de tekst en in `carouselTags`, elders de volledige naam. Lijst met gecontroleerde namen: projectgeheugen, cyclng-tags.md. Een verkeerde naam in `carouselTags` laat de hele post mislukken.
@@ -180,3 +180,10 @@ Vaste punten van de twee experts:
 - Klimduel (elke maandag): `duel.js` geeft titels, klok bij gelijke snelheid, bergen en de twee banen onder elkaar: `const U=Duel(D,C,t,T,kmPerUur)`. Voorbeeld `scenes/galibier.js` met `sound/galibier_sound.py` (zelfde tijden `C` en `J`). Lessen: ballon nooit over het ding waar de grap over gaat; klok en kilometerborden uit dezelfde som; `v*factor/12` onder de helft van de tussenafstand van strepen en gras.
 - Landschap in 1 regel: `C.land(t,v,{y,lucht,berg,heuvel,veld,weg,zon,maan,wolk,bomen,streep,gras,spriet})` (props.js). `v` = snelheid, 0 = stilstaand, `streep:0` = onverharde weg. Zweetdruppels: `C.zweet(t,x,y,z,n)`.
 - Stilte voor de clou: laat `t` in de scene stilstaan (`if(t>a&&t<b)t=a`) en zet dezelfde tijden in `m.stil` van het geluid.
+
+## Groeien in stappen, altijd herkenbaar (Sven, 28-12-2026)
+Sven: "zorg dat onze content ook langzaam evolueert zoals bijvoorbeeld Toystory gedaan heeft" en "Let op: onze content moet herkenbaar blijven!!"
+Blijft altijd: geel papier, dikke stift, handletters, 'me' in roze met witte helm en buikje, de koe, het logo, de grap aan het eind. Geen 3D.
+1. Diepte in lagen, vanaf klimduel 4 (11-1-2027): `const L=Diep(D,C,t,v,{y,z}); L.achter(); ...figuren...; L.voor();` uit `diepte.js`. Bergen vervagen in de verte, onscherpe bloemen schieten vlak voor de camera langs (alleen onder y=1570). z loopt langzaam op van 1 naar 1.2 = het beeld in rijden.
+2. Spel in gezicht en houding (februari). 3. Licht en weer (maart; kleuren in `scenes/groei.js`, n=3). 4. Een lange camerarit (mei). 5. Een kort verhaal met de koe (juli).
+Een stap blijft alleen als mensen er minstens even lang naar kijken. Proefkaart: `DATA='{"n":2}' node rec.js groei 1.3`.
