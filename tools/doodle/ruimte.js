@@ -2,7 +2,7 @@
 // Onder de tekening zit een echte 3D-wereld (x = rijrichting, y = omhoog, z = naar de kijker toe), maar elke lijn en elk vlak wordt nog door de gewone stift getrokken: D.line, D.shape, D.limb.
 // Licht: T.zon({L,licht,donker}) zet 1 zon in de ruimte. Elke vorm krijgt daaruit vier stiftkleuren (schaduw, half, gewoon, licht) en iedereen werpt een echte schaduw op de weg. Geen glans en geen glad verloop op figuren.
 // Eenheid = straal van een wiel. th 0 = gewoon van opzij (het oude beeld), 90 = van achteren, -90 = van voren.
-window.Ruimte=(D,C)=>{const x=D.x,K=D.K,W=D.WH,cl=D.cl,NEAR=.8;let e=[0,0,0],R=[1,0,0],U=[0,1,0],F=[0,0,-1],f=1500,CX=540,CY=1120;const MK={};
+window.Ruimte=(D,C)=>{D.vorm=0;/* eigen licht */const x=D.x,K=D.K,W=D.WH,cl=D.cl,NEAR=.8;let e=[0,0,0],R=[1,0,0],U=[0,1,0],F=[0,0,-1],f=1500,CX=540,CY=1120;const MK={};
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l);},mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
  const q=P=>{const a=sub(P,e);return[dot(a,R),dot(a,U),dot(a,F)];},pr=a=>[CX+f*a[0]/a[2],CY-f*a[1]/a[2]],hx=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
  const Z=P=>q(P)[2],p=P=>pr(q(P)),sc=P=>f/Math.max(NEAR,Z(P)),lw=P=>Math.max(4,Math.min(24,sc(P)*.11));
