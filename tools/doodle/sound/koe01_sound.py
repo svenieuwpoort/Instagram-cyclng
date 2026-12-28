@@ -1,6 +1,6 @@
 from synth import *
 import sys
-C=[0,2.8,7.4,11.5,14.7,16.9];L=20.8;m=Mix(L);g=m.g
+C=[0,2.8,7.4,11.5,15,17.2];L=21.1;m=Mix(L);g=m.g
 def bam(a,v=.8): m.add(a,boom(g,78,.32),v);m.add(a,whoosh(g,.3),.4)
 def hap(a,v=.8): m.add(a,bp(g.normal(size=int(.09*sr)),900,5000)*np.exp(-T(.09)*40),v)
 for a in C[1:]: bam(a)
@@ -21,9 +21,9 @@ for j in range(5):
     a=C[2]+.3+j*.55;m.add(a-.22,bp(g.normal(size=int(.12*sr)),2500,7000)*np.exp(-T(.12)*20),.35)
     if j<3: m.add(a,bell(NOTE[('C5','E5','G5')[j]]*2,.6),.5)
     else: m.add(a,horn(150-j*8,.3),.55)
-m.add(C[3]+.1,bla(g,.95,180),.7);beat(m,C[3],C[3]+1.4,138,.5,53,lead=False);m.add(C[3]+1.45,boom(g,60,.4),1.2)
-for k in range(6): hap(C[3]+1.47+k*.16,1.0)
-m.add(C[3]+2.5,bp(np.sign(np.sin(2*np.pi*72*T(.42)))+g.normal(size=int(.42*sr))*.4,60,700)*env(int(.42*sr),.03,.15),1.3);m.add(C[3]+2.8,pluck(98,.4),.5)
+m.add(C[3]+.1,bla(g,.95,180),.7);beat(m,C[3],C[3]+1.7,138,.5,53,lead=False);m.add(C[3]+1.75,boom(g,60,.4),1.2)
+for k in range(6): hap(C[3]+1.76+k*.16,1.0)
+m.add(C[3]+2.8,bp(np.sign(np.sin(2*np.pi*72*T(.42)))+g.normal(size=int(.42*sr))*.4,60,700)*env(int(.42*sr),.03,.15),1.3);m.add(C[3]+3.1,pluck(98,.4),.5)
 for k in range(12): m.add(C[4]+k*.062,tick(1200+k*60),.6)
 m.add(C[4]+.75,boom(g,60,.6),1.4);m.add(C[4]+.78,horn(196,.5),.4);m.add(C[4]+1.05,moo(.35),.8)
 beat(m,C[5],L,138,.8,55);m.add(C[5],ring(),.3);m.add(C[5]+.3,moo(.6),.9)

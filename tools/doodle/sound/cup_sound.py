@@ -9,6 +9,8 @@ def trom(d,v=1):
     return o*v
 # opening: trompetjes en trom
 for a,f in((0,392),(.16,392),(.32,392),(.48,523),(.8,466),(.96,523)): m.add(a,horn(f,.14 if a<.4 or a==.8 else .3),.55);m.add(a,horn(f*.75,.14 if a<.4 or a==.8 else .3),.35)
+m.add(.22,boom(g,48,.6),1.3);m.add(.22,clink(),.5);
+if deel==2: m.add(.95,lp(np.sign(np.sin(2*np.pi*300*T(.4)*(1+.0*T(.4)))),1800)*env(int(.4*sr),.03,.15)*(1+.5*np.sin(2*np.pi*11*T(.4))),.25)
 m.add(0,cheer(g,2.4)*env(int(2.4*sr),.05,.4),.5);beat(m,1.2,T1-.3,150,.6,55);m.add(T1-.35,whoosh(g,.4),.9)
 # duels: spanning, botsing, eigen geluidje
 for i in range(n):
@@ -32,7 +34,7 @@ m.add(T2,whoosh(g,.4),.8);beat(m,T2+.1,T3-.05,150,.7,55)
 for k in range(8): m.add(T2+.15+k*.1,tick(900+k*120),.6)
 m.add(T2+1.0,cheer(g,1.5)*env(int(1.5*sr),.05,.5),.45)
 # slot: vier letters
-for k in range(4): m.add(T3+.35+k*.26,boom(g,95+18*k,.22),.9);m.add(T3+.35+k*.26,bell(NOTE[('C4','E4','G4','C5')[k]],.6),.45)
+for k in range(4): m.add(T3+.3+k*.22,boom(g,95+18*k,.22),.9);m.add(T3+.3+k*.22,bell(NOTE[('C4','E4','G4','C5')[k]],.6),.45)
 if deel==2:
     def be(d=.5): t=T(d);f=310*(1+.05*np.sin(2*np.pi*11*t));return bp(((2*np.cumsum(f)/sr)%2-1),500,2300)*env(len(t),.03,.12)
     m.add(T3+1.4,be(.55),1.2);waltz(m,T3+1.3,L,170,.35);m.add(T3+2.05,moo(.7),.9);m.add(T3+2.8,be(.45),.9)
