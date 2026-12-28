@@ -31,7 +31,7 @@ def meet(p):
     lu = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
     # titelstrook (y 270 tot 500): waar begint een nieuwe tekst, en hoe lang staat die daarna stil
     b = (a[:, 27:50].max(3) < 110) | ((a[:, 27:50, :, 0] > 190) & (a[:, 27:50, :, 1] < 70)); e = np.abs(b[1:].astype(np.int8) - b[:-1]).mean((1, 2)) * 100
-    knip = [0] + [i + 1 for i in range(1, len(e)) if e[i] > 3.2 and e[max(0, i - 5):i].max() < e[i]]; knip = [k for j, k in enumerate(knip) if j == 0 or k - knip[j - 1] > 6]
+    knip = [0] + [i + 1 for i in range(1, len(e)) if e[i] > 3.2 and e[max(0, i - 5):i].max() < e[i]]; knip = [k for j, k in enumerate(knip) if j == 0 or k - knip[j - 1] > 6]; knip = [k for k in knip if k == 0 or len(e) - k > .45 * F]   # een overgang in de laatste 0,45 s is de lus naar beeld 1, geen titel
     lees = min((e[k:n] < 1.1).sum() / F for k, n in zip(knip, knip[1:] + [len(e)]))
     w = np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-ac', '1', '-ar', '12000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32)
     n = len(w) // 600; r = np.sqrt((w[:n * 600].reshape(n, 600) ** 2).mean(1)); op = np.maximum(r[1:] - r[:-1], 0); hard = np.percentile(op, 80)

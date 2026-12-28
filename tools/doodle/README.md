@@ -156,3 +156,22 @@ Ons vaste format voor echte video's van kijkers: de video ligt in een gat in het
 - Wat zij zeggen is advies. Botst het met een regel van Sven, dan wint de regel.
 - Samenvoegen: plek en grootte van ontwerp, timing en beweging van animatie. Daarna opnieuw `keur.py` en naar de beelden kijken.
 - Lessen van de eerste ronde (stelvio, helm): op 0,0 s staat het onderwerp groot en rechtop in beeld en is de titel compleet; ballon altijd boven het hoofd en vlak bij wie praat; de grap boven y=1570; geen handen naast het hoofd (lijken oren); titelwissels op de tel; muziek een halve seconde weg voor de grap; in een trendpost geen partnerplek.
+
+## Niveau 3 van de tekenmotor (28-12-2026)
+
+Sven 27-12-2026: "Ik wil zelfde stijl aanhouden maar het niveau mag nog wel flink stuk omhoog". Zelfde stift en papier, meer diepte en leven.
+
+- Aan of uit: `NIVEAU=2` voor een commando geeft de oude, platte look. `FPS` staat standaard op 24.
+- Vlakken krijgen vanzelf stiftbanen en een donkere rand rechtsonder. `sh:0` zet die rand uit, `sh:20` maakt hem breder.
+- Camera: `D.cam(zoom,cx,cy,dx,dy,y0)` voor het landschap, daarna `D.uncam(y)` (lijn op hoogte y, 0 = geen lijn). Titels teken je NA `D.uncam()`, dan staan ze stil. Zet tekst met een camera erop nooit rechts van x=960.
+- Figuren: `sq` (inveren, positief = platter), monden `tanden`, `grijns`, `tong`, `tired` boven .45 geeft rode wangen, `C.stof(x,y,s,u)` geeft een stofwolk. Knipperen, ademen en schaduw gaan vanzelf (`knipper:0`, `adem:0`, `schaduw:0`).
+- `C.bub`: de punt wordt vanzelf kort gehouden, dus zet de ballon vlak boven wie praat.
+- `C.baan` heeft `doek` (kleur achter het publiek), `hout` en `nerf`: geef elk deel een eigen kleur.
+
+Vaste punten van de twee experts:
+
+1. Beeld 1: de grootste titel van de video, hooguit 12 letters per regel, alles al heel in beeld. Beweging komt van iets dat voorlangs raast.
+2. Een grap: aanloop, kwart tot halve seconde stilte in beeld EN geluid (`m.stil`, en in de scene `t` vastzetten), klap, reactie. De clou staat daarna minstens 1 seconde.
+3. `max:900` bij elke titel. De stift maakt hem ongeveer 30 px breder.
+4. Laatste 0,3 s: terug naar beeld 1 (de helm vliegt terug, een geel vlak vult het beeld), dan loopt de video door.
+5. Wissels hard met een klein duwtje (zoom 1,06 naar 1), niet inschuiven.

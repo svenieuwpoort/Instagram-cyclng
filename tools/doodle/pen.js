@@ -41,7 +41,7 @@ window.GLYPH={gl,gw};window.Pen=(cv)=>{const SC=window.SCALE||1,NV=window.NIVEAU
   limb(P,w,col,{lw=9,s,p=1}={}){if(p<=0)return;const q=s??++sd,R=wob(resample(curve(P)),2,q),n=Math.max(2,Math.ceil(R.length*p)),go=(c,b)=>{x.strokeStyle=c;x.lineWidth=b;x.lineCap=x.lineJoin='round';x.beginPath();R.slice(0,n).forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.stroke();};go(K,w+lw*1.7);go(col,w-1);},
   // camera (niveau 3): alles tussen cam() en uncam() staat z keer groter rond (cx,cy); dx,dy = schudden. De titel erboven blijft stil. Schudden alleen samen met z>=1.03
   cam(z=1,cx=540,cy=1230,dx=0,dy=0,y0=539){x.save();x.beginPath();x.rect(-20,y0,W+40,H);x.clip();x.translate(cx+dx,cy+dy);x.scale(z,z);x.translate(-cx,-cy);},
-  uncam(){x.restore();D.line([[-30,545],[540,541],[1110,545]],{w:12,s:2,c:false,am:2});},
+  uncam(lijn=545){x.restore();if(lijn)D.line([[-30,lijn],[540,lijn-4],[1110,lijn]],{w:12,s:2,c:false,am:2});},
   dot(px,py,r=7,col=K){x.fillStyle=col;x.beginPath();x.ellipse(px,py,r*(1+.1*vn(boil,px)),r,0,0,7);x.fill();},
   wid(t,z,sp=.17){let q=0;for(const c of t.toUpperCase())q+=(gw(c)+sp)*z;return q-sp*z;},
   // tekst in eigen handschrift: elke letter wordt opnieuw getrokken en is dus nooit twee keer hetzelfde
