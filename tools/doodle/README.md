@@ -175,3 +175,6 @@ Vaste punten van de twee experts:
 3. `max:900` bij elke titel. De stift maakt hem ongeveer 30 px breder.
 4. Laatste 0,3 s: terug naar beeld 1 (de helm vliegt terug, een geel vlak vult het beeld), dan loopt de video door.
 5. Wissels hard met een klein duwtje (zoom 1,06 naar 1), niet inschuiven.
+
+- Landschap in 1 regel: `C.land(t,v,{y,lucht,berg,heuvel,veld,weg,zon,maan,wolk,bomen,streep,gras,spriet})` (props.js). `v` = snelheid, 0 = stilstaand, `streep:0` = onverharde weg. Zweetdruppels: `C.zweet(t,x,y,z,n)`.
+- Stilte voor de clou: laat `t` in de scene stilstaan (`if(t>a&&t<b)t=a`) en zet dezelfde tijden in `m.stil` van het geluid.
