@@ -8,7 +8,7 @@ go(17,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',P='#ff5fa2',T=[0,2.2,4.6,7.2,9.8,
  else{D.text('where do you',540,370,120,{p:on(u,-.05,.3)});D.text('get off and walk?',540,500,96,{col:R,p:on(u,.2,.35)});}
  if(i<5)C.sign(Math.round(pc)+'%',850,i==0?660:640,130,{s:24,bg:pc>30?R:W,col:pc>30?W:K});
  // weg
- D.shape([[ox,oy],[X(1300),Y(1300)],[1130,oy+4]],{fill:i==4||i==5?'#c9c1af':'#ffe27a',w:0,s:3,c:false});D.line([[ox-60,oy+3],[X(600),Y(600)-3],[X(1300),Y(1300)]],{w:14,s:1});D.line([[-20,oy+4],[540,oy],[1100,oy+6]],{w:9,s:2});
+ C.ground(oy,{land:'gras',toch:1}); D.shape([[ox,oy],[X(1300),Y(1300)],[1130,oy+4]],{fill:i==4||i==5?'#c9c1af':'#a9d47c',w:0,s:3,c:false});D.line([[ox-60,oy+3],[X(600),Y(600)-3],[X(1300),Y(1300)]],{w:14,s:1});
  if(i==2)for(let j=0;j<24;j++)D.circ(X(40+j*48),Y(40+j*48)-4,22,{ry:11,fill:'#a9a294',w:6,s:60+j});
  if(i>=1&&i<=5)D.arrow([[1000,oy-8],[1002,(oy+Y(1100))/2],[995,Y(1080)+22]],{w:7,h:22,col:R});
  const hs=(d,s,c)=>{const x=X(d),y=Y(d)+16;D.shape([[x,y],[x,y-s*1.5],[x+s*.8,y-s*2.2],[x+s*1.6,y-s*1.5],[x+s*1.6,y-s*.5]],{fill:c,w:9,c:false,s:d});D.shape([[x+s*.55,y-s*.25],[x+s*.55,y-s*1.0],[x+s*1.0,y-s*1.0],[x+s*1.0,y-s*.4]],{fill:W,solid:true,w:6,c:false,s:d+1});};

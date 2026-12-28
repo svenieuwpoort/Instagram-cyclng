@@ -12,7 +12,7 @@ go(20.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',G='#ffd21f',H
  const lijst=(X,Y,w,h,kl,f,o={})=>{x.save();x.translate(X,Y);x.rotate(o.rot||0);const dr=o.dr||.17;D.line([[-w*.3,-h/2],[0,-h/2-w*dr],[w*.3,-h/2]],{w:7,c:false,s:(o.s||30)+1});D.circ(0,-h/2-w*dr,9,{fill:K,solid:true,w:3,s:(o.s||30)+2});D.shape([[-w/2,-h/2],[w/2,-h/2-3],[w/2+2,h/2],[-w/2-2,h/2+2]],{fill:o.hout||H,solid:true,c:false,w:o.lw||12,s:o.s||30});const m=w*.075;x.save();x.beginPath();x.rect(-w/2+m,-h/2+m,w-m*2,h-m*2);x.clip();x.fillStyle=kl;x.fillRect(-w,-h,w*2,h*2);f();x.restore();D.shape([[-w/2+m,-h/2+m],[w/2-m,-h/2+m],[w/2-m,h/2-m],[-w/2+m,h/2-m]],{w:(o.lw||12)*.75,c:false,s:(o.s||30)+3});x.restore();};
  const bordje=X=>{D.shape([[X-128,900],[X+128,896],[X+130,1010],[X-130,1013]],{fill:C.bc(W),solid:true,c:false,w:9,s:60});D.text(C.br('members only'),X,970,46,{s:61,max:226});};
  if(t<T1){// kloppen, luikje open, de koe kijkt
-  const op=ease((t-1.0)/.25);C.logo(62,196,44);F(S.titel[0],540,325,136,{col:W,ol:30,sh:9,s:3,max:960});F(S.titel[1],540,482,122,{col:P,ol:28,sh:8,s:4,max:960});D.text(S.eis,540,592,64,{s:5,col:R,p:on(t,.3,.6)});C.ground(y);deur(660,{luik:op});bordje(935);
+  const op=ease((t-1.0)/.25);C.logo(62,196,44);F(S.titel[0],540,325,136,{col:W,ol:30,sh:9,s:3,max:960});F(S.titel[1],540,482,122,{col:P,ol:28,sh:8,s:4,max:960});D.text(S.eis,540,592,64,{s:5,col:R,p:on(t,.3,.6)});C.ground(y,{land:'kamer'});deur(660,{luik:op});bordje(935);
   const kl=t<1.0?Math.sin(t*26)*.16:0;C.guy(250,y,92,{col:P,helmet:W,belly:1.1,s:200,rh:[1.65+kl,-3.35+kl],lh:[-.6,-1.9],mouth:op>.5?'open':'smile'});if(t<1.0)for(let j=0;j<3;j++)D.line([[452+j*16,1130-j*46],[486+j*22,1100-j*58]],{w:10,s:40+j});if(t>1.35)D.text('nope',290,935,78,{s:41,col:R,p:on(t,1.4,.25),rot:-.12});}
  else if(t<T2){// de oude leden, een voor een aan de muur
   const i=Math.min(n-1,Math.floor((t-T1)/DU)),u=t-T1-i*DU,[q,jr]=S.leden[i],v=ease(u/.22),zw=Math.sin(u*11)*.09*Math.exp(-u*3.2);
@@ -20,7 +20,7 @@ go(20.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',G='#ffd21f',H
   lijst(540,mix(300,955,v),690,730,KL[i],()=>{Q.big(lid(q),-40,-15,205,{t,s:300+i*60,mond:u>.55?'lach':'boos'});},{rot:zw,s:30+i*5,dr:.1});
   for(let j=0;j<=n;j++){const X=540+(j-n/2)*150,ok=j<i||(j==i&&u>.18);D.shape([[X-56,1392],[X+56,1390],[X+57,1502],[X-57,1504]],{fill:ok?KL[j]:W,solid:true,c:false,w:9,s:70+j});if(ok)D.text(S.leden[j][1].slice(2),X,1474,62,{s:75+j});else if(j==n)D.text('?',X,1476,66,{s:80,col:P});}}
  else if(t<T3){// wachten
-  const u=t-T2,k=on(u,.15,1.7),jr=Math.round(mix(S.wacht[0],S.wacht[1],k));F('then nobody',540,340,140,{col:W,ol:30,sh:9,s:6,max:950});D.text('for '+S.wacht[2],540,455,76,{s:7,col:R,p:on(u,.3,.4)});F(String(jr),540,735,185,{col:P,ol:34,sh:10,s:8});C.ground(y);deur(330,{h:640});
+  const u=t-T2,k=on(u,.15,1.7),jr=Math.round(mix(S.wacht[0],S.wacht[1],k));F('then nobody',540,340,140,{col:W,ol:30,sh:9,s:6,max:950});D.text('for '+S.wacht[2],540,455,76,{s:7,col:R,p:on(u,.3,.4)});F(String(jr),540,735,185,{col:P,ol:34,sh:10,s:8});C.ground(y,{land:'kamer'});deur(330,{h:640});
   // spinnenweb groeit mee
   for(let j=0;j<5;j++)D.line([[142,850],[142+Math.cos(j*.36)*210,850+Math.sin(j*.36)*210]],{w:5,s:90+j,p:on(u,.4+j*.12,.3)});for(let j=1;j<4;j++)D.line([0,1,2,3,4].map(a=>[142+Math.cos(a*.36)*55*j,850+Math.sin(a*.36)*55*j]),{w:4,s:96+j,p:on(u,.8+j*.2,.3)});
   C.cow(765,y,90,{s:88,nod:.34+Math.sin(t*2.4)*.05});C.zzz(935,1120,t);}
@@ -39,7 +39,7 @@ go(20.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',G='#ffd21f',H
   const l=ease((u-1.35)/.3);if(l>0){const pl=1+Math.sin(t*9)*.025*l;x.save();x.translate(PL[5][0],PL[5][1]);x.scale(l*pl,l*pl);lijst(0,0,w,h,'#fff6cf',()=>{F(S.leeg,0,55,150,{col:P,ol:24,sh:7,s:14});},{s:260,lw:9,rot:.02});x.restore();}
   if(u<.22&&u>.05){x.fillStyle='rgba(255,255,255,'+(.8*(1-(u-.05)/.17))+')';x.fillRect(0,0,1080,1920);}}
  else{// me met zijn eigen kaart
-  const u=t-T5,op=ease((u+.1)/.2);F(S.vraag,540,330,140,{col:W,ol:30,sh:9,s:15,max:950});D.text(S.antwoord,540,455,84,{s:16,col:R,p:on(u,.2,.35)});C.ground(y);deur(720,{luik:op,h:700,kop:88});
+  const u=t-T5,op=ease((u+.1)/.2);F(S.vraag,540,330,140,{col:W,ol:30,sh:9,s:15,max:950});D.text(S.antwoord,540,455,84,{s:16,col:R,p:on(u,.2,.35)});C.ground(y,{land:'kamer'});deur(720,{luik:op,h:700,kop:88});
   C.guy(270,y,92,{col:P,helmet:W,belly:1.1,s:200,rh:[1.5,-3.2+Math.sin(t*6)*.08],lh:[-.6,-1.9],mouth:u>1.7?'sad':'smile'});
   const hy=1190+Math.sin(t*6)*7;D.shape([[372,hy-78],[498,hy-86],[506,hy+4],[380,hy+12]],{fill:W,solid:true,c:false,w:8,s:300});for(let j=0;j<5;j++)C.cup(396+(j%3)*38+(j>2?16:0),hy-44+(j>2?40:0),24,{s:310+j,lw:4,col:'#a56a3a'});
   if(u<1.55)C.bub(S.mijn,335,720,56,300,890,{s:320,max:520});else C.bub(S.koe,600,680,72,690,820,{s:321,max:760});}

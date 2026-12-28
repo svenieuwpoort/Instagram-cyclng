@@ -1,6 +1,6 @@
 // swipepost: handgebaren in de groep. Boven wat het betekent (klopt echt), onder wat ik bedoel
 go(20,(t,D,C)=>{const n=Math.round(t),K=D.K,W=D.WH,P='#ff5fa2',B='#2f7fe0',G='#2FA84F',R='#d5202a',me={col:P,belly:1,helmet:W,s:100},Y=1580;D.begin(n*.17+.01);C.logo(62,372,44);
- const gr=()=>D.line([[-20,Y],[300,Y-6],[700,Y+5],[1100,Y-2]],{w:11,s:1}),
+ const gr=()=>C.ground(Y,{v:900}),
  it=(i,a,b,o,z=104)=>{D.circ(110,500,54,{w:9,col:K,s:i});D.text(i+'',107,530,76,{s:i});D.text('it means',210,458,42,{al:'l',s:2});D.text(a,205,580,z*.88,{al:'l',s:i+5,max:820});D.text('i mean',210,672,42,{al:'l',col:R,s:3});D.text(b,205,775,72,{al:'l',col:R,s:i+9,max:820});gr();C.rider(330,Y-4,112,{...me,ph:1.1,...o});},mo=(x,y,a,r=1)=>{for(let j=0;j<3;j++)D.line([[x+Math.cos(a)*(24+j*26)-Math.sin(a)*34*r,y+Math.sin(a)*(24+j*26)+Math.cos(a)*34*r],[x+Math.cos(a)*(44+j*26),y+Math.sin(a)*(44+j*26)],[x+Math.cos(a)*(24+j*26)+Math.sin(a)*34*r,y+Math.sin(a)*(24+j*26)-Math.cos(a)*34*r]],{w:8,s:70+j});},
  mate=(x,s,o={})=>C.rider(x,Y-14,s,{col:B,helmet:K,ph:.5,s:300,...o});
  if(n==1){D.text('group ride hand signals',540,530,112);D.text('and what they really mean',540,640,74,{col:R});gr();mate(820,84,{mouth:'flat'});C.rider(420,Y-4,112,{...me,ph:.9,mouth:'smile',up:true});mo(300,850,-1.57);C.cow(120,Y,46,{s:88});D.text('?',905,1000,110,{s:9});}
