@@ -12,7 +12,7 @@ const gl=c=>AC[c]?[...G[AC[c][0]],...AC[c].slice(1)]:G[c],gw=c=>{if(c==' ')retur
 // gladde lijn door de punten
 const curve=(P,n=9)=>{const r=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;r.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3)));}}r.push(P[P.length-1]);return r;};
 const resample=(P,d=7)=>{const r=[P[0]];let L=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l/d));for(let j=1;j<=n;j++)r.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);L+=l;}r.L=L;return r;};
-window.GLYPH={gl,gw};window.Pen=(cv)=>{const SC=window.SCALE||1,x=cv.getContext('2d');cv.width=W*SC;cv.height=H*SC;let boil=0,sd=0;
+window.GLYPH={gl,gw};window.Pen=(cv)=>{const SC=window.SCALE||1,NV=window.NIVEAU||3,x=cv.getContext('2d');cv.width=W*SC;cv.height=H*SC;let boil=0,sd=0;
  const papers={};const paper=c=>{if(papers[c])return papers[c];const q=document.createElement('canvas');q.width=W;q.height=H;const g=q.getContext('2d');g.fillStyle=c;g.fillRect(0,0,W,H);
   // papier: vlekkerig, vezels, een beetje ongelijk licht zoals op een foto van een vel
   const lo=document.createElement('canvas');lo.width=27;lo.height=48;const l=lo.getContext('2d'),d=l.createImageData(27,48);for(let i=0;i<27*48;i++){const v=h1(i*3.3)>.5?255:0;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=h1(i)*4;}l.putImageData(d,0,0);g.imageSmoothingQuality='high';g.drawImage(lo,0,0,W,H);
@@ -22,18 +22,26 @@ window.GLYPH={gl,gw};window.Pen=(cv)=>{const SC=window.SCALE||1,x=cv.getContext(
  const wob=(P,am,s)=>P.map((p,i)=>[p[0]+vn(i*.11,s)*am+vn(i*.33,s+3+boil*7)*am*.32,p[1]+vn(i*.11,s+9)*am+vn(i*.33,s+5+boil*7)*am*.32]);
  // stiftlijn. p = hoeveel er al getekend is
  const ink=(P,w,col,p,s)=>{const n=Math.max(1,Math.floor((P.length-1)*p));x.strokeStyle=col;x.lineCap=x.lineJoin='round';let i=0;while(i<n){const j=Math.min(n,i+3);const e=Math.min(1,.72+i*.09,.78+(P.length-1-i)*.08);x.lineWidth=w*e*(1+.16*vn(i*.13,s+21));x.beginPath();x.moveTo(P[i][0],P[i][1]);for(let k=i+1;k<=j;k++)x.lineTo(P[k][0],P[k][1]);x.stroke();i=j;}};
- const D={x,W,H,K,WH,cl,h1,vn,seed(v){sd=v;},
-  begin(t,c='#FFD21F'){this.ink=c=='#FFD21F'?K:WH;boil=Math.floor(t*6)%4;sd=0;x.setTransform(SC,0,0,SC,0,0);x.globalAlpha=1;x.drawImage(paper(c),0,0,W,H);},
+ const D={x,W,H,K,WH,cl,h1,vn,NV,t:0,seed(v){sd=v;},
+  begin(t,c='#FFD21F'){this.t=t;this.ink=c=='#FFD21F'?K:WH;boil=Math.floor(t*6)%4;sd=0;x.setTransform(SC,0,0,SC,0,0);x.globalAlpha=1;x.drawImage(paper(c),0,0,W,H);},
   line(P,{w=10,col=K,p=1,c=true,am=3.2,s}={}){if(p<=0)return;const q=s??++sd;const R=wob(resample(c&&P.length>2?curve(P):P),am,q);ink(R,w,col,cl(p),q);return R[Math.floor((R.length-1)*cl(p))];},
   // vlak: kleur is gekrast en valt net naast de lijn; daarna de rand, die elkaar aan het eind net mist
-  shape(P,{fill,w=10,col=K,p=1,c=true,am=3.2,s,gap=0,solid=false,ang=-.8,open=false}={}){if(p<=0)return;const q=s??++sd,Q=open?P:[...P,P[0]];let R=c?curve(Q):Q;R=wob(resample(R),am,q);const f=cl((p-.45)/.55);
+  shape(P,{fill,w=10,col=K,p=1,c=true,am=3.2,s,gap=0,solid=false,ang=-.8,open=false,sh}={}){if(p<=0)return;const q=s??++sd,Q=open?P:[...P,P[0]];let R=c?curve(Q):Q;R=wob(resample(R),am,q);const f=cl((p-.45)/.55);
    if(fill&&f>0){x.save();x.beginPath();R.forEach((a,i)=>i?x.lineTo(a[0]+5,a[1]-3):x.moveTo(a[0]+5,a[1]-3));x.closePath();x.clip();let a=1e9,b=-1e9,m=1e9,n=-1e9;const C=Math.cos(ang),S=Math.sin(ang);for(const e of R){const u=e[0]*C+e[1]*S,v=-e[0]*S+e[1]*C;a=Math.min(a,u);b=Math.max(b,u);m=Math.min(m,v);n=Math.max(n,v);}
     if(solid){x.fillStyle=fill;x.fillRect(-3000,-3000,6000,6000);}else{const sp=Math.max(9,Math.min(26,(n-m)/7)),Z=[];let k=0;for(let v=m-4;v<n+sp;v+=sp*(.78+.34*h1(k+q)),k++){const A=a-8+h1(k*3+q)*14,B=b+8-h1(k*5+q)*14;Z.push(k%2?[B,v]:[A,v],k%2?[A,v+sp*.35]:[B,v+sp*.35]);}
-     const T=resample(Z.map(([u,v])=>[u*C-v*S,u*S+v*C]),16);const kN=Math.floor(T.length*f);x.strokeStyle=fill;x.lineCap=x.lineJoin='round';x.lineWidth=sp*1.32;x.beginPath();T.slice(0,kN).forEach((e,i)=>{const X=e[0]+vn(i*.2,q)*3,Y=e[1]+vn(i*.2,q+4)*3;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();x.strokeStyle='rgba(20,0,0,.055)';x.lineWidth=sp*.42;x.stroke();}x.restore();}
+     const T=resample(Z.map(([u,v])=>[u*C-v*S,u*S+v*C]),16);const kN=Math.floor(T.length*f);x.strokeStyle=fill;x.lineCap=x.lineJoin='round';x.lineWidth=sp*1.32;x.beginPath();T.slice(0,kN).forEach((e,i)=>{const X=e[0]+vn(i*.2,q)*3,Y=e[1]+vn(i*.2,q+4)*3;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();x.strokeStyle='rgba(20,0,0,.055)';x.lineWidth=sp*.42;x.stroke();}
+    // niveau 3: banen van de stift in grote vlakken, en een schaduwrand rechtsonder (het licht komt van linksboven). sh:0 = uit, sh:getal = breedte
+    if(NV>2&&sh!==0&&f>=1&&!open&&fill[0]=='#'){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const e of R){x0=Math.min(x0,e[0]);x1=Math.max(x1,e[0]);y0=Math.min(y0,e[1]);y1=Math.max(y1,e[1]);}const mn=Math.min(x1-x0,y1-y0);
+     if(solid&&mn>90){x.lineCap='butt';const lt=parseInt(fill.slice(1,3),16)+parseInt(fill.slice(3,5),16)+parseInt(fill.slice(5,7),16)>690,dk=parseInt(fill.slice(1,3),16)+parseInt(fill.slice(3,5),16)+parseInt(fill.slice(5,7),16)<300;const hk=(h1(q*1.9)-.5)*.9,mx=(x0+x1)/2,my=(y0+y1)/2;x.save();x.translate(mx,my);x.rotate(hk);x.translate(-mx,-my);let k=0;for(let v=m-(n-m)*.25;v<n+(n-m)*.25;v+=30+h1(k+q*1.7)*36,k++){const A=a-20-(b-a)*.25,B=b+20+(b-a)*.25,M=(A+B)/2,v2=v+(h1(k*5.7+q)-.5)*16;x.strokeStyle=h1(k*2.3+q)>.5?dk?'rgba(255,255,255,.03)':'rgba(255,255,255,.06)':lt?'rgba(15,5,40,.022)':'rgba(15,5,40,.045)';x.lineWidth=14+h1(k*3.1+q)*26;x.beginPath();x.moveTo(A*C-v*S,A*S+v*C);x.quadraticCurveTo(M*C-v2*S,M*S+v2*C,B*C-v*S,B*S+v*C);x.stroke();}x.restore();}
+     if(mn>26){const d=sh||Math.max(4,Math.min(30,mn*.085)),fx=x.getTransform().a<0?-1:1;x.beginPath();x.rect(-4000,-4000,9000,9000);R.forEach((e,i)=>i?x.lineTo(e[0]+5-d*.8*fx,e[1]-3-d):x.moveTo(e[0]+5-d*.8*fx,e[1]-3-d));x.closePath();x.fillStyle='rgba(25,12,70,.15)';x.fill('evenodd');}}
+    x.restore();}
    if(w){const e=resample([R[R.length-1],R[Math.min(3,R.length-1)]].map((v,i)=>i?[v[0]+3,v[1]+2]:v));ink(open?R:[...R,...e],w,col,cl(p/.55),q);}},
   circ(cx,cy,r,o={}){const n=9,P=[],ry=o.ry||r,a0=-1.9+h1((o.s??sd+1)*3)*.8;for(let i=0;i<n;i++){const a=a0+i/n*Math.PI*2;P.push([cx+Math.cos(a)*r*(1+.03*vn(i,sd)),cy+Math.sin(a)*ry]);}D.shape(P,o);},
   // ledemaat: dikke gekleurde streep met een rand
   limb(P,w,col,{lw=9,s,p=1}={}){if(p<=0)return;const q=s??++sd,R=wob(resample(curve(P)),2,q),n=Math.max(2,Math.ceil(R.length*p)),go=(c,b)=>{x.strokeStyle=c;x.lineWidth=b;x.lineCap=x.lineJoin='round';x.beginPath();R.slice(0,n).forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.stroke();};go(K,w+lw*1.7);go(col,w-1);},
+  // camera (niveau 3): alles tussen cam() en uncam() staat z keer groter rond (cx,cy); dx,dy = schudden. De titel erboven blijft stil. Schudden alleen samen met z>=1.03
+  cam(z=1,cx=540,cy=1230,dx=0,dy=0,y0=539){x.save();x.beginPath();x.rect(-20,y0,W+40,H);x.clip();x.translate(cx+dx,cy+dy);x.scale(z,z);x.translate(-cx,-cy);},
+  uncam(){x.restore();D.line([[-30,545],[540,541],[1110,545]],{w:12,s:2,c:false,am:2});},
   dot(px,py,r=7,col=K){x.fillStyle=col;x.beginPath();x.ellipse(px,py,r*(1+.1*vn(boil,px)),r,0,0,7);x.fill();},
   wid(t,z,sp=.17){let q=0;for(const c of t.toUpperCase())q+=(gw(c)+sp)*z;return q-sp*z;},
   // tekst in eigen handschrift: elke letter wordt opnieuw getrokken en is dus nooit twee keer hetzelfde

@@ -11,5 +11,5 @@ rm -f /tmp/r/d-$n/f*; ALFA=1 node rec.js $n
 python3 sound/${n}_sound.py /tmp/r/$n.wav
 lu=$(ffmpeg -hide_banner -nostats -i /tmp/r/$n.wav -af ebur128 -f null - 2>&1 | grep 'I:' | tail -1 | awk '{print $2}')
 af="volume=$(python3 -c "print(max(-6,min(8,-13.5-($lu))))")dB,alimiter=limit=0.93:level=false"
-ffmpeg -y -loglevel error -i $o -framerate 12 -i /tmp/r/d-$n/f%04d.png -i /tmp/r/$n.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=30[b];[1:v]fps=24[p];[b][p]overlay=format=auto:shortest=1[v];[2:a]$af[a]" -map '[v]' -map '[a]' -c:v libx264 -preset fast -crf 20 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "$uit"
+ffmpeg -y -loglevel error -i $o -framerate ${FPS:-24} -i /tmp/r/d-$n/f%04d.png -i /tmp/r/$n.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=30[b];[1:v]fps=24[p];[b][p]overlay=format=auto:shortest=1[v];[2:a]$af[a]" -map '[v]' -map '[a]' -c:v libx264 -preset fast -crf 20 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "$uit"
 ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv=p=0 "$uit"
