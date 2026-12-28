@@ -19,7 +19,7 @@ Vijf onderdelen, elk 10 punten
 
 Regels voor allebei de experts
 - Je kijkt en adviseert. Je past zelf niets aan in de repo, plaatst niets, plant niets, gebruikt geen Metricool, geen browser, geen projectgeheugen, geen git en stuurt niemand een bericht. Eigen proefbeelden alleen in een eigen map uit `mktemp -d` (dus niet /tmp/r of /tmp/w, daar werkt een ander).
-- Huisstijl staat vast en is geen onderwerp van kritiek: dikke stift op geel papier, alles zelf getekend, 'me' in roze met witte helm en buikje, de koe, eigen letters. Geen 3D, filters, foto's, lettertypes of bestaande figuren.
+- Huisstijl staat vast en is geen onderwerp van kritiek: dikke stift op geel papier, alles zelf getekend, 'me' in roze met witte helm en buikje, de koe, eigen letters. 3D mag sinds 28-12-2026 als de computer alleen ruimte, licht en camera uitrekent en onze stift alles tekent (ruimte.js); geen glanzende computerpoppetjes. Geen filters, foto's, lettertypes of bestaande figuren.
 - Harde grenzen: niets belangrijks onder y=1570 of binnen 60 px van de rechterrand, titels hooguit 930 breed, geen verzonnen feiten, citaten of grappen over blessures bij echte renners. Echte renners blijven stoer (geen jurken, geen vernedering). Feiten in de kop van de scene niet veranderen.
 - Lat: elke post minstens 2% beter dan de vorige (rente op rente). 2% is 1 a 2 punten van de 100, dus zoek de paar dingen die het meest schelen. Niet mooier maken ten koste van de grap of de duidelijkheid. Is iets al goed, zeg dat en laat het met rust.
 - Wees eerlijk en streng: geef het cijfer dat je ziet, ook als het tegenvalt. Verzin geen problemen om iets te melden te hebben.
@@ -30,3 +30,4 @@ Antwoord per video, kort, in het Nederlands:
 2. MOET: fouten die eruit moeten voor plaatsing (tijdstip, wat er mis is, oplossing).
 3. BETER: hooguit 5 verbeteringen, grootste winst eerst. Elk met tijdstip, welke `i==` in de scene, het precieze voorstel (oude waarde, nieuwe waarde, of 1 regel code met de bestaande hulpjes) en hoeveel punten je verwacht.
 4. LES: 1 regel die voor alle volgende posts geldt, of niets.
+5. TOY STORY: hoe dicht zit dit beeld bij Toy Story 5 (= 10 per onderdeel, Sven 28-12-2026: dat is het eindpunt)? Geef vier cijfers van 0 tot 10, heel streng, een gewone platte tekening is 1 of 2: LICHT (zon, schaduw, sfeer, tegenlicht), VORM (volume, rondingen, juiste verkorting), STOF (verschil tussen helm, shirt, asfalt, hout, gras), WERELD (rijkdom, diepte, alles op zijn plek). Noem bij het laagste cijfer de ene stap die het meeste oplevert en die onze stift aankan.
