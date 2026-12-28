@@ -27,6 +27,6 @@ go(EV?17:20,(t,D,C)=>{const ei=ET.findIndex((a,j)=>t>=a&&t<(ET[j+1]||99)),n=EV?e
   if(j==4){tv((w,h)=>{D.shape([[0,h*.66],[w,h*.62],[w,h],[0,h]],{fill:'#5aa45a',solid:true,w:6,s:60,c:false});D.text('gap 0:12',w/2,h*.36,60,{s:61,col:R,max:w-40});D.dot(w*.72,h*.6,13,P);for(let k=0;k<7;k++)D.dot(w*.12+k*17,h*.63+(k%2)*8,10,[B,R,'#1f9d4d',K][k%4]);},{x:810,w:380});
    C.guy(360,1575+hop,104,{...me,sit:true,rh:[.75,-2.75],lh:[.55,-2.75],mouth:'flat',rot:.1});D.text('please',170,960,58,{rot:-.08});D.text('please',290,1040,58,{rot:.05});D.text('please',150,1120,58,{rot:-.03});
    C.cow(600,1605+hop2,56,{s:88,flip:true,nod:-.05+(EV?Math.sin(t*8)*.12:0)});}}
- if(n==7){D.text('your order?',540,590,150,{w:22,max:900});D.text('type 5 letters, best first',540,725,66,{col:R,max:900});NM.forEach((m,j)=>{const b=850+j*108;kaart(170,b,44,j,{rot:Math.sin(j*1.3+(EV?t*5:0))*.1});D.text(m,245,b+22,66,{al:'l',s:60+j,max:500});});
+ if(n==7){D.text('your order?',540,590,150,{w:22,max:900});D.text('best one first',540,725,66,{col:R,max:900});NM.forEach((m,j)=>{const b=850+j*108;kaart(170,b,44,j,{rot:Math.sin(j*1.3+(EV?t*5:0))*.1});D.text(m,245,b+22,66,{al:'l',s:60+j,max:500});});
   C.cow(885,1600+hop2,68,{flip:true,nod:-.1+(EV?Math.sin(t*8)*.12:0),s:88});C.bub('c first',885,1345,48,870,1410,{s:53});D.line([[-20,1604],[540,1598],[1100,1605]],{w:9});D.text('mine: b d e a c',300,1520,60,{col:R,max:520});}
 });

@@ -41,7 +41,7 @@ go(17.8,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',B='#2f7fe0',G
   D.shape([[90,640],[990,632],[996,1160],[84,1166]],{fill:C.bc(W),solid:true,w:13,s:30,c:false});C.sign(C.br('the ranking'),540,650,62,{s:31,bg:K,col:W});
   MIJN.forEach((j,k)=>{const z=96-k*11,a=195+k*170+k*k*3,q=ease((u-.15-k*.16)/.25),wk=u>1.5&&j==4?Math.sin(t*22)*.12:Math.sin(t*4+k)*.04;if(q>0){kaart(a,mix(560,890,q)-(j==4&&u>1.5?Math.abs(Math.sin((u-1.5)*9))*70:0),z,j,{rot:wk});D.text(String(k+1),a,1105,60,{s:40+k,col:k?K:R});}});
   C.guy(190,1800,108,{...me,rh:[1.2,-4.3+Math.sin(t*8)*.1],lh:[-.7,-1.9],mouth:'smile'});const cx=mix(1300,810,ease((u-.6)/.5));C.cow(cx,1745,122,{s:88,flip:true,nod:u>1.2?-.1+Math.sin(t*20)*.05:Math.sin(t*9)*.1});if(u>1.2)C.bub('e! i eat leaves',702,1232,64,770,1330,{s:53,max:500});D.uncam();}
- if(i==7){hd('your order?','type 5 letters, best first',{z:138,z2:72});D.cam(1,540,1230);vlak(545,1960,'#bfe3f5');C.veld(1560,'#8cc152',{s:9});NM.forEach((n,j)=>{const p=on(u,.1+j*.07,.15),b=655+j*172-(u>1.1?Math.max(0,Math.sin((u-1.1-j*.16)*7))*24:0);if(p>0){kaart(150,b,62,j,{rot:Math.sin(t*5+j*1.3)*.07});D.text(n,245,b+24,j==3?56:64,{al:'l',s:60+j,p,max:700});}});
+ if(i==7){hd('your order?','best one first',{z:138,z2:72});D.cam(1,540,1230);vlak(545,1960,'#bfe3f5');C.veld(1560,'#8cc152',{s:9});NM.forEach((n,j)=>{const p=on(u,.1+j*.07,.15),b=655+j*172-(u>1.1?Math.max(0,Math.sin((u-1.1-j*.16)*7))*24:0);if(p>0){kaart(150,b,62,j,{rot:Math.sin(t*5+j*1.3)*.07});D.text(n,245,b+24,j==3?56:64,{al:'l',s:60+j,p,max:700});}});
   C.guy(945,1860,88,{...me,rh:[1.1,-4.2+Math.sin(t*9)*.15],lh:[-1.1,-4.2+Math.cos(t*9)*.15],mouth:'open'});C.cow(640,1840,86,{s:88,flip:true,nod:Math.sin(t*8)*.15});D.uncam();}
  C.logo(62,196,44);
 });
