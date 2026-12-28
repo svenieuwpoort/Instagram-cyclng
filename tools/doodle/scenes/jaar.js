@@ -14,5 +14,5 @@ go(16.5,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',P='#ff5fa2',B='#2f7fe0',T=[0,2,
  else if(i<5){const q=S[i-1],n=v=>typeof v=='number'?String(Math.round(v*Math.min(1,u/.7)/(v>9999&&u<.7?1:1))).replace(/\B(?=(\d{3})+$)/g,','):v;D.text(q[0],540,370,112,{s:i});D.text(n(q[1]),290,y-Math.max(hp,0)-440,i==4?92:104,{col:R,s:i+3,max:480,p:i==1?1:on(u,.35,.25)});D.text(n(q[2]),790,y-Math.max(hm,0)-440,i==4?92:104,{col:R,s:i+5,max:480,p:i==1?1:on(u,.6,.25)});if(i==1&&u>1.1)D.text('one of those was to the bakery',540,480,54,{s:44,p:on(u,1.1,.6)});if(i==2&&u>1)D.text('he has a car for that',540,470,54,{s:45,p:on(u,1,.6)});}
  else if(i==5){D.text('happy new year',540,370,120,{col:W,p:on(u,0,.4)});D.text('see you out there in 2027',540,490,66,{col:'#FFD21F',p:on(u,.5,.5)});}
  else{D.text('your km this year?',540,370,108,{col:W,p:on(u,0,.35)});D.text('number only. no judging',540,490,66,{col:'#FFD21F',p:on(u,.4,.45)});}
- if(i>=5||i==0)C.cow(540,y,38,{s:88,nod:Math.sin(t*6)*.12});
+ if(i>=5||i==0)C.cow(540,y,38,{s:88,nod:C.kijk(t)*.12});
 });

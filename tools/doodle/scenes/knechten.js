@@ -22,10 +22,10 @@ go(20.6,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Q=D.kp||(D.kp
    F(S.help[i],540,600,150,{col:P,ol:30,sh:8,s:70+i,max:940,p:on(u,.02,.3)});D.text(i==0?(S.begin||'already on the aspin'):i==n-1?'one last push':['','next','next one','keeps going','his turn'][i]||'next',540,712,60,{s:80+i,p:on(u,.3,.3)});
    // teller: zoveel knechten over
    for(let j=0;j<n;j++){const X=540+(j-(n-1)/2)*92;C.bottle(X,850,58,j<i?'#c9b36a':j==i?P:W,{s:100+j});if(j<i)D.cross(X-26,784,X+26,846,{w:9,col:R});}}
-  else{const X=mix(700,860,ease(u/1.3));win(X,Y(X)-6,78,{ph:t*17,rot:hel,stand:1,mouth:'open'});C.speed(960,1900,t,{n:4});F(S.naam+'!',540,610,170,{col:W,ol:32,sh:9,s:75,max:950,p:on(u,-.05,.25)});D.text(S.goal,540,735,66,{col:R,s:85,p:on(u,.15,.35)});}
+  else{const X=mix(700,860,ease(u/1.3));win(X,Y(X)-6,78,{ph:t*12.5,rot:hel,stand:1,mouth:'open'});C.speed(960,1900,t,{n:4});F(S.naam+'!',540,610,170,{col:W,ol:32,sh:9,s:75,max:950,p:on(u,-.05,.25)});D.text(S.goal,540,735,66,{col:R,s:85,p:on(u,.15,.35)});}
   // wie zijn beurt gehad heeft, zakt naar achteren weg
   if(i>0){const j=i-1,q=u/DU,X=mix(790,-260,Math.pow(q,.9));if(q<1&&!solo||solo&&u<1){C.rider(X,Y(X)+150,62,{...ploeg(j),ph:t*3,rot:hel+Math.sin(t*12)*.05,tired:1,mouth:'open'});if(u>.15&&u<.95)D.text(['phew','bye','ouch','done','empty','go!'][j%6],Math.max(150,X+60),Y(X)+232,60,{col:R,s:60+j,rot:-.08});}}
-  C.cow(930,Y(930)+230,44,{s:88,nod:Math.sin(t*4)*.1});}
+  C.cow(930,Y(930)+230,44,{s:88,nod:C.kijk(t)*.1});}
  else if(t<T4){// de kaart: doelpunt en assists
   const u=t-T3;x.save();x.fillStyle='#ffb3d1';x.globalAlpha=.9;x.fillRect(0,0,1080,1920);x.restore();Q.stralen(300,900,t,'#ffd0e2');
   Q.big(Object.assign({},Q.WIE[S.wie],S.shirt),mix(-300,205,ease(u/.35)),860,360,{t,mond:'lach'});
@@ -39,5 +39,5 @@ go(20.6,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Q=D.kp||(D.kp
   D.text(S.na.tekst[0],540,620,84,{s:12,p:on(u,.8,.4),max:900});D.text(S.na.tekst[1],540,705,58,{s:13,p:on(u,1.2,.5),max:900});}
  else{// en jij
   const u=t-T5;F('leader or helper?',540,350,118,{col:W,ol:28,sh:8,s:14,max:950});D.text('what are you?',540,460,72,{col:R,s:15,p:on(u,.2,.35)});C.ground(y);
-  const tr=Math.sin(t*3)*8;C.cow(770+tr,y,100,{s:88,nod:Math.sin(t*6)*.12});D.line([[560+tr,1300],[430,1330],[330+tr*.5,1250]],{w:12,col:'#a56a3a',s:130});C.rider(260+tr*.5,y-4,82,{col:P,helmet:W,belly:1.1,ph:.6,s:500,mouth:'smile'});if(u>.8)C.bub("i'm luggage",372,860,74,300,990,{s:131});}
+  const tr=Math.sin(t*3)*8;C.cow(770+tr,y,100,{s:88,nod:C.kijk(t)*.12});D.line([[560+tr,1300],[430,1330],[330+tr*.5,1250]],{w:12,col:'#a56a3a',s:130});C.rider(260+tr*.5,y-4,82,{col:P,helmet:W,belly:1.1,ph:.6,s:500,mouth:'smile'});if(u>.8)C.bub("i'm luggage",372,860,74,300,990,{s:131});}
 });

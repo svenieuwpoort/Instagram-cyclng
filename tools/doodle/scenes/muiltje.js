@@ -32,12 +32,12 @@ go(16.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',B='#2f7fe0',Y
   // pits: tent met wielen, koe als mecanicien met sleutel
   D.shape([[560,1482],[560,1010],[520,1010],[790,850],[1070,1010],[1030,1010],[1030,1482]],{fill:W,solid:true,w:12,s:14,c:false});for(let j=0;j<3;j++)D.shape([[520+j*184,1010],[704+j*184,1010],[690+j*184,1066],[612+j*184,1090],[534+j*184,1066]],{fill:j%2?W:R,solid:true,w:9,s:15+j,c:false});D.text('pits',735,1000,58,{s:19});for(const a of[660,930])D.circ(a,1240,88,{w:14,s:a});
   bikkel(925,1600,118,{...TH,flip:true,s:340,mouth:'flat',rh:[.95,-2.6],lh:[-1.0,-4.4+Math.sin(t*14)*.35]});
-  const hv=0;  C.cow(430,1560,122,{s:88,flip:true,nod:Math.sin(t*13)*.12});x.save();x.translate(205,1350);x.rotate(-.5+Math.sin(t*13)*.28);D.shape([[-20,-190],[20,-190],[24,120],[-24,120]],{fill:'#b9bfc9',solid:true,w:10,s:73,c:false});D.shape([[-20,-180],[-62,-215],[-58,-285],[-24,-300],[-26,-245],[26,-245],[24,-300],[58,-285],[62,-215],[20,-180]],{fill:'#b9bfc9',solid:true,w:10,s:74,c:false});x.restore();
+  const hv=0;  C.cow(430,1560,122,{s:88,flip:true,nod:C.kijk(t)*.12});x.save();x.translate(205,1350);x.rotate(-.5+Math.sin(t*13)*.28);D.shape([[-20,-190],[20,-190],[24,120],[-24,120]],{fill:'#b9bfc9',solid:true,w:10,s:73,c:false});D.shape([[-20,-180],[-62,-215],[-58,-285],[-24,-300],[-26,-245],[26,-245],[24,-300],[58,-285],[62,-215],[20,-180]],{fill:'#b9bfc9',solid:true,w:10,s:74,c:false});x.restore();
   const v=ease((u-.55)/.3);if(v>0){for(const[a,b,k]of[[330,690,0],[790,690,1]]){D.x.save();D.x.translate(a,b+Math.sin(t*6+k)*12);D.x.scale(v,v);schoen(0,0,118,{rot:k?.1:-.1,flip:!!k});D.x.restore();}}if(u>1.0)C.bub('new shoes. go go',345,900,54,300,1090,{s:52,max:470});}
  if(i==3){hd('i tried one too','size 46. too much cake',{z:116,z2:80});lucht('#bfe3b4');
   D.shape([[90,1520],[90,1330],[400,1330],[400,1520]],{fill:'#8c5bb0',solid:true,w:12,s:40,c:false});D.shape([[90,1340],[70,1010],[150,1000],[170,1340]],{fill:'#8c5bb0',solid:true,w:12,s:41,c:false});
   const d=Math.sin(t*17)*16;C.guy(260,1500,122,{...me,sit:true,mouth:'open',tired:1,rh:[.6,-2.0],lh:[-.5,-2.0]});schoen(545+d,1440,128,{rot:-.16,flip:true});for(let j=0;j<5;j++){const p=(t*1.7+j/5)%1;D.shape([[330+p*120,1010-Math.sin(p*3)*90-10],[338+p*120,1010-Math.sin(p*3)*90+10],[322+p*120,1010-Math.sin(p*3)*90+10]],{fill:'#7cc6f2',solid:true,w:5,s:44+j});}
-  C.cow(900+d*.5,1590,98,{s:88,flip:true,nod:-.05+Math.sin(t*17)*.08});C.bub(u<1.2?'push':'butter?',720,960,78,780,1100,{s:52});}
+  C.cow(900+d*.5,1590,98,{s:88,flip:true,nod:-.05});C.bub(u<1.2?'push':'butter?',720,960,78,780,1100,{s:52});}
  if(i==4){hd('wout won the race','thibau came sixth',{z:116,z2:88});lucht('#8fd0ee');citadel(250,1482,.62);
   D.shape([[70,1482],[70,800],[1010,800],[1010,1482],[960,1482],[960,930],[120,930],[120,1482]],{fill:W,solid:true,w:12,s:33,c:false});for(let j=0;j<18;j++)for(const k of[0,1])if((j+k)%2)D.shape([[78+j*51.5,806+k*60],[128+j*51.5,806+k*60],[128+j*51.5,864+k*60],[78+j*51.5,864+k*60]],{fill:K,solid:true,w:2,s:34+j,c:false});C.fans(160,940,1440,46,[R,B,Y,W,'#1f9d4d'],t,{s:20});
   const gx=mix(-420,500,ease(u/.6)),hb=Math.sin(t*14)*6;spray(gx-150,1660,150,0,20);crosser(gx,1690+hb,132,{...WO,up:1,ph:u<.7?t*12:1.2,mouth:'open',stand:.4});schoen(gx+80,865+hb,104,{rot:Math.sin(t*7)*.14});
@@ -46,6 +46,6 @@ go(16.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',B='#2f7fe0',Y
   const paar=(a,o,j)=>{const d=Math.sin(t*9+j)*10,k=[-.72,-5.3+d/125],m=[.88,-5.3+d/125];C.bike(a,1560-655+d,72,{frame:K,s:60+j,ph:t*5});bikkel(a,1560,125,{...o,lh:k,rh:m,elb:-1});};
   paar(235,{...WO,mouth:'open'},0);paar(835,{...TH,flip:true,mouth:'open'},9);C.sign('wout',235,622,58,{s:64});C.sign('thibau',835,622,58,{s:65});
   // clou: de koe heeft vier glazen schoenen aan
-  const cx=mix(1500,575,ease((u-1.0)/.45)),cy=1690+(u>1.45?-Math.abs(Math.sin(t*10))*26:0);C.cow(cx,cy-46,96,{s:88,flip:true,nod:Math.sin(t*10)*.15});for(const a of[-1.35,-.95,.75,1.12])schoen(cx-a*96-14,cy-24,44,{flip:true,ster:0});lens(u-1.45,[[975,1560,40],[90,1700,46]]);if(d)C.bub('they fit me. all four',560,1205,58,470,1330,{s:52,max:640});}
+  const cx=mix(1500,575,ease((u-1.0)/.45)),cy=1690+(u>1.45?-Math.abs(Math.sin(t*10))*26:0);C.cow(cx,cy-46,96,{s:88,flip:true,nod:C.kijk(t)*.15});for(const a of[-1.35,-.95,.75,1.12])schoen(cx-a*96-14,cy-24,44,{flip:true,ster:0});lens(u-1.45,[[975,1560,40],[90,1700,46]]);if(d)C.bub('they fit me. all four',560,1205,58,470,1330,{s:52,max:640});}
  C.logo(62,196,44);
 });

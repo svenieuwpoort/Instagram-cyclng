@@ -26,7 +26,7 @@ go(18.8,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Y='#ffc400',M
   const v=u-2.25,cx=u<2.25?mix(-520,735,ease(u/.75))+Math.sin(t*4)*8:735+Math.pow(Math.max(0,v),2)*1900,cy=1560+Math.sin(t*22)*4,S=158;
   if(cx<1700){C.car(cx,cy,S,'#2b3566',{head:z=>{for(const a of[-.55,.35])C.bike(...z(a,-2.12),36,{frame:a<0?R:Y,ph:0,s:520+a*10,lw:7});}});C.head(cx+S*.36,cy-S*1.72,84,{helmet:'#2b3566',top:'cap',mouth:'smile',s:560});D.limb([[cx+S*.1,cy-S*1.3],[cx-S*.35,cy-S*1.75],[cx-S*.4+Math.sin(t*14)*22,cy-S*2.35]],26,C.SK,{lw:8,s:570});}
   if(v>0)for(let j=0;j<6;j++){const q=v*1.6-j*.12;if(q>0&&q<1)D.circ(520+j*90,1590-q*90,26+q*46,{fill:W,solid:true,w:8,s:580+j});}
-  C.rider(mix(250,190,ease((u-2.25)/1.2)),1790,124,{...ME,ph:t*(u<2.25?15:9),mouth:u<2.25?'smile':'open',tired:u<2.25?.1:.9});if(u>2.75)C.bub('luka?',330,1010,92,330,1120,{s:66});if(u>3)C.cow(mix(1400,900,ease((u-3)/.4)),1600,66,{s:88,flip:true,nod:Math.sin(t*12)*.16});}
+  C.rider(mix(250,190,ease((u-2.25)/1.2)),1790,124,{...ME,ph:t*(u<2.25?15:9),mouth:u<2.25?'smile':'open',tired:u<2.25?.1:.9});if(u>2.75)C.bub('luka?',330,1010,92,330,1120,{s:66});if(u>3)C.cow(mix(1400,900,ease((u-3)/.4)),1600,66,{s:88,flip:true,nod:C.kijk(t)*.16});}
  if(i==5)C.jouwclip(t,u,['old clips are fine','your group ride','a bus with spots'],'mum?');
  C.logo(62,196,44);
 });

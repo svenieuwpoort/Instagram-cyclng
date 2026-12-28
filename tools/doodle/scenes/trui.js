@@ -29,7 +29,7 @@ go(20.0,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',G='#ffd21f',Q
   Q.big(Object.assign({},Q.WIE[S.vast],{helm:0,col:G,band:[W]}),500,960+Math.sin(t*4)*6,215,{t,s:900,mond:'lach'});scores(Math.min(n,Math.floor((u-.1)/.2)+1),1500,54);}
  else{// ik en de koe
   const u=t-T3,TR=1.5,tr=u<TR,p=Math.sin(u*12)*.7;F(S.vraag,540,330,124,{col:W,ol:28,sh:8,s:15,max:960});D.text(S.antwoord,540,450,84,{s:16,col:R,p:on(u,.2,.35)});C.ground(y);
-  C.cow(840+(tr?p*14:0),y,100,{s:88,flip:true,nod:tr?p*.12:Math.sin(t*9)*.09});C.guy(tr?215+p*14:190,tr?y:y,92,{col:P,helmet:W,belly:1.1,s:200,rot:tr?-.1+p*.03:0,sit:false,mouth:tr?'open':'sad',rh:tr?[1.75,-3.0]:[1.4,-2.6],lh:[-.6,-1.9]});
+  C.cow(840+(tr?p*14:0),y,100,{s:88,flip:true,nod:tr?p*.12:C.kijk(t)*.09});C.guy(tr?215+p*14:190,tr?y:y,92,{col:P,helmet:W,belly:1.1,s:200,rot:tr?-.1+p*.03:0,sit:false,mouth:tr?'open':'sad',rh:tr?[1.75,-3.0]:[1.4,-2.6],lh:[-.6,-1.9]});
   if(tr){trek(468+p*24,1205,115,350+p*14,622+p*14,{w:9});C.bub(S.ik,280,800,78,260,980,{s:320});}
   else{D.shape([[318,1235],[402,1205],[420,1262],[352,1300]],{fill:G,solid:true,c:false,w:9,s:470});const w=Math.sin(t*9)*8;D.shape([[600,1262],[668,1236],[690,1300],[672,1420+w],[640,1370],[606,1432-w],[590,1340]],{fill:G,solid:true,c:false,w:9,s:471});F('riiip',470,1070,110,{col:R,ol:24,sh:7,s:17,p:on(u,TR,.2)});if(u>TR+.45)C.bub(S.koe,560,760,62,740,1020,{s:321,max:820});}}
 });

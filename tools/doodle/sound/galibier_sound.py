@@ -20,7 +20,7 @@ for j in range(4): m.add(C[2]+.3+j*.33,cowbell(480),.16)
 m.add(C[2]+.12,bell(1318,.9),.25);m.add(C[2]+1.6,moo(.8),.6)
 # lang stuk: wind, borden met een bel
 w=wind(g,C[4]-C[3]);m.add(C[3],w*np.interp(np.arange(len(w))/sr,[0,1.2,3.4,3.8],[.2,.9,1.7,.4]),.8);beat(m,C[3],C[4],138,.55,50,lead=False)
-for j,f in enumerate((784,880,988)): a=C[3]+(.62,1.6,2.55)[j];m.add(a,bell(f,.6),.45);m.add(a-.1,whoosh(g,.3),.5)
+for j,f in enumerate((784,880,988)): a=C[3]+(.17,1.22,2.11)[j];m.add(a,bell(f,.6),.45);m.add(a-.1,whoosh(g,.3),.5)
 m.add(C[3]+1.9,boom(g,78,.32),.9);m.add(C[3]+1.9,whoosh(g,.3),.4)
 # top, 0,4 s niets, flits en foto
 m.add(C[4],cheer(g,.7)*env(int(.7*sr),.03,.3),.55);m.add(C[4]+.02,bell(1046),.4);waltz(m,C[4],C[5],184,.6)

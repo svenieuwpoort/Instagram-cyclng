@@ -11,6 +11,6 @@ go(16,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',P='#ff5fa2',B='#2f7fe0',O='#e8552
   else if(!done){const m=Math.floor(h*60);C.sign(m+' min',540,420,140,{s:24});}
   else if(t<T3){D.text('bussi beat merckx',540,370,100,{p:on(t,T2,.35)});D.text('by one whole kilometre',540,490,70,{col:R,p:on(t,T2+.5,.45)});D.arrow([[1040,905],[1030,965],[X(50.5)+80,990]],{col:R,w:9,h:28,p:on(t,T2+.7,.3)});}
   else{D.text('me: 17.3 km',540,370,116,{p:on(t,T3,.35)});D.text('and a cappuccino',540,490,76,{col:R,p:on(t,T3+.5,.4)});D.text('there was a queue',540,605,58,{p:on(t,T3+1.2,.4)});}
-  if(t>T2)C.cow(960,Y[3],26,{s:88,flip:true,nod:Math.sin(t*4)*.1});
+  if(t>T2)C.cow(960,Y[3],26,{s:88,flip:true,nod:C.kijk(t)*.1});
  }else{const u=t-T4;D.text('your best hour?',540,390,116,{p:on(u,-.1,.3)});D.text('number only. no wind excuses',540,510,62,{col:R,p:on(u,.3,.45)});C.ground(1500);C.speed(1545,900,t);C.rider(500+Math.sin(t*3)*10,1500,116,{...RD[3],ph:t*8,tired:.8,mouth:'open',s:280});C.sign(C.br('60:00'),540,645,86,{s:25});C.cow(90,1500,44,{s:88});}
 });

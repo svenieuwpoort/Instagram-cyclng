@@ -14,7 +14,7 @@ window.MOOTEKEN=(D,C)=>{const x=D.x,K=D.K,W=D.WH,T={R,P,B,Y,LB,SK,
  L:(s,a,b,z,o={})=>D.text(s,a,b,z,{al:'l',...o}),
  box:(a,b,c,d,fill,o={})=>D.shape([[a,b],[c,b-3],[c+2,d],[a-2,d+3]],{fill,solid:true,c:false,w:9,am:2.4,...o}),
  // koeienkop, (px,py) = midden
- kop(s,px,py,rot=0){const k=Math.round(s);if(!KP[k]){const c=document.createElement('canvas'),I=Ink(c,Math.ceil(3.1*s),Math.ceil(3.3*s),3);I.x.translate(1.5*s,1.55*s);I.x.scale(s*.0031,s*.0031);vaart(I,{los:1,w:28,tong:0,stuur:1});KP[k]=c;}x.save();x.translate(px,py);x.rotate(rot);x.drawImage(KP[k],-1.5*s,-1.55*s,3.1*s,3.3*s);x.restore();},
+ kop(s,px,py,rot=0){const k=Math.round(s);if(!KP[k]){const c=document.createElement('canvas'),I=Ink(c,Math.ceil(3.1*s),Math.ceil(3.3*s),3);I.x.translate(1.5*s,1.55*s);I.x.scale(s*.0031,s*.0031);vaart(I,{los:1,w:28,tong:0,stuur:1,mond:(window.NIVEAU||5)>4?'strak':0});KP[k]=c;}x.save();x.translate(px,py);x.rotate(rot);x.drawImage(KP[k],-1.5*s,-1.55*s,3.1*s,3.3*s);x.restore();},
  // foto in de krant: kader met drukpunten, daarbinnen tekenen vanaf (0,0)
  foto(a,b,w,h,bg,f,o={}){x.save();x.translate(a,b);x.save();x.beginPath();x.rect(0,0,w,h);x.clip();x.fillStyle=bg;x.fillRect(0,0,w,h);x.globalAlpha=.55;x.drawImage(raster(w,h,o.punt||'#ffffff'),0,0);x.globalAlpha=1;f();x.restore();D.shape([[0,0],[w,-3],[w+2,h],[-2,h+3]],{w:o.w||10,c:false,s:21+a,am:2.4});x.restore();},
  ster(px,py,r,fill,n=12){const p=[];for(let i=0;i<n*2;i++){const a=i/n*Math.PI,q=i%2?r*.78:r;p.push([px+Math.cos(a)*q,py+Math.sin(a)*q]);}D.shape(p,{fill,solid:true,c:false,w:9,s:px,am:2});},

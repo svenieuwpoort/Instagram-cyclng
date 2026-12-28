@@ -22,5 +22,5 @@ go(17,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',P='#ff5fa2',T=[0,2.2,4.6,7.2,9.8,
  if(i==4){const f=ease((u-1.0)/1.6),d=mix(520,250,f);D.x.save();D.x.translate(X(d),Y(d)-10);D.x.rotate(-an);C.bike(230-f*60,6,74,{frame:K,s:60,rot:.35*f});C.guy(0,0,92,{...me,sit:true,mouth:'open',rh:[1.2,-2.9],lh:[-1.1,-.5]});D.x.restore();if(u>1)D.text('nope nope nope',330,640,54,{col:R,p:on(u,1,.5)});}
  if(i==5){C.guy(X(230),Y(230),84,{...me,sit:true,mouth:'open',nod:-.15});}
  if(i==6){ride(520,{ph:t*2,mouth:'open',tired:1,stand:.6});}
- const cd=i<3?930:i==6?240:980;C.cow(X(cd),Y(cd)+4,i==6?52:44,{s:88,flip:i!=6,nod:Math.sin(t*4)*.1});if(i>=3&&i<5&&u>.8){C.cup(X(cd)-70,Y(cd)-150,30,{s:300});}
+ const cd=i<3?930:i==6?240:980;C.cow(X(cd),Y(cd)+4,i==6?52:44,{s:88,flip:i!=6,nod:C.kijk(t)*.1});if(i>=3&&i<5&&u>.8){C.cup(X(cd)-70,Y(cd)-150,30,{s:300});}
 });

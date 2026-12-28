@@ -23,7 +23,7 @@ go(20.4,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',G='#ffd21f',H
   const u=t-T2,k=on(u,.15,1.7),jr=Math.round(mix(S.wacht[0],S.wacht[1],k));F('then nobody',540,340,140,{col:W,ol:30,sh:9,s:6,max:950});D.text('for '+S.wacht[2],540,455,76,{s:7,col:R,p:on(u,.3,.4)});F(String(jr),540,735,185,{col:P,ol:34,sh:10,s:8});C.ground(y,{land:'kamer'});deur(330,{h:640});
   // spinnenweb groeit mee
   for(let j=0;j<5;j++)D.line([[142,850],[142+Math.cos(j*.36)*210,850+Math.sin(j*.36)*210]],{w:5,s:90+j,p:on(u,.4+j*.12,.3)});for(let j=1;j<4;j++)D.line([0,1,2,3,4].map(a=>[142+Math.cos(a*.36)*55*j,850+Math.sin(a*.36)*55*j]),{w:4,s:96+j,p:on(u,.8+j*.2,.3)});
-  C.cow(765,y,90,{s:88,nod:.34+Math.sin(t*2.4)*.05});C.zzz(935,1120,t);}
+  C.cow(765,y,90,{s:88,nod:.34});C.zzz(935,1120,t);}
  else if(t<T4){// de stempelkaart
   const u=t-T3,e=ease(u/.3+.1),L=S.stempels.length,st=j=>.75+j*.42;F(Q.WIE[S.nieuw].n[0],540,345,146,{col:W,ol:32,sh:9,s:10,max:950});D.text('shows his '+S.kaart,540,472,72,{s:11,p:on(u,.15,.4)});
   let sch=0;for(let j=0;j<L;j++){const d=u-st(j);if(d>=0&&d<.16)sch=Math.sin(d*70)*9;}

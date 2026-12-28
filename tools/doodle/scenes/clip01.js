@@ -22,7 +22,7 @@ go(20.6,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Y='#ffc400',T
  if(i==4){hd('back to jonas','too late',{z2:96,d:.55});const m=pad([[.5,1200,700],[.667,1025,694],[.833,967,660],[1,933,645],[1.167,875,596],[1.333,802,587],[1.5,729,572],[1.667,637,560],[1.833,525,556],[2,403,556],[2.167,204,556],[2.333,24,550],[2.45,-240,550]],u);koe('where spots',1.0);bord('0/10',1.45);if(m)C.sign('also not jonas',Math.min(m[0],700),m[1]+16,64,{s:82,bg:Y});}
  if(i==5){// eigen tekening: ik geef de koe bolletjes
   D.shape([[-30,560],[1110,555],[1110,1960],[-30,1960]],{fill:'#8fd0ee',solid:true,w:14,s:2,c:false});C.heuvel(1390,120,420,'#5aa45a',t*90,{s:7,stap:330});C.veld(1385,'#8cc152',{s:9});hd('now she wants more','and not from me',{z:96,z2:80});
-  const n=1+u*4.6,k=Math.min(8,Math.floor(n)),PT=[[-1.35,-1.95],[-.8,-1.45],[-.55,-2.1],[-.05,-1.65],[.25,-2.15],[.6,-1.4],[.95,-1.95],[-1.3,-1.4],[.05,-1.2]][k],S=172,cx=528,cy=1560;C.cow(cx,cy,S,{s:88,stip:Math.min(9,n),nod:Math.sin(t*6)*.06});
+  const n=1+u*4.6,k=Math.min(8,Math.floor(n)),PT=[[-1.35,-1.95],[-.8,-1.45],[-.55,-2.1],[-.05,-1.65],[.25,-2.15],[.6,-1.4],[.95,-1.95],[-1.3,-1.4],[.05,-1.2]][k],S=172,cx=528,cy=1560;C.cow(cx,cy,S,{s:88,stip:Math.min(9,n),nod:C.kijk(t)*.06});
   if(u<1.75){const px=cx+PT[0]*S,py=cy+PT[1]*S;C.guy(128,1600,104,{col:P,helmet:W,belly:1,s:400,mouth:'smile',rh:[(px-60-128)/104,(py+36-1600)/104]});D.line([[px-70,py+44],[px-8,py+4]],{w:36,s:500,c:false});D.line([[px-66,py+41],[px-26,py+15]],{w:22,s:501,c:false,col:R});}else C.guy(128,1600,104,{col:P,helmet:W,belly:1,s:400,mouth:'open',rh:[1.5,-4.5+Math.sin(t*12)*.25],lh:[-1.05,-4.6-Math.sin(t*12)*.25]});
   if(u>.5)C.bub('spots. finally',500,690,80,770,900,{s:66});}
  if(i==6){// leeg vak: hier komt jouw filmpje

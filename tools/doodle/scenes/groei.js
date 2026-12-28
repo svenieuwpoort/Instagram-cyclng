@@ -2,7 +2,7 @@
 go(4,(t,D,C)=>{const n=(window.DATA||{}).n||0,K=D.K,W=D.WH,x=D.x,P='#ff5fa2',R='#d5202a';D.begin(t);
  const kop=[['1928','geluid op de maat'],['wij, nu','kleur, camera, 24 beelden'],['stap 1','diepte in lagen'],['stap 3','licht en weer']][n],y=1480;
  const ik=o=>{C.rider(455,y+20,150,{col:P,helmet:W,belly:1,s:200,ph:t*11,rot:-.04+Math.sin(t*5)*.02,stand:.35,tired:.55,mouth:'tanden',...o});};
- const koe=o=>C.cow(900,y-26,72,{s:88,flip:true,nod:Math.sin(t*8)*.15,...o});
+ const koe=o=>C.cow(900,y-26,72,{s:88,flip:true,nod:C.kijk(t)*.15,...o});
  if(n<2){D.cam(1.02,540,1230);C.land(t,520,{y,zon:890,wolk:n?200:0});koe();ik();C.zweet(t,455,y-500,120,3);D.uncam();}
  else{const av=n==3,L=Diep(D,C,t,520,av?{y,z:1.16,lucht:'#ffb36b',gloed:'#ffe7a0',zon:830,zonY:770,zonR:78,zonKleur:'#fff0a8',berg1:'#c79ac0',berg2:'#a06fa8',ver:'#6a3f78',heuvel1:'#c9a35e',boom1:'#9c7a4a',veld:'#7d8f43',bomen:'#4f6b33',weg:'#8a6f78',voor:'#2c2440',nevel:.42}:{y,z:1.16,zon:890});
   L.achter();if(av){x.save();x.filter='blur(3px)';x.fillStyle='rgba(48,22,66,.42)';for(const[a,b,w,h]of[[250,y+62,400,30],[800,y+4,200,17]]){x.beginPath();x.ellipse(a,b,w,h,-.03,0,7);x.fill();}x.restore();}

@@ -17,7 +17,7 @@ for j in range(4): m.add(C[2]+.3+j*.33,cowbell(480),.16)
 m.add(C[2]+1.6,moo(.8),.6)
 # lang stuk: wind en aftellen
 w=wind(g,C[4]-C[3]);m.add(C[3],w*np.interp(np.arange(len(w))/sr,[0,1.2,3.4,3.7],[.2,.9,1.7,.4]),.8);beat(m,C[3],C[4],138,.55,50,lead=False)
-for j,f in enumerate((784,880,988)): m.add(C[3]+1.35+j*.72,bell(f,.6),.45);m.add(C[3]+1.25+j*.72,whoosh(g,.3),.6)
+for j,f in enumerate((784,880,988)): m.add(C[3]+1.95+j*.55,bell(f,.6),.45);m.add(C[3]+1.85+j*.55,whoosh(g,.3),.6)
 m.add(C[3]+1.85,boom(g,78,.32),.9);m.add(C[3]+1.85,whoosh(g,.3),.4)
 m.add(C[4],cheer(g,.55)*env(int(.55*sr),.03,.3),.55);m.add(C[4]+.02,bell(1046),.4);waltz(m,C[4],C[5],184,.6)
 n=int(.5*sr);m.add(C[4]+.1,bp(g.normal(size=n),3500,9000)*env(n,.1,.2),.10)      # sissende bakplaat

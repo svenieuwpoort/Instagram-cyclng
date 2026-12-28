@@ -18,5 +18,5 @@ go(16,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',O='#ff6b35',B='#2f7fe0',T1=2.1,T2
  else if(t<T3){C.sign('1h09',540,345,118,{s:30,bg:O});D.text('alpe: done. coffee',540,530,68,{p:on(t,T2,.35)});D.text('ventoux: 7.7 km to go',540,612,60,{col:B,p:on(t,T2+.7,.4)});}
  else if(t<T5){C.sign(hm(Math.min(km,KV)),540,345,118,{s:30,bg:km>=KV-.01?B:W,col:km>=KV-.01?W:K});if(km<KV-.01)D.text(km>15.3?'no trees. just wind':'and then...',540,550,74,{col:R,s:km>15.3?3:4});else D.text('38 minutes later',540,550,76,{col:R,p:on(t,T4+.2,.35)});}
  else{const u=t-T5;D.text('which one',540,480,130,{p:on(u,-.1,.25)});D.text('hurts more?',540,650,130,{p:on(u,.1,.3)});for(const[l,x,c,n]of[['a',300,O,'alpe'],['v',780,B,'ventoux']]){D.circ(x,960,150,{fill:c,w:14,s:x});D.text(l,x,1035,150,{col:W,s:x,w:24,p:on(u,.4,.2)});D.text(n,x,1200,60,{s:x+1});}C.rider(300,1530,56,{col:O,helmet:K,ph:t*6,tired:.8,mouth:'open',s:100});C.rider(790,1530,56,{col:B,helmet:W,ph:t*6+1,tired:.8,belly:1,mouth:'open',s:200});D.line([[-20,1534],[540,1529],[1100,1536]],{w:12});}
- if(t>=T3-.2&&t<T5)C.cow(X(10.4),1550,26,{s:88,nod:Math.sin(t*4)*.1});
+ if(t>=T3-.2&&t<T5)C.cow(X(10.4),1550,26,{s:88,nod:C.kijk(t)*.1});
 });

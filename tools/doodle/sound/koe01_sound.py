@@ -1,13 +1,13 @@
 from synth import *
 import sys
-C=[0,2.8,7.4,11.5,15,17.2];L=21.1;m=Mix(L);g=m.g
+C=[0,2.8,7.4,11.5,15,17.2];L=19.9;m=Mix(L);g=m.g
 def bam(a,v=.8): m.add(a,boom(g,78,.32),v);m.add(a,whoosh(g,.3),.4)
 def hap(a,v=.8): m.add(a,bp(g.normal(size=int(.09*sr)),900,5000)*np.exp(-T(.09)*40),v)
 for a in C[1:]: bam(a)
 beat(m,0,C[1]-.05,138,.6,55);m.add(0,whoosh(g,.9),1.3);m.add(.35,whoosh(g,.8),1.0)
 for k in range(12): m.add(k*.07,tick(2600),.35)
 m.add(.95,moo(.7),1.2);m.add(1.75,bla(g,.7,190),.7)
-for k in range(5): m.add(1.05+k*.37,boom(g,70,.18),.45)
+m.add(1.3,boom(g,70,.18),.45)
 # eerste keer fietsen, steeds harder, stilte, hooiberg
 waltz(m,C[1],C[1]+2.3,200,.65)
 a=C[1]
@@ -27,6 +27,6 @@ m.add(C[3]+2.8,bp(np.sign(np.sin(2*np.pi*72*T(.42)))+g.normal(size=int(.42*sr))*
 for k in range(12): m.add(C[4]+k*.062,tick(1200+k*60),.6)
 m.add(C[4]+.75,boom(g,60,.6),1.4);m.add(C[4]+.78,horn(196,.5),.4);m.add(C[4]+1.05,moo(.35),.8)
 beat(m,C[5],L,138,.8,55);m.add(C[5],ring(),.3);m.add(C[5]+.3,moo(.6),.9)
-for k in(1,2,3): m.add(C[5]+.85*k,tick(1500),.9);m.add(C[5]+.85*k,bell(NOTE[('E5','G5','C5')[k-1]],.4),.4)
-m.add(C[5]+2.2,bla(g,.5,200),.6);m.add(C[5]+3.1,moo(.5),.8)
+for k in(1,2,3): m.add(C[5]+.6*k,tick(1500),.9);m.add(C[5]+.6*k,bell(NOTE[('E5','G5','C5')[k-1]],.4),.4)
+m.add(C[5]+1.5,bla(g,.5,200),.6);m.add(C[5]+2.1,moo(.5),.8)
 m.save(sys.argv[1])

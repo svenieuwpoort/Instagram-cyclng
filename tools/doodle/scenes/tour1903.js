@@ -1,6 +1,6 @@
 // zestig poppetjes, en dan streep je ze weg
 go(17,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',T1=2.3,T2=5.9,T3=9.6,T4=11.7,T5=14.7;
- const cyc=t<T1?0:t<T2?1:0,cy2=t>=T2&&t<T3?((t-T2)/(T3-T2)*3)%1>.62:false,days=t>=T4?Math.min(2.7,(t-T4)/1.15*2.7):0,n3=t>=T4&&days<2.7&&days%1>.45;const night=(cyc&&t<T2-.25)||cy2||n3;const I=night?W:K;D.begin(t,night?'#2b3566':'#FFD21F');C.logo(62,196,44,I,night?'#2b3566':'#FFD21F');
+ const cyc=t<T1?0:t<T2?1:0,cy2=t>=T2&&t<T3?((t-T2)/(T3-T2)*3)%1>.62:false,days=t>=T4?Math.min(2.7,(t-T4)/1.15*2.7):0,n3=t>=T4&&days<2.7&&days%1>.45;const night=(cyc&&t<T2-.25)||cy2||n3;const I=night?W:K;D.oud=1;D.begin(t,night?'#2b3566':'#FFD21F');C.logo(62,196,44,I,night?'#2b3566':'#FFD21F');
  // volgorde van uitvallen: 0 = garin en 59 = millocheau blijven
  const o=[...Array(58).keys()].map(i=>i+1).sort((a,b)=>D.h1(a*3.7)-D.h1(b*3.7)),out={};for(let i=0;i<23;i++)out[o[i]]=2.75+2.75*Math.pow(i/22,.85);for(let i=0;i<16;i++)out[o[23+i]]=6.5+2.7*(i/15);
  if(t<T3){let left=0;const cs=[W,R,'#2f7fe0','#8fb0c4','#2FA84F','#e8552d'];for(let i=0;i<60;i++){const c=i%10,r=Math.floor(i/10),x=108+c*96+(r%2)*8,y=930+r*122,a=!(out[i]<t);if(a)left++;const s=19,j=a?Math.abs(Math.sin(t*6+i))*7:0,q=400+i*5;if(t<.6&&i/60>t/.45+.25)continue;
@@ -15,5 +15,5 @@ go(17,(t,D,C)=>{const K=D.K,W=D.WH,R='#d5202a',T1=2.3,T2=5.9,T3=9.6,T4=11.7,T5=1
    if(u>1.0){const x=mix(-250,360,on(u,1.0,1.6));C.rider(x,1496,100,{col:'#8fb0c4',top:'hair',helmet:'#8d8a83',ph:t*3,tired:1,mouth:'open',s:200});if(u>1.7){D.text('arsène millocheau',325,800,42,{max:570,p:on(u,1.6,.3)});D.text('last. but he finished',540,668,58,{col:R,p:on(u,1.9,.4)});}}
    if(u>.6){// de kat die blijft wachten
     const a=850,b=1492,q=Math.sin(t*3)*10;D.shape([[a-46,b],[a-50,b-70],[a-20,b-112],[a+30,b-70],[a+36,b]],{fill:K,solid:true,w:6,s:60});D.circ(a-26,b-128,34,{fill:K,solid:true,w:6,s:61});D.shape([[a-56,b-140],[a-52,b-186],[a-30,b-156]],{fill:K,solid:true,w:5,s:62,c:false});D.shape([[a-20,b-158],[a+2,b-184],[a+6,b-140]],{fill:K,solid:true,w:5,s:63,c:false});D.line([[a+32,b-10],[a+80,b-30],[a+84+q,b-90]],{w:13,s:64,col:K});D.dot(a-38,b-132,5,'#FFD21F');D.dot(a-14,b-132,5,'#FFD21F');}}
-  else{const u=t-T5;D.text('would you',540,470,130,{p:on(u,-.1,.25)});D.text('have finished?',540,640,130,{p:on(u,.1,.35)});D.text('yes or no',540,790,82,{col:R,p:on(u,.5,.25)});D.text('liars get dropped',540,890,56,{p:on(u,.8,.3)});C.rider(480+u*40,1496,92,{col:'#ff5fa2',helmet:W,belly:1,ph:t*4,tired:.6,mouth:'open',s:300});C.cow(960,1494,40,{flip:true,s:88,nod:Math.sin(t*4)*.1});}}
+  else{const u=t-T5;D.text('would you',540,470,130,{p:on(u,-.1,.25)});D.text('have finished?',540,640,130,{p:on(u,.1,.35)});D.text('yes or no',540,790,82,{col:R,p:on(u,.5,.25)});D.text('liars get dropped',540,890,56,{p:on(u,.8,.3)});C.rider(480+u*40,1496,92,{col:'#ff5fa2',helmet:W,belly:1,ph:t*4,tired:.6,mouth:'open',s:300});C.cow(960,1494,40,{flip:true,s:88,nod:C.kijk(t)*.1});}}
 });
