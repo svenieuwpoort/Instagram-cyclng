@@ -24,7 +24,7 @@ for k in range(14): m.add(C[3]+.05+k*.21,bell([1318,1568,1760,2093,1568][k%5],.5
 for a in(.75,1.0,1.25): m.add(C[3]+a,whoosh(g,.35),.5)
 m.add(C[3]+.95,moo(.6),.45);m.add(C[3]+1.75,moo(.5),.3)
 m.add(C[4],blok(784,.1),.6);m.add(C[4]+.1,blok(1175,.3),.6);beat(m,C[4],O,160,.6,58)
-for k in range(6): m.add(C[4]+.35+k*.28,blok(1760,.09),.42)
+for k in range(6): m.add(C[4]+.35+k*.23,blok(1760,.09),.42)
 for k,f in enumerate((523,440,349,262)): m.add(O+k*.16,blok(f,.2),.62)
 m.add(O+.3,cheer(g,1.6)*env(int(1.6*sr),.2,.5),.6);m.add(O+.15,whoosh(g,.6),.6);m.add(O+.9,bell(1046),.3)
 waltz(m,C[5],C[6],184,.7)

@@ -46,5 +46,5 @@ go(19.3,(t,D,C)=>{const K=D.K,W=D.WH,x=D.x,R='#d5202a',P='#ff5fa2',Q=D.kp||(D.kp
   D.line([[455,1420],[740,1415]],{w:24,col:'#a56a3a',s:92});for(const a of[485,712])D.line([[a,1420],[a+3,1690]],{w:18,col:'#a56a3a',s:93+a});D.shape([[525+sh,1410],[542+sh,1326],[650+sh,1323],[670+sh,1410]],{fill:R,solid:true,c:false,w:12,s:94});D.circ(597+sh,1370,25,{fill:W,solid:true,w:8,s:95});if(!op)D.line([[508+sh,1314],[538+sh,1288],[656+sh,1286],[688+sh,1312]],{w:30,col:R,s:96});else D.line([[374,1168],[392,1208],[392,1268],[372,1300]],{w:30,col:R,s:97});
   if(bel)for(const e of[-1,1])for(let j=0;j<3;j++)D.line([[597+e*(110+j*8),1290-j*50],[597+e*(165+j*10),1262-j*64]],{w:12,s:98+j+e*4,col:R});
   if(u<.7)C.bub('any team?',372,890,84,300,1000,{s:99});if(op&&u<2.0)C.bub('yes???',330,880,104,300,1000,{s:100});if(pz)C.bub('your pizza is here',455,925,78,330,1030,{s:101,max:740});D.uncam();
-  D.text('who wins first?',540,350,118,{s:8,max:900});D.text('type one name',540,466,92,{col:R,s:9,max:900,p:on(u,.1,.3)});C.logo(62,196,44);}
+  D.text('who wins first?',540,350,118,{s:8,max:900});D.text('type one name',540,484,88,{col:R,s:9,max:900,p:on(u,.1,.3)});C.logo(62,196,44);}
 });
