@@ -9,7 +9,7 @@ Alles achter [@cyclng](https://www.instagram.com/cyclng/): tekeningen, video's e
 | `tools/race3d/` | De oude 3D-proef, niet meer in gebruik. |
 | `tools/oud/` | De eerste ontwerpen en scripts van december 2026, voor het archief. |
 | `brand/` | Logo, profielfoto's en banners. `brand/stift/` en `brand/definitief/` zijn de huidige stijl. |
-| `docs/` | Het groeiplan en voorbeelden van oude posts. |
+| `docs/` | De interactieve tijdlijn "Race bikes through time" als webpagina (GitHub Pages). |
 | `.claude/agents/` | De twee keurmeesters: ontwerp en animatie. |
 
 Een video opnieuw maken: `cd tools/doodle && sh make.sh <scene> uit.mp4`. Voor de muziek is eerst `apt-get install -y fluidsynth fluid-soundfont-gm` nodig.
