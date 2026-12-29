@@ -90,6 +90,7 @@ Sven keurde op 22-12 pas de vierde ronde goed genoeg. Wat het verschil maakte: e
 
     cd brand && node shot.js avatars.js <map>     # profielfoto, roze versie, koe los (transparant), koe van voren, beeldmerk C!
     cd brand && node shot.js banners.js <map>     # youtube-banner, facebook-cover, logo-berg, logo-transparant
+    node shot.js svg-logo.js <map> ; node shot.js svg-cover.js <map>   # groot zonder korrel; dan naar-svg.py (pip potracer scipy) en banner-svg.py -> brand/svg/
 
 - De koe (`vaart.js`): racestuur met roze stuurlint en remgrepen als hoorns (`stuur:1`), helm met het uitroepteken, wielerbril met bergen, tong in de wind, zwart shirt met CYCL!NG. In de video's gebruikt `C.cow` dezelfde kop. Altijd deze koe, geen andere varianten.
 - Het logo (`word.js`): dikke letters, roze uitroepteken met een wiel als punt. In de video's via `C.logo`.
