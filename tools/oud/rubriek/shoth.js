@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file:///home/claude/rubriek/html_w/h2h-01.html');await p.waitForTimeout(1500);await p.screenshot({path:'/home/claude/rubriek/h2h-01.jpg',type:'jpeg',quality:92});await b.close();})();

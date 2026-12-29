@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap');
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:0;line-height:1.05}
+.tilt{transform:rotate(-1.6deg);transform-origin:left center}
+.art{filter:url(#rough)}
+.p::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");opacity:0.22;mix-blend-mode:multiply}
+.p::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,0.10) 100%)}
+*{box-sizing:border-box} body{margin:0}
+.p{width:1080px;height:1350px;padding:88px;display:flex;flex-direction:column;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.045em}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase}
+.bot{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;margin-top:auto}
+.wm{font-family:'Space Grotesk';font-weight:700;font-size:40px;letter-spacing:-0.04em}
+.ex{padding:0 10px;letter-spacing:0}
+.lab{font-size:26px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.dots{display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg><div class="p" style="background:#F4F3EE;color:#111111">
+<div class="top"><span>Be like a domestique</span><span class="hand" style="font-size:40px;text-transform:none">5/7</span></div>
+<div class="art" style="margin-top:110px"><svg width="904" height="260" viewBox="0 0 904 260"><line x1="0" y1="200" x2="904" y2="200" stroke="#111111" stroke-width="4" opacity="0.25"/><circle cx="700" cy="150" r="44" fill="#111111" opacity="0.25"/><circle cx="790" cy="150" r="44" fill="#111111" opacity="0.15"/><circle cx="380" cy="150" r="46" fill="#FFD21F"/><circle cx="260" cy="150" r="40" fill="#111111"/></svg></div>
+<div style="margin-top:auto"><div class="lab" style="color:#8A8579">On the bike</div>
+<div class="g" style="font-size:76px;line-height:1.02;margin-top:18px">Leader punctures? Waits. Paces them back. Never asks why.</div></div>
+<div style="margin-top:56px"><div class="lab" style="color:#8A8579">In real life</div>
+<div class="hand tilt" style="font-size:66px;margin-top:10px;max-width:880px"><span style="background:linear-gradient(transparent 58%,#FFD21F 58%,#FFD21F 92%,transparent 92%)">Bad day for a friend? Waits. Gets them back to the group.</span></div></div>
+<div class="bot" style="margin-top:90px"><span></span><span class="wm">Cycl<span class="ex" style="background:#FFD21F;color:#111111">!</span>ng</span></div></div></body></html>

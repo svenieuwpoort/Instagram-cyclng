@@ -1,0 +1,28 @@
+<html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap');
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:0;line-height:1.05}
+.tilt{transform:rotate(-1.6deg);transform-origin:left center}
+.art{filter:url(#rough)}
+.p::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");opacity:0.22;mix-blend-mode:multiply}
+.p::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,0.10) 100%)}
+*{box-sizing:border-box} body{margin:0}
+.p{width:1080px;height:1350px;padding:88px;display:flex;flex-direction:column;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.045em}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase}
+.bot{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;margin-top:auto}
+.wm{font-family:'Space Grotesk';font-weight:700;font-size:40px;letter-spacing:-0.04em}
+.ex{padding:0 10px;letter-spacing:0}
+.lab{font-size:26px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.dots{display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg><div class="p" style="background:#FFD21F;color:#111111">
+<div class="top"><span>Guess the climb</span><span>No. 01</span></div>
+<div class="g" style="font-size:150px;line-height:.92;margin-top:70px">Name<br>this climb.</div>
+<svg class="art" width="1080" height="800" viewBox="0 0 1080 800" style="margin:30px 0 0 -88px;position:relative">
+<path d="M90.0,742.7 L155.2,698.5 L220.4,657.3 L285.7,614.4 L350.9,579.7 L416.1,542.9 L481.3,506.9 L546.5,471.4 L611.7,436.3 L677.0,398.6 L742.2,363.9 L807.4,331.4 L872.6,297.2 L937.8,264.3 L990.0,241.4 L990.0,760 L90,760 Z" fill="#111111" opacity=".13"/>
+<path d="M90.0,742.7 L155.2,698.5 L220.4,657.3 L285.7,614.4 L350.9,579.7 L416.1,542.9 L481.3,506.9 L546.5,471.4 L611.7,436.3 L677.0,398.6 L742.2,363.9 L807.4,331.4 L872.6,297.2 L937.8,264.3 L990.0,241.4" fill="none" stroke="#111111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90,760 L990,760" stroke="#111111" stroke-width="5"/>
+</svg>
+<div class="hand" style="position:absolute;left:420px;top:1060px;font-size:64px;transform:rotate(-3deg)">13.8 km</div>
+<div class="hand" style="position:absolute;left:560px;top:600px;font-size:64px;transform:rotate(-4deg)">avg 8.1%</div>
+<div class="hand" style="position:absolute;left:660px;top:250px;font-size:56px;transform:rotate(2deg)">top at ~1,850 m</div>
+<div class="bot"><span class="hand" style="font-size:44px">answer in the comments tomorrow</span><span class="wm">Cycl<span class="ex" style="background:#111111;color:#FFD21F">!</span>ng</span></div></div></body></html>

@@ -1,0 +1,39 @@
+<html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap');
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:0;line-height:1.05}
+.tilt{transform:rotate(-1.6deg);transform-origin:left center}
+.art{filter:url(#rough)}
+.p::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");opacity:0.22;mix-blend-mode:multiply}
+.p::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,0.10) 100%)}
+*{box-sizing:border-box} body{margin:0}
+.p{width:1080px;height:1350px;padding:88px;display:flex;flex-direction:column;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.g{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.045em}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase}
+.bot{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:600;margin-top:auto}
+.wm{font-family:'Space Grotesk';font-weight:700;font-size:40px;letter-spacing:-0.04em}
+.ex{padding:0 10px;letter-spacing:0}
+.lab{font-size:26px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.dots{display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg><div class="p" style="background:#111111;color:#F4F3EE">
+<div class="top"><span>H2H Wednesday</span><span>No. 01</span></div>
+<div class="g" style="font-size:104px;line-height:.92;margin-top:46px">Alpe d'Huez<br><span style="color:#8A8579">vs</span> Ventoux.</div>
+<div style="margin-top:46px"><svg class="art" width="924" height="480" viewBox="-10 -10 924 490">
+<line x1="0" y1="470" x2="904" y2="470" stroke="#F4F3EE" stroke-width="3" opacity=".5"/>
+<path id="lv" d="M0 470 L883.4545454545455 27.64705882352939" stroke="#8A8579" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path id="la" d="M0 470 L567.0545454545455 160.90588235294115" stroke="#FFD21F" stroke-width="9" fill="none" stroke-linecap="round"/>
+<circle cx="883.4545454545455" cy="27.64705882352939" r="9" fill="#8A8579"/><circle cx="567.0545454545455" cy="160.90588235294115" r="10" fill="#FFD21F"/>
+<g transform="translate(291.57381818181824,178.3616470588235) rotate(-12 34 52) scale(1.7)" stroke="#FFD21F" stroke-width="4" fill="none" stroke-linecap="round">
+<circle cx="10" cy="46" r="10"/><circle cx="58" cy="46" r="10"/><path d="M10 46 L28 46 L40 24 L22 24 M28 46 L40 24 L52 24 L58 46 M20 18 L44 18"/><circle cx="36" cy="8" r="5" fill="#FFD21F"/></g>
+</svg></div>
+<div id="st" style="display:flex;gap:40px;margin-top:6px">
+<div style="flex:1"><div class="g" style="font-size:40px;color:#FFD21F">Alpe d'Huez</div><div style="font-size:33px;line-height:1.35">13.8 km<br>8.1% average<br>~1,120 m up</div></div>
+<div style="flex:1"><div class="g" style="font-size:40px;color:#8A8579">Mont Ventoux</div><div style="font-size:33px;line-height:1.35">~21.5 km<br>~7.5% average<br>~1,600 m up</div></div></div>
+<div id="hd" class="hand tilt" style="font-size:52px;margin-top:26px;color:#FFD21F">shorter and steeper, or longer and lonelier?</div>
+<div class="bot"><span class="hand" style="font-size:42px">straight lines = average slope</span><span class="wm">Cycl<span class="ex" style="background:#F4F3EE;color:#111111">!</span>ng</span></div></div></body></html><script>
+function setT(t){const e=x=>Math.min(1,Math.max(0,x));const ease=x=>1-Math.pow(1-x,3);
+for(const [id,a,b] of [['la',0.5,3.0],['lv',1.0,4.5]]){const p=document.getElementById(id);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-ease(e((t-a)/(b-a))));}
+document.querySelectorAll('svg > circle').forEach(c=>c.style.opacity=t>4.5?1:0);
+document.querySelectorAll('g').forEach(g=>g.style.opacity=t>3.0?1:0);
+const stats=document.getElementById('st');stats.style.opacity=e((t-4.6)/0.6);
+const h=document.getElementById('hd');h.style.opacity=e((t-5.6)/0.6);}
+</script>

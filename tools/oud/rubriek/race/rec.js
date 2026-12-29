@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file:///home/claude/rubriek/race/race.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);
+const S=process.argv.slice(2).map(Number);fs.mkdirSync('fr',{recursive:true});
+const ts=S.length?S:[...Array(15*30).keys()].map(i=>i/30);let i=0;for(const t of ts){const d=await p.evaluate(t=>{draw(t);return c.toDataURL('image/jpeg',.9)},t);fs.writeFileSync((S.length?'chk'+i:'fr/'+String(i).padStart(4,'0'))+'.jpg',Buffer.from(d.split(',')[1],'base64'));i++;}await b.close();})();
